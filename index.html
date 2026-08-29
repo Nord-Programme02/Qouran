@@ -1,146 +1,295 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="ar" dir="rtl" data-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="NORD PROGRAMME — A beautiful, modern Quran application for reading, listening, and streaming live Quran broadcasts.">
-    <meta name="theme-color" content="#2E3440">
+    <meta name="description" content="القرآن الكريم — منصة عصرية راقية لقراءة القرآن الكريم والاستماع لأشهر القراء ومتابعة الإذاعات المباشرة على مدار الساعة.">
+    <meta name="keywords" content="Quran, القرآن الكريم, تلاوات, إذاعات القرآن, استماع قرآن, قراءة القرآن, مصحف">
+    <meta name="theme-color" content="#0b1120">
     <meta http-equiv="X-Content-Type-Options" content="nosniff">
     <meta name="referrer" content="no-referrer">
-    <title>Al-Quran | NORD PROGRAMME</title>
+    <title id="page-title">القرآن الكريم | Al-Quran</title>
     
-    <!-- Google Fonts -->
+    <!-- Google Fonts (Amiri, Cairo, Plus Jakarta Sans, Scheherazade New) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Scheherazade+New:wght@400;700&display=swap" rel="stylesheet">
     
-    <!-- FontAwesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- FontAwesome 6 Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     
-    <!-- Styles -->
+    <!-- Design System Stylesheet -->
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+
+    <!-- Atmospheric Animated Background -->
     <div class="background-blobs" aria-hidden="true">
+        <div class="background-pattern"></div>
         <div class="blob blob-1"></div>
         <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
     </div>
 
+    <!-- Sticky Glass Navigation Header -->
     <header class="glass-nav" role="banner">
         <div class="nav-container">
-            <div class="brand" id="brand-logo" tabindex="0" role="button" aria-label="Go to home">
-                <i class="fa-solid fa-book-quran" aria-hidden="true"></i>
-                <h1 data-i18n="app_title">Al-Quran</h1>
+            
+            <!-- Brand Logo -->
+            <div class="brand" id="brand-logo" tabindex="0" role="button" data-i18n-aria="app_title" aria-label="القرآن الكريم">
+                <div class="brand-icon-wrapper" aria-hidden="true">
+                    <svg viewBox="0 0 40 40" width="30" height="30" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="7" y="7" width="26" height="26" rx="3" transform="rotate(45 20 20)" fill="url(#brandGrad1)" stroke="#34d399" stroke-width="1.5" stroke-opacity="0.8"/>
+                        <rect x="7" y="7" width="26" height="26" rx="3" fill="url(#brandGrad2)" stroke="#fbbf24" stroke-width="1.5" stroke-opacity="0.8"/>
+                        <path d="M14 24.5C17 23 19 23.5 20 25C21 23.5 23 23 26 24.5V14.5C23 13 21 13.5 20 15C19 13.5 17 13 14 14.5V24.5Z" fill="#ffffff" fill-opacity="0.95"/>
+                        <path d="M20 15V25" stroke="#059669" stroke-width="1.2" stroke-linecap="round"/>
+                        <defs>
+                            <linearGradient id="brandGrad1" x1="7" y1="7" x2="33" y2="33" gradientUnits="userSpaceOnUse">
+                                <stop stop-color="#10b981" stop-opacity="0.6"/>
+                                <stop offset="1" stop-color="#047857" stop-opacity="0.8"/>
+                            </linearGradient>
+                            <linearGradient id="brandGrad2" x1="7" y1="7" x2="33" y2="33" gradientUnits="userSpaceOnUse">
+                                <stop stop-color="#f59e0b" stop-opacity="0.45"/>
+                                <stop offset="1" stop-color="#10b981" stop-opacity="0.65"/>
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                </div>
+                <div class="brand-text">
+                    <h1>
+                        <span data-i18n="app_title">القرآن الكريم</span>
+                        <span class="brand-badge">PRO</span>
+                    </h1>
+                    <span class="brand-tagline" data-i18n="app_tagline">نور وهداية وتلاوة</span>
+                </div>
             </div>
             
+            <!-- Search & Controls -->
             <div class="nav-controls">
+                
+                <!-- Instant Search with Keyboard Shortcut -->
                 <div class="search-box">
-                    <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
-                    <input type="search" id="search-input" data-i18n-placeholder="search_placeholder" placeholder="Search..." autocomplete="off" spellcheck="false">
+                    <i class="fa-solid fa-magnifying-glass search-icon" aria-hidden="true"></i>
+                    <input type="search" id="search-input" data-i18n-placeholder="search_placeholder" data-i18n-aria="search_placeholder" placeholder="ابحث عن سورة، قارئ، أو إذاعة..." autocomplete="off" spellcheck="false">
+                    <span class="search-shortcut" id="search-shortcut-badge">/</span>
+                    <button class="search-clear-btn" id="search-clear-btn" aria-label="مسح البحث">
+                        <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+                    </button>
                 </div>
                 
-                <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">
+                <!-- Theme Mode Toggle -->
+                <button class="icon-btn" id="theme-toggle" data-i18n-title="theme_toggle_title" data-i18n-aria="theme_toggle_title" aria-label="تبديل المظهر الليلي والفاتح" title="تبديل المظهر">
                     <i class="fa-solid fa-moon" aria-hidden="true"></i>
                 </button>
 
+                <!-- Language Selector -->
                 <div class="lang-selector">
                     <i class="fa-solid fa-globe" aria-hidden="true"></i>
-                    <select id="lang-select" aria-label="Select language">
+                    <select id="lang-select" data-i18n-aria="lang_select_title" aria-label="اختر لغة المنصة">
+                        <option value="ar">العربية</option>
                         <option value="en">English</option>
                     </select>
                 </div>
+
             </div>
         </div>
         
-        <!-- Navigation Tabs -->
-        <nav class="main-tabs-container" aria-label="Main navigation">
+        <!-- Navigation Tabs (Read, Listen, Radios, Bookmarks) -->
+        <nav class="main-tabs-container" aria-label="القائمة الرئيسية">
             <div class="main-tabs" role="tablist">
                 <button class="tab-btn active" data-tab="tab-reader" role="tab" aria-selected="true" aria-controls="tab-reader">
-                    <i class="fa-solid fa-book-open" aria-hidden="true"></i> <span data-i18n="tab_read">Read</span>
+                    <i class="fa-solid fa-book-open" aria-hidden="true"></i>
+                    <span data-i18n="tab_read">المصحف الشريف</span>
                 </button>
                 <button class="tab-btn" data-tab="tab-reciters" role="tab" aria-selected="false" aria-controls="tab-reciters">
-                    <i class="fa-solid fa-headphones" aria-hidden="true"></i> <span data-i18n="tab_listen">Listen</span>
+                    <i class="fa-solid fa-headphones" aria-hidden="true"></i>
+                    <span data-i18n="tab_listen">أصوات القراء</span>
                 </button>
                 <button class="tab-btn" data-tab="tab-radios" role="tab" aria-selected="false" aria-controls="tab-radios">
-                    <i class="fa-solid fa-radio" aria-hidden="true"></i> <span data-i18n="tab_radios">Radios</span>
+                    <i class="fa-solid fa-tower-broadcast" aria-hidden="true"></i>
+                    <span data-i18n="tab_radios">الإذاعات المباشرة</span>
+                </button>
+                <button class="tab-btn" data-tab="tab-bookmarks" role="tab" aria-selected="false" aria-controls="tab-bookmarks">
+                    <i class="fa-solid fa-bookmark" aria-hidden="true"></i>
+                    <span data-i18n="tab_bookmarks">المفضلة والعلامات</span>
                 </button>
             </div>
         </nav>
     </header>
 
+    <!-- Main Content Container -->
     <main class="main-container" role="main">
         
-        <!-- TAB: READER -->
+        <!-- ================================================================ -->
+        <!-- TAB 1: QURAN READER (المصحف الشريف) -->
+        <!-- ================================================================ -->
         <div id="tab-reader" class="tab-pane active" role="tabpanel">
+            
             <!-- Surah List View -->
             <section id="surah-list-view" class="view-section active">
-                <div class="page-header">
-                    <h2 data-i18n="hero_title">The Holy Quran</h2>
-                    <p data-i18n="hero_subtitle">Read, study, and learn The Noble Quran.</p>
-                </div>
                 
-                <div id="loading-spinner" class="spinner" role="status">
-                    <i class="fa-solid fa-circle-notch fa-spin" aria-hidden="true"></i>
-                    <span class="sr-only">Loading...</span>
+                <!-- Hero Banner with Daily Inspiration -->
+                <div class="hero-banner glass-card">
+                    <div class="hero-content">
+                        <div class="hero-text">
+                            <h2><span data-i18n="hero_title">القرآن الكريم</span></h2>
+                            <p data-i18n="hero_subtitle">اقرأ، تدبر، واستمع إلى آيات الذكر الحكيم بأجمل التلاوات القرآنية.</p>
+                            
+                            <!-- Quick Stats -->
+                            <div class="hero-stats">
+                                <div class="stat-item">
+                                    <span class="stat-value">114</span>
+                                    <span class="stat-label" data-i18n="stat_surahs">سورة كريمة</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-value">6,236</span>
+                                    <span class="stat-label" data-i18n="stat_verses">آية مباركة</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-value">250+</span>
+                                    <span class="stat-label" data-i18n="stat_reciters">قارئ وشيخ</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-value">120+</span>
+                                    <span class="stat-label" data-i18n="stat_radios">إذاعة حية</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Daily Ayah Card -->
+                        <div class="daily-ayah-card" id="daily-ayah-card">
+                            <span class="daily-ayah-badge">
+                                <i class="fa-solid fa-sparkles"></i> <span data-i18n="daily_verse">آية وتدبر</span>
+                            </span>
+                            <div class="daily-ayah-text" id="daily-ayah-text">
+                                إِنَّ هَـٰذَا ٱلْقُرْءَانَ يَهْدِى لِلَّتِى هِىَ أَقْوَمُ
+                            </div>
+                            <div class="daily-ayah-translation" id="daily-ayah-trans">
+                                "Indeed, this Qur'an guides to that which is most suitable."
+                            </div>
+                            <div class="daily-ayah-ref">
+                                <span>سورة الإسراء • الآية 9</span>
+                                <button class="action-btn-circle" id="daily-ayah-play" data-i18n-title="listen_ayah" data-i18n-aria="listen_ayah" title="استمع للآية" aria-label="استمع للآية">
+                                    <i class="fa-solid fa-play"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
                 </div>
 
+                <!-- Filter Chips Bar -->
+                <div class="filter-chips-bar" role="toolbar" aria-label="تصفية السور">
+                    <button class="chip-btn active" data-filter="all">
+                        <i class="fa-solid fa-layer-group"></i> <span data-i18n="filter_all">جميع السور (114)</span>
+                    </button>
+                    <button class="chip-btn" data-filter="meccan">
+                        <i class="fa-solid fa-kaaba"></i> <span data-i18n="filter_meccan">السور المكية</span>
+                    </button>
+                    <button class="chip-btn" data-filter="medinan">
+                        <i class="fa-solid fa-mosque"></i> <span data-i18n="filter_medinan">السور المدنية</span>
+                    </button>
+                    <button class="chip-btn" data-filter="popular">
+                        <i class="fa-solid fa-star"></i> <span data-i18n="filter_popular">السور الأكثر قراءة</span>
+                    </button>
+                </div>
+                
+                <!-- Loading Shimmer Skeletons -->
+                <div id="loading-spinner" class="skeleton-grid" role="status" aria-label="جاري تحميل السور...">
+                    <div class="skeleton-card"><div class="skeleton-box" style="width:46px;height:46px;border-radius:12px;"></div><div style="flex:1;"><div class="skeleton-box" style="height:18px;width:60%;margin-bottom:8px;"></div><div class="skeleton-box" style="height:12px;width:40%;"></div></div></div>
+                    <div class="skeleton-card"><div class="skeleton-box" style="width:46px;height:46px;border-radius:12px;"></div><div style="flex:1;"><div class="skeleton-box" style="height:18px;width:60%;margin-bottom:8px;"></div><div class="skeleton-box" style="height:12px;width:40%;"></div></div></div>
+                    <div class="skeleton-card"><div class="skeleton-box" style="width:46px;height:46px;border-radius:12px;"></div><div style="flex:1;"><div class="skeleton-box" style="height:18px;width:60%;margin-bottom:8px;"></div><div class="skeleton-box" style="height:12px;width:40%;"></div></div></div>
+                    <div class="skeleton-card"><div class="skeleton-box" style="width:46px;height:46px;border-radius:12px;"></div><div style="flex:1;"><div class="skeleton-box" style="height:18px;width:60%;margin-bottom:8px;"></div><div class="skeleton-box" style="height:12px;width:40%;"></div></div></div>
+                    <div class="skeleton-card"><div class="skeleton-box" style="width:46px;height:46px;border-radius:12px;"></div><div style="flex:1;"><div class="skeleton-box" style="height:18px;width:60%;margin-bottom:8px;"></div><div class="skeleton-box" style="height:12px;width:40%;"></div></div></div>
+                    <div class="skeleton-card"><div class="skeleton-box" style="width:46px;height:46px;border-radius:12px;"></div><div style="flex:1;"><div class="skeleton-box" style="height:18px;width:60%;margin-bottom:8px;"></div><div class="skeleton-box" style="height:12px;width:40%;"></div></div></div>
+                </div>
+
+                <!-- Surahs Grid -->
                 <div class="surah-grid" id="surah-grid"></div>
             </section>
 
-            <!-- Surah Detail View -->
+            <!-- Surah Detail & Verses Reading View -->
             <section id="surah-detail-view" class="view-section">
-                <div class="detail-header glass-card">
-                    <button id="back-button" class="btn-icon" aria-label="Back to Surahs">
-                        <i class="fa-solid fa-arrow-left" aria-hidden="true"></i> <span data-i18n="back_to_surahs">Back to Surahs</span>
-                    </button>
-                    <div class="surah-title-info">
+                
+                <!-- Sticky Surah Navigation Bar -->
+                <div class="reader-header-bar glass-card">
+                    <div class="reader-nav-actions">
+                        <button id="back-button" class="btn-back" data-i18n-aria="back_to_surahs" aria-label="العودة لقائمة السور">
+                            <i class="fa-solid fa-arrow-right" aria-hidden="true"></i> <span data-i18n="back_to_surahs">العودة للسور</span>
+                        </button>
+                    </div>
+
+                    <div class="reader-title-center">
                         <h2 id="detail-surah-name">--</h2>
                         <p id="detail-surah-trans">--</p>
+                        <div class="reader-meta-chips">
+                            <span id="detail-surah-type" class="revelation-badge meccan">--</span>
+                            <span id="detail-surah-verses" class="revelation-badge medinan">--</span>
+                        </div>
                     </div>
-                    <div class="surah-meta">
-                        <span id="detail-surah-type" class="badge">--</span>
-                        <span id="detail-surah-verses" class="badge">-- <span data-i18n="verses">Verses</span></span>
+
+                    <!-- Reader Controls (Font Scaling & Audio Trigger) -->
+                    <div class="reader-controls-cluster">
+                        <button id="play-entire-surah-btn" class="btn-primary" data-i18n-aria="play_surah" aria-label="استمع للسورة كاملة">
+                            <i class="fa-solid fa-circle-play" aria-hidden="true"></i>
+                            <span data-i18n="play_surah">استماع للسورة</span>
+                        </button>
+
+                        <div class="font-scaler" data-i18n-title="font_size" title="حجم الخط">
+                            <button class="font-scale-btn" id="font-decrease-btn" data-i18n-title="font_size" aria-label="تصغير الخط">A-</button>
+                            <button class="font-scale-btn" id="font-reset-btn" data-i18n-title="font_size" aria-label="إعادة ضبط حجم الخط">A</button>
+                            <button class="font-scale-btn" id="font-increase-btn" data-i18n-title="font_size" aria-label="تكبير الخط">A+</button>
+                        </div>
                     </div>
                 </div>
 
+                <!-- Loading Verses Shimmer -->
                 <div id="detail-loading-spinner" class="spinner" style="display: none;" role="status">
                     <i class="fa-solid fa-circle-notch fa-spin" aria-hidden="true"></i>
-                    <span class="sr-only">Loading verses...</span>
+                    <span class="sr-only">جاري تحميل الآيات...</span>
                 </div>
 
+                <!-- Verses Container -->
                 <div class="verses-container" id="verses-container"></div>
             </section>
         </div>
 
-        <!-- TAB: RECITERS -->
+        <!-- ================================================================ -->
+        <!-- TAB 2: RECITERS & AUDIO RECITATIONS (أصوات القراء) -->
+        <!-- ================================================================ -->
         <div id="tab-reciters" class="tab-pane" role="tabpanel">
             
+            <!-- Reciters List View -->
             <section id="reciters-list-view" class="view-section active">
                 <div class="page-header">
-                    <h2 data-i18n="reciters_title">Audio Recitations</h2>
-                    <p data-i18n="reciters_subtitle">Listen to beautiful recitations of the Quran.</p>
+                    <h2 data-i18n="reciters_title">أصوات القراء والتلاوات</h2>
+                    <p data-i18n="reciters_subtitle">استمع لأعذب التلاوات القرآنية المرتلة والمجودة لكبار قراء العالم الإسلامي.</p>
                 </div>
                 
                 <div id="reciters-loading-spinner" class="spinner" role="status">
                     <i class="fa-solid fa-circle-notch fa-spin" aria-hidden="true"></i>
-                    <span class="sr-only">Loading reciters...</span>
+                    <span class="sr-only">جاري تحميل القراء...</span>
                 </div>
 
                 <div class="surah-grid" id="reciters-grid"></div>
             </section>
 
+            <!-- Reciter Detail & Surah Audios View -->
             <section id="reciter-detail-view" class="view-section">
-                <div class="detail-header glass-card">
-                    <button id="reciter-back-button" class="btn-icon" aria-label="Back to Reciters">
-                        <i class="fa-solid fa-arrow-left" aria-hidden="true"></i> <span data-i18n="back_to_reciters">Back to Reciters</span>
-                    </button>
-                    <div class="surah-title-info">
-                        <h2 id="detail-reciter-name">--</h2>
-                        <p id="detail-reciter-rewaya">--</p>
+                <div class="reader-header-bar glass-card">
+                    <div class="reader-nav-actions">
+                        <button id="reciter-back-button" class="btn-back" data-i18n-aria="back_to_reciters" aria-label="العودة لقائمة القراء">
+                            <i class="fa-solid fa-arrow-right" aria-hidden="true"></i> <span data-i18n="back_to_reciters">العودة للقراء</span>
+                        </button>
                     </div>
-                    <div class="header-actions" style="margin-top: 1.5rem;">
-                        <button id="download-all-btn" class="btn-primary" aria-label="Download All">
-                            <i class="fa-solid fa-download" aria-hidden="true"></i> <span data-i18n="download_all">Download All</span>
+
+                    <div class="reader-title-center">
+                        <h2 id="detail-reciter-name" style="font-size: 2.2rem;">--</h2>
+                        <p id="detail-reciter-rewaya" style="color: var(--color-primary);">--</p>
+                    </div>
+
+                    <div class="reader-controls-cluster">
+                        <button id="download-all-btn" class="btn-primary" data-i18n-aria="download_all" aria-label="تحميل المصحف كاملاً">
+                            <i class="fa-solid fa-cloud-arrow-down" aria-hidden="true"></i> <span data-i18n="download_all">تحميل المصحف كاملاً</span>
                         </button>
                     </div>
                 </div>
@@ -149,78 +298,159 @@
             </section>
         </div>
 
-        <!-- TAB: RADIOS -->
+        <!-- ================================================================ -->
+        <!-- TAB 3: LIVE RADIOS (الإذاعات المباشرة) -->
+        <!-- ================================================================ -->
         <div id="tab-radios" class="tab-pane" role="tabpanel">
             <div class="page-header">
-                <h2 data-i18n="radios_title">Live Radios</h2>
-                <p data-i18n="radios_subtitle">24/7 continuous Quran broadcasts.</p>
+                <h2 data-i18n="radios_title">الإذاعات القرآنية المباشرة</h2>
+                <p data-i18n="radios_subtitle">بث قرآني مباشر عالي النقاء على مدار 24 ساعة بمختلف الروايات والتفاسير.</p>
             </div>
             
             <div id="radios-loading-spinner" class="spinner" role="status">
                 <i class="fa-solid fa-circle-notch fa-spin" aria-hidden="true"></i>
-                <span class="sr-only">Loading radios...</span>
+                <span class="sr-only">جاري تحميل الإذاعات...</span>
             </div>
 
             <div class="surah-grid" id="radios-grid"></div>
         </div>
 
+        <!-- ================================================================ -->
+        <!-- TAB 4: BOOKMARKS & FAVORITES (العلامات المرجعية والمفضلة) -->
+        <!-- ================================================================ -->
+        <div id="tab-bookmarks" class="tab-pane" role="tabpanel">
+            <div class="page-header">
+                <h2 data-i18n="bookmarks_title">العلامات المرجعية والمفضلة</h2>
+                <p data-i18n="bookmarks_subtitle">الآيات والسور المحفوظة للمتابعة والقراءة لاحقاً.</p>
+            </div>
+            
+            <div id="bookmarks-container" class="verses-container">
+                <div style="text-align: center; padding: 4rem 1rem; color: var(--color-text-muted);" id="bookmarks-empty-state">
+                    <i class="fa-regular fa-bookmark" style="font-size: 3rem; margin-bottom: 1rem; opacity: 0.5;"></i>
+                    <p data-i18n="no_bookmarks">لم تقم بحفظ أي آيات مرجعية بعد. اضغط على أيقونة العلامة المرجعية بجانب أي آية لحفظها هنا.</p>
+                </div>
+            </div>
+        </div>
+
     </main>
 
-    <!-- Global Audio Player -->
-    <div class="global-audio-player glass-nav" id="audio-player-container" style="display: none;" role="region" aria-label="Audio Player">
+    <!-- ================================================================ -->
+    <!-- GLOBAL FLOATING AUDIO PLAYER DOCK -->
+    <!-- ================================================================ -->
+    <div class="global-audio-player" id="audio-player-container" style="display: none;" role="region" aria-label="مشغل الصوت">
         <audio id="audio-element" preload="auto"></audio>
         
+        <!-- Track Artwork & Info -->
         <div class="player-info">
-            <div class="player-icon" id="player-icon-wrapper"><i class="fa-solid fa-music" aria-hidden="true"></i></div>
+            <div class="player-artwork" id="player-artwork">
+                <div class="equalizer-bars">
+                    <div class="eq-bar"></div>
+                    <div class="eq-bar"></div>
+                    <div class="eq-bar"></div>
+                    <div class="eq-bar"></div>
+                </div>
+            </div>
             <div class="player-text">
                 <h4 id="player-title">--</h4>
                 <p id="player-subtitle">--</p>
             </div>
         </div>
 
-        <div class="player-controls">
-            <button id="player-play-btn" class="ctrl-btn" aria-label="Play/Pause"><i class="fa-solid fa-play" aria-hidden="true"></i></button>
-        </div>
+        <!-- Center Controls & Seek Bar -->
+        <div class="player-center-section">
+            <div class="player-buttons-row">
+                <button class="player-ctrl-btn" id="player-repeat-btn" data-i18n-title="repeat" data-i18n-aria="repeat" title="تكرار التشغيل" aria-label="تكرار التشغيل">
+                    <i class="fa-solid fa-repeat" aria-hidden="true"></i>
+                </button>
+                <button class="player-ctrl-btn" id="player-prev-btn" data-i18n-title="previous" data-i18n-aria="previous" title="المقطع السابق" aria-label="المقطع السابق">
+                    <i class="fa-solid fa-backward-step" aria-hidden="true"></i>
+                </button>
+                <button class="player-play-main" id="player-play-btn" data-i18n-title="play_pause" data-i18n-aria="play_pause" title="تشغيل / إيقاف" aria-label="تشغيل أو إيقاف">
+                    <i class="fa-solid fa-play" aria-hidden="true"></i>
+                </button>
+                <button class="player-ctrl-btn" id="player-next-btn" data-i18n-title="next" data-i18n-aria="next" title="المقطع التالي" aria-label="المقطع التالي">
+                    <i class="fa-solid fa-forward-step" aria-hidden="true"></i>
+                </button>
+                <button class="speed-badge-btn" id="player-speed-btn" data-i18n-title="playback_speed" data-i18n-aria="playback_speed" title="سرعة التشغيل" aria-label="سرعة التشغيل">
+                    1.0x
+                </button>
+            </div>
 
-        <div class="player-progress-container">
-            <span id="player-time-current">00:00</span>
-            <input type="range" id="player-progress" value="0" min="0" max="100" aria-label="Seek">
-            <span id="player-time-total">00:00</span>
+            <!-- Progress Seekbar -->
+            <div class="player-progress-container">
+                <span class="player-time" id="player-time-current">00:00</span>
+                <input type="range" id="player-progress" value="0" min="0" max="100" aria-label="شريط التقدم">
+                <span class="player-time" id="player-time-total">00:00</span>
+            </div>
         </div>
         
-        <div class="player-volume">
-            <i class="fa-solid fa-volume-high" id="volume-icon" aria-hidden="true"></i>
-            <input type="range" id="player-volume-slider" value="80" min="0" max="100" aria-label="Volume">
+        <!-- Right Controls (Volume, Close) -->
+        <div class="player-right-controls">
+            <div class="player-volume-box">
+                <i class="fa-solid fa-volume-high" id="volume-icon" role="button" tabindex="0" data-i18n-title="volume" data-i18n-aria="volume" aria-label="مستوى الصوت" title="مستوى الصوت"></i>
+                <input type="range" id="player-volume-slider" value="85" min="0" max="100" aria-label="مستوى الصوت">
+            </div>
+            
+            <button class="player-close-btn" id="player-close-btn" data-i18n-title="close_player" data-i18n-aria="close_player" aria-label="إغلاق المشغل" title="إغلاق">
+                <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+            </button>
         </div>
-        
-        <button id="player-close-btn" class="ctrl-btn-close" aria-label="Close player"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
     </div>
 
-    <!-- Toast Notifications -->
-    <div id="toast-container" aria-live="polite" aria-atomic="true"></div>
+    <!-- ================================================================ -->
+    <!-- TAFSIR MODAL (نافذة التفسير الميسر) -->
+    <!-- ================================================================ -->
+    <div id="tafsir-modal" class="modal-overlay" style="display: none;" role="dialog" aria-modal="true" aria-labelledby="tafsir-modal-title">
+        <div class="modal-content tafsir-modal-content">
+            <div class="tafsir-modal-header">
+                <h3 id="tafsir-modal-title" data-i18n="tafsir_title">تفسير الآية الكريمة</h3>
+                <button class="icon-btn" id="close-tafsir-btn" data-i18n-aria="close" data-i18n-title="close" aria-label="إغلاق" title="إغلاق">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="tafsir-ayah-box" id="tafsir-modal-ayah">--</div>
+            <div id="tafsir-loading" class="spinner" style="display: none; padding: 2rem;">
+                <i class="fa-solid fa-circle-notch fa-spin"></i>
+            </div>
+            <div class="tafsir-text" id="tafsir-modal-text">--</div>
+        </div>
+    </div>
 
-    <!-- Bulk Download Modal -->
+    <!-- ================================================================ -->
+    <!-- BULK DOWNLOAD MODAL (نافذة التحميل المتعدد) -->
+    <!-- ================================================================ -->
     <div id="download-modal" class="modal-overlay" style="display: none;" role="dialog" aria-modal="true" aria-labelledby="download-modal-title">
-        <div class="modal-content glass-card">
-            <h3 id="download-modal-title" data-i18n="downloading_files">Downloading Files...</h3>
+        <div class="modal-content">
+            <div style="font-size: 2.5rem; color: var(--color-primary); margin-bottom: 1rem;">
+                <i class="fa-solid fa-cloud-arrow-down fa-bounce"></i>
+            </div>
+            <h3 id="download-modal-title" data-i18n="downloading_files">جاري تحميل السور...</h3>
             <p id="download-modal-status" class="modal-status">0 / 0</p>
             <div class="progress-bar-container">
                 <div id="download-progress-fill" class="progress-bar-fill"></div>
             </div>
             <p id="download-modal-filename" class="modal-filename">--</p>
-            <div style="margin-top: 1.5rem; text-align: center;">
-                <button id="cancel-download-btn" class="btn-secondary" data-i18n="cancel">Cancel</button>
+            <div style="margin-top: 1.75rem;">
+                <button id="cancel-download-btn" class="btn-secondary" data-i18n="cancel">إلغاء التحميل</button>
             </div>
         </div>
     </div>
 
+    <!-- Toast Notification Hub -->
+    <div id="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+    <!-- Modern Glass Footer -->
     <footer class="glass-footer" role="contentinfo">
-        <p><span data-i18n="built_with">Built with</span> <i class="fa-solid fa-heart" style="color: var(--nord11);" aria-hidden="true"></i> <span data-i18n="by">by</span> <strong>NORD PROGRAMME</strong></p>
+        <p>
+            <span data-i18n="built_with">تم التصميم والتطوير بعناية فائقة</span> 
+            <i class="fa-solid fa-heart" style="color: var(--emerald-500); margin: 0 0.25rem;" aria-hidden="true"></i> 
+            <span data-i18n="by">لخدمة كتاب الله العزيز</span> • 
+            <strong>NORD PROGRAMME</strong>
+        </p>
     </footer>
 
-    <a href="https://panel.octenium.com/signup?invited=63801290"><img src="https://cdn.octenium.com/media/banners/banner_468x60.png" width="468" height="60"></a>
-
-    <!-- Scripts -->
+    <!-- Translations & Application Scripts -->
+    <script src="translations.js"></script>
     <script src="app.js"></script>
 </body>
 </html>
