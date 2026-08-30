@@ -412,6 +412,10 @@ body {
    6. HEADER & LUXURY BRAND CREST
    -------------------------------------------------------------------------- */
 
+/* --------------------------------------------------------------------------
+   6. LUXURY GLASS NAVIGATION & SACRED SEARCH CAPSULE
+   -------------------------------------------------------------------------- */
+
 .glass-nav {
     position: sticky;
     top: 0;
@@ -420,18 +424,35 @@ body {
     border-left: none;
     border-right: none;
     border-bottom: 1px solid var(--color-border-subtle);
-    padding: 0.85rem 0 0;
-    box-shadow: 0 6px 25px -4px rgba(0, 0, 0, 0.2);
+    padding: 0.75rem 0 0;
+    box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.35);
+    background: var(--color-surface-glass-elevated);
+    backdrop-filter: blur(28px);
+    -webkit-backdrop-filter: blur(28px);
+    transition: all var(--duration-normal) var(--ease-out);
 }
 
 .nav-container {
-    max-width: 1280px;
+    max-width: 1320px;
     margin: 0 auto;
     padding: 0 var(--space-6);
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: var(--space-4);
+    gap: var(--space-5);
+}
+
+/* Nav Top Bar (Desktop: contents / Mobile: flex row 1) */
+.nav-top-bar {
+    display: contents;
+}
+
+/* Nav Start Group (Hamburger + Brand) */
+.nav-start-group {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-shrink: 0;
 }
 
 /* Brand Emblem with Rub-el-Hizb Sacred Star Glow */
@@ -442,11 +463,12 @@ body {
     cursor: pointer;
     text-decoration: none;
     user-select: none;
+    flex-shrink: 0;
     transition: transform var(--duration-fast) var(--ease-spring);
 }
 
 .brand:hover {
-    transform: scale(1.02);
+    transform: scale(1.03);
 }
 
 .brand-icon-wrapper {
@@ -459,7 +481,6 @@ body {
     align-items: center;
     justify-content: center;
     color: var(--color-primary);
-    font-size: 1.45rem;
     box-shadow: 0 0 20px rgba(16, 185, 129, 0.25), inset 0 0 12px rgba(251, 191, 36, 0.15);
     position: relative;
     overflow: hidden;
@@ -485,7 +506,7 @@ body {
 }
 
 .brand h1 {
-    font-size: 1.4rem;
+    font-size: 1.45rem;
     font-weight: 800;
     letter-spacing: -0.02em;
     color: var(--color-text-primary);
@@ -513,94 +534,166 @@ body {
     font-weight: 500;
 }
 
-/* Nav Controls */
-.nav-controls {
-    display: flex;
-    align-items: center;
-    gap: 0.85rem;
+/* Luxury Sacred Search Capsule (Expanded Center) */
+.header-search-wrapper {
+    flex: 1;
+    max-width: 620px;
+    margin: 0 var(--space-4);
 }
 
-/* Luxury Search Input */
-.search-box {
+.luxury-search-box {
     position: relative;
     display: flex;
     align-items: center;
-}
-
-.search-box i.search-icon {
-    position: absolute;
-    left: 1.15rem;
-    color: var(--color-text-muted);
-    font-size: 0.95rem;
-    pointer-events: none;
-    transition: color var(--duration-fast);
-}
-
-.search-box input {
     background: var(--color-input-bg);
-    border: 1px solid var(--color-input-border);
-    color: var(--color-text-primary);
-    padding: 0.68rem 2.2rem 0.68rem 2.9rem;
+    border: 1px solid rgba(255, 255, 255, 0.12);
     border-radius: var(--radius-full);
-    font-family: inherit;
-    font-size: 0.925rem;
-    width: 270px;
-    outline: none;
+    padding: 0.3rem 0.5rem 0.3rem 0.85rem;
+    box-shadow: 0 4px 18px -2px rgba(0, 0, 0, 0.25), inset 0 1px 1px rgba(255, 255, 255, 0.06);
+    backdrop-filter: blur(16px);
     transition: all var(--duration-normal) var(--ease-spring);
-    backdrop-filter: blur(12px);
 }
 
-.search-box input:focus {
-    width: 330px;
-    border-color: var(--color-input-focus-border);
-    box-shadow: 0 0 0 3px var(--color-input-focus-ring), 0 10px 25px -5px rgba(0, 0, 0, 0.3);
+[dir="rtl"] .luxury-search-box {
+    padding: 0.3rem 0.85rem 0.3rem 0.5rem;
+}
+
+.luxury-search-box:hover {
+    border-color: rgba(52, 211, 153, 0.4);
+    box-shadow: 0 6px 22px -2px rgba(16, 185, 129, 0.18);
+}
+
+.luxury-search-box:focus-within {
+    border-color: var(--color-primary);
     background: var(--color-surface-solid);
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.22), 0 12px 32px -4px rgba(0, 0, 0, 0.45);
+    transform: translateY(-1px);
 }
 
-.search-box input:focus + i.search-icon {
+.search-icon-box {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    color: var(--emerald-400);
+    margin-right: 0.5rem;
+    flex-shrink: 0;
+    transition: all var(--duration-fast);
+}
+
+[dir="rtl"] .search-icon-box {
+    margin-right: 0;
+    margin-left: 0.5rem;
+}
+
+.luxury-search-box:focus-within .search-icon-box {
     color: var(--color-primary);
+    transform: scale(1.1);
 }
 
-.search-box input::placeholder {
+.search-scope-indicator {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--emerald-400);
+    background: rgba(16, 185, 129, 0.14);
+    border: 1px solid rgba(52, 211, 153, 0.3);
+    padding: 0.2rem 0.65rem;
+    border-radius: var(--radius-full);
+    white-space: nowrap;
+    margin-right: 0.5rem;
+    user-select: none;
+}
+
+[dir="rtl"] .search-scope-indicator {
+    margin-right: 0;
+    margin-left: 0.5rem;
+}
+
+.luxury-search-box input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    color: var(--color-text-primary);
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 500;
+    outline: none;
+    padding: 0.35rem 0.25rem;
+    min-width: 120px;
+}
+
+.luxury-search-box input::placeholder {
     color: var(--color-text-muted);
     opacity: 0.85;
+    font-size: 0.9rem;
 }
 
-.search-shortcut {
-    position: absolute;
-    right: 0.85rem;
-    padding: 0.15rem 0.45rem;
-    font-size: 0.72rem;
+.search-actions-box {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    flex-shrink: 0;
+}
+
+.search-results-pill {
+    font-size: 0.75rem;
     font-weight: 700;
-    color: var(--color-text-muted);
-    background: var(--color-surface-glass-elevated);
-    border: 1px solid var(--color-border-subtle);
-    border-radius: 4px;
-    pointer-events: none;
+    color: var(--gold-400);
+    background: rgba(245, 158, 11, 0.15);
+    border: 1px solid rgba(245, 158, 11, 0.35);
+    padding: 0.18rem 0.6rem;
+    border-radius: var(--radius-full);
+    white-space: nowrap;
 }
 
 .search-clear-btn {
-    position: absolute;
-    right: 0.65rem;
-    background: none;
+    background: rgba(255, 255, 255, 0.08);
     border: none;
     color: var(--color-text-muted);
-    width: 26px;
-    height: 26px;
+    width: 28px;
+    height: 28px;
     border-radius: 50%;
     cursor: pointer;
     display: none;
     align-items: center;
     justify-content: center;
     font-size: 0.85rem;
-    transition: color var(--duration-fast);
+    transition: all var(--duration-fast);
 }
 
 .search-clear-btn:hover {
-    color: var(--color-text-primary);
+    background: rgba(239, 68, 68, 0.2);
+    color: #ef4444;
+    transform: scale(1.1);
 }
 
-/* Icon Buttons */
+.search-shortcut {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.2rem 0.55rem;
+    font-size: 0.72rem;
+    font-weight: 800;
+    font-family: monospace;
+    color: var(--color-text-muted);
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 6px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+    user-select: none;
+    pointer-events: none;
+}
+
+/* Nav Controls */
+.nav-controls {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-shrink: 0;
+}
+
 .icon-btn {
     display: inline-flex;
     align-items: center;
@@ -668,72 +761,111 @@ body {
 }
 
 /* --------------------------------------------------------------------------
-   7. NAVIGATION TABS WITH GLOWING PILL
+   7. SEGMENTED FLOATING ISLAND NAVIGATION TABS
    -------------------------------------------------------------------------- */
 
 .main-tabs-container {
     margin-top: 0.85rem;
-    border-top: 1px solid var(--color-border-subtle);
+    padding-bottom: 0.65rem;
+    display: flex;
+    justify-content: center;
+}
+
+.main-tabs-glass-track {
+    background: rgba(12, 20, 43, 0.65);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: var(--radius-full);
+    padding: 0.35rem;
+    box-shadow: 0 8px 25px -4px rgba(0, 0, 0, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    max-width: 1280px;
+    width: 100%;
+    margin: 0 var(--space-6);
+}
+
+[data-theme="light"] .main-tabs-glass-track {
+    background: rgba(255, 255, 255, 0.9);
+    border-color: rgba(15, 23, 42, 0.08);
+    box-shadow: 0 6px 20px -4px rgba(15, 23, 42, 0.08);
 }
 
 .main-tabs {
-    max-width: 1280px;
-    margin: 0 auto;
-    padding: 0 var(--space-6);
     display: flex;
-    gap: var(--space-4);
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
+.main-tabs::-webkit-scrollbar {
+    display: none;
 }
 
 .tab-btn {
-    background: none;
-    border: none;
+    background: transparent;
+    border: 1px solid transparent;
     color: var(--color-text-muted);
     font-family: inherit;
-    font-size: 1rem;
+    font-size: 0.96rem;
     font-weight: 600;
-    padding: 0.95rem 1.35rem;
+    padding: 0.65rem 1.35rem;
+    border-radius: var(--radius-full);
     cursor: pointer;
     display: flex;
     align-items: center;
-    gap: 0.65rem;
+    gap: 0.6rem;
     position: relative;
+    white-space: nowrap;
     transition: all var(--duration-normal) var(--ease-out);
+    user-select: none;
 }
 
-.tab-btn i {
-    font-size: 1.1rem;
+.tab-icon-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.05rem;
     transition: transform var(--duration-fast) var(--ease-spring);
 }
 
 .tab-btn:hover {
     color: var(--color-text-primary);
+    background: rgba(255, 255, 255, 0.06);
 }
 
-.tab-btn:hover i {
+[data-theme="light"] .tab-btn:hover {
+    background: rgba(15, 23, 42, 0.04);
+}
+
+.tab-btn:hover .tab-icon-wrapper {
     transform: translateY(-2px);
 }
 
 .tab-btn.active {
-    color: var(--color-primary);
+    color: #ffffff;
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.35) 0%, rgba(5, 150, 105, 0.25) 100%), var(--color-surface-glass-elevated);
+    border-color: rgba(52, 211, 153, 0.45);
     font-weight: 700;
+    box-shadow: 0 4px 18px rgba(16, 185, 129, 0.25), inset 0 1px 1px rgba(255, 255, 255, 0.2);
 }
 
-.tab-btn::after {
-    content: '';
-    position: absolute;
-    bottom: -1px;
-    left: 0;
-    right: 0;
-    height: 3px;
-    background: linear-gradient(90deg, var(--emerald-400), var(--gold-400), var(--cyan-400));
-    border-radius: var(--radius-full) var(--radius-full) 0 0;
-    transform: scaleX(0);
-    transition: transform var(--duration-normal) var(--ease-spring);
-    box-shadow: 0 0 10px rgba(16, 185, 129, 0.6);
+[data-theme="light"] .tab-btn.active {
+    color: var(--emerald-900);
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.18) 0%, rgba(5, 150, 105, 0.12) 100%), #ffffff;
+    border-color: rgba(5, 150, 105, 0.35);
+    box-shadow: 0 4px 15px rgba(5, 150, 105, 0.15);
 }
 
-.tab-btn.active::after {
-    transform: scaleX(1);
+.tab-live-beacon {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    background: #ef4444;
+    border-radius: var(--radius-full);
+    box-shadow: 0 0 10px #ef4444;
+    animation: livePulse 1.4s infinite;
 }
 
 /* --------------------------------------------------------------------------
@@ -1416,6 +1548,8 @@ body {
     box-shadow: var(--color-card-shadow);
     transition: all var(--duration-normal) var(--ease-out);
     position: relative;
+    content-visibility: auto;
+    contain-intrinsic-size: 0 160px;
 }
 
 .verse-card:hover {
@@ -2254,3 +2388,2454 @@ body.player-open {
         display: none;
     }
 }
+
+/* ==========================================================================
+   17. QURAN & ISLAMIC LIVE TV CHANNELS THEATER
+   ========================================================================== */
+
+/* ==========================================================================
+   17. QURAN & ISLAMIC LIVE TV CHANNELS THEATER
+   ========================================================================== */
+
+/* Tab Live Pulsating Indicator */
+.tab-live-dot, .tab-live-beacon {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    background: #ef4444;
+    border-radius: var(--radius-full);
+    margin-right: 0.35rem;
+    box-shadow: 0 0 10px #ef4444;
+    animation: livePulse 1.4s infinite;
+}
+
+[dir="ltr"] .tab-live-dot, [dir="ltr"] .tab-live-beacon {
+    margin-right: 0;
+    margin-left: 0.35rem;
+}
+
+/* TV Hero Banner */
+.tv-hero-banner {
+    padding: var(--space-8);
+    margin-bottom: var(--space-6);
+    border-radius: var(--radius-2xl);
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.12) 0%, rgba(6, 78, 59, 0.28) 100%), var(--color-surface-glass);
+    border: 1px solid rgba(52, 211, 153, 0.28);
+    box-shadow: var(--shadow-glass-elevated);
+}
+
+.tv-hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(239, 68, 68, 0.18);
+    color: #f87171;
+    border: 1px solid rgba(239, 68, 68, 0.35);
+    padding: 0.3rem 0.95rem;
+    border-radius: var(--radius-full);
+    font-size: 0.85rem;
+    font-weight: 700;
+    margin-bottom: 0.75rem;
+}
+
+.live-pulse-dot {
+    width: 9px;
+    height: 9px;
+    background-color: #ef4444;
+    border-radius: 50%;
+    box-shadow: 0 0 12px #ef4444;
+    animation: livePulse 1.4s infinite;
+    display: inline-block;
+}
+
+@keyframes livePulse {
+    0% { transform: scale(0.95); opacity: 0.8; box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7); }
+    70% { transform: scale(1.15); opacity: 1; box-shadow: 0 0 0 8px rgba(239, 68, 68, 0); }
+    100% { transform: scale(0.95); opacity: 0.8; box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+}
+
+.tv-hero-content h2 {
+    font-size: 2.2rem;
+    font-weight: 800;
+    margin-bottom: 0.5rem;
+    color: var(--color-text-main);
+    background: linear-gradient(135deg, #ffffff 30%, var(--emerald-400) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+[data-theme="light"] .tv-hero-content h2 {
+    background: linear-gradient(135deg, var(--emerald-950) 30%, var(--emerald-700) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.tv-hero-content p {
+    color: var(--color-text-muted);
+    font-size: 1.05rem;
+    max-width: 800px;
+    line-height: 1.6;
+}
+
+/* Master Cinematic TV Theater Section */
+.tv-theater-section {
+    margin-bottom: var(--space-8);
+    border-radius: var(--radius-2xl);
+    background: var(--color-surface-glass-elevated);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.65);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Ambilight Ambient Glow Effect */
+.tv-ambient-glow {
+    position: absolute;
+    inset: -30px;
+    filter: blur(50px);
+    background: radial-gradient(circle at 50% 40%, rgba(16, 185, 129, 0.28), rgba(56, 189, 248, 0.15), transparent 70%);
+    opacity: 0.85;
+    z-index: 0;
+    pointer-events: none;
+    transition: opacity 0.5s ease;
+}
+
+.tv-player-wrapper {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    position: relative;
+    z-index: 1;
+}
+
+.video-container {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #050811;
+    overflow: hidden;
+}
+
+.video-container video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    background: #000000;
+}
+
+/* TV Player Overlay Controls */
+.tv-player-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0.8) 0%, transparent 20%, transparent 65%, rgba(0, 0, 0, 0.92) 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: var(--space-4) var(--space-5);
+    opacity: 0;
+    transition: opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    z-index: 10;
+    pointer-events: none;
+}
+
+.video-container:hover .tv-player-overlay,
+.video-container:focus-within .tv-player-overlay,
+.tv-player-overlay.controls-visible {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.tv-overlay-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
+
+.tv-live-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(239, 68, 68, 0.9);
+    color: #ffffff;
+    font-size: 0.82rem;
+    font-weight: 800;
+    padding: 0.28rem 0.85rem;
+    border-radius: var(--radius-full);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 4px 15px rgba(239, 68, 68, 0.5);
+    letter-spacing: 0.5px;
+}
+
+.tv-quality-pill {
+    background: rgba(15, 23, 42, 0.85);
+    color: var(--emerald-400);
+    border: 1px solid rgba(52, 211, 153, 0.4);
+    font-size: 0.82rem;
+    font-weight: 700;
+    padding: 0.28rem 0.85rem;
+    border-radius: var(--radius-full);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+}
+
+/* Center Play Button Overlay */
+.tv-player-center-btn {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    background: rgba(16, 185, 129, 0.9);
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.85rem;
+    cursor: pointer;
+    box-shadow: 0 0 30px rgba(16, 185, 129, 0.7);
+    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    pointer-events: auto;
+}
+
+.tv-player-center-btn:hover {
+    transform: translate(-50%, -50%) scale(1.12);
+    background: var(--emerald-400);
+}
+
+.tv-player-center-btn.is-playing {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.video-container:hover .tv-player-center-btn.is-playing {
+    opacity: 0.85;
+    pointer-events: auto;
+}
+
+/* TV Bottom Controls */
+.tv-player-controls-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    padding-top: var(--space-2);
+    pointer-events: auto;
+}
+
+.tv-controls-left, .tv-controls-right {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+}
+
+.tv-ctrl-btn {
+    background: rgba(255, 255, 255, 0.15);
+    color: #ffffff;
+    border: none;
+    border-radius: var(--radius-full);
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 1.05rem;
+    transition: all 0.2s ease;
+    backdrop-filter: blur(10px);
+}
+
+.tv-ctrl-btn:hover {
+    background: var(--emerald-500);
+    color: #ffffff;
+    transform: scale(1.08);
+    box-shadow: 0 0 15px rgba(16, 185, 129, 0.4);
+}
+
+.tv-volume-group {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.tv-volume-slider {
+    width: 85px;
+    accent-color: var(--emerald-500);
+    cursor: pointer;
+}
+
+.tv-channel-title-group {
+    display: flex;
+    flex-direction: column;
+    margin-right: 0.75rem;
+}
+
+[dir="ltr"] .tv-channel-title-group {
+    margin-right: 0;
+    margin-left: 0.75rem;
+}
+
+.tv-now-channel-name {
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: #ffffff;
+    text-shadow: 0 1px 4px rgba(0,0,0,0.8);
+}
+
+.tv-now-channel-meta {
+    font-size: 0.82rem;
+    color: var(--night-300);
+}
+
+/* TV Details Bar Below Video */
+.tv-details-bar {
+    padding: var(--space-5) var(--space-6);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--color-surface-glass);
+    border-top: 1px solid var(--color-border-subtle);
+    flex-wrap: wrap;
+    gap: var(--space-4);
+}
+
+.tv-channel-brand-box {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+}
+
+.tv-logo-wrapper {
+    width: 62px;
+    height: 62px;
+    border-radius: var(--radius-lg);
+    background: #ffffff;
+    padding: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.25);
+    flex-shrink: 0;
+}
+
+.tv-active-logo {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+.tv-brand-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+}
+
+.tv-live-status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.75rem;
+    font-weight: 800;
+    color: #ef4444;
+    background: rgba(239, 68, 68, 0.12);
+    padding: 0.15rem 0.55rem;
+    border-radius: var(--radius-full);
+    width: fit-content;
+}
+
+.tv-brand-info h3 {
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: var(--color-text-main);
+}
+
+.tv-brand-info p {
+    font-size: 0.92rem;
+    color: var(--color-text-muted);
+    max-width: 600px;
+    line-height: 1.5;
+}
+
+.tv-channel-badges-cluster {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+/* TV Channels Grid Header & Badge */
+.tv-channels-grid-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: var(--space-8) 0 var(--space-5);
+}
+
+.tv-channels-grid-header h3 {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--color-text-main);
+}
+
+.tv-channels-count {
+    background: rgba(16, 185, 129, 0.15);
+    color: var(--emerald-400);
+    padding: 0.35rem 0.95rem;
+    border-radius: var(--radius-full);
+    font-size: 0.88rem;
+    font-weight: 800;
+    border: 1px solid rgba(52, 211, 153, 0.3);
+}
+
+/* TV Channel Cards (Enhanced Luxury Grid) */
+.tv-channels-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: var(--space-4);
+}
+
+.tv-channel-card {
+    position: relative;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    padding: var(--space-4) var(--space-5);
+    border-radius: var(--radius-xl);
+    background: var(--color-surface-glass);
+    border: 1px solid var(--color-border-subtle);
+    overflow: hidden;
+}
+
+.tv-channel-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.15) 0%, transparent 60%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.tv-channel-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(52, 211, 153, 0.5);
+    background: var(--color-surface-glass-elevated);
+    box-shadow: 0 14px 30px -8px rgba(0, 0, 0, 0.4), 0 0 20px rgba(16, 185, 129, 0.2);
+}
+
+.tv-channel-card:hover::before {
+    opacity: 1;
+}
+
+.tv-channel-card.tv-active {
+    border-color: var(--emerald-400);
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.2), var(--color-surface-glass-elevated));
+    box-shadow: 0 0 25px rgba(16, 185, 129, 0.35), inset 0 0 0 1px rgba(52, 211, 153, 0.4);
+}
+
+.tv-card-logo-box {
+    width: 56px;
+    height: 56px;
+    border-radius: var(--radius-md);
+    background: #ffffff;
+    padding: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+    position: relative;
+    z-index: 1;
+}
+
+.tv-card-logo-box img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+.tv-card-info {
+    flex: 1;
+    min-width: 0;
+    position: relative;
+    z-index: 1;
+}
+
+.tv-card-info h4 {
+    font-size: 1.08rem;
+    font-weight: 800;
+    color: var(--color-text-main);
+    margin-bottom: 0.25rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.tv-card-info p {
+    font-size: 0.82rem;
+    color: var(--color-text-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.tv-card-status {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.35rem;
+    position: relative;
+    z-index: 1;
+}
+
+.tv-card-live-tag {
+    font-size: 0.72rem;
+    font-weight: 800;
+    color: #ef4444;
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    background: rgba(239, 68, 68, 0.12);
+    padding: 0.18rem 0.55rem;
+    border-radius: var(--radius-full);
+}
+
+/* Playing Equalizer Animation for Active TV Card */
+.tv-equalizer {
+    display: flex;
+    align-items: flex-end;
+    gap: 2px;
+    height: 12px;
+}
+
+.tv-eq-bar {
+    width: 2px;
+    background: var(--emerald-400);
+    border-radius: 1px;
+    animation: tvEqualize 1s infinite alternate ease-in-out;
+}
+
+.tv-eq-bar:nth-child(1) { height: 40%; animation-delay: 0.1s; }
+.tv-eq-bar:nth-child(2) { height: 90%; animation-delay: 0.3s; }
+.tv-eq-bar:nth-child(3) { height: 60%; animation-delay: 0.2s; }
+
+@keyframes tvEqualize {
+    0% { height: 20%; }
+    100% { height: 100%; }
+}
+
+/* Riwayah Moshafs Pill Selector in Reciter Detail */
+.reciter-moshaf-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+    justify-content: center;
+}
+
+.reciter-moshaf-pill {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid var(--color-border-subtle);
+    color: var(--color-text-muted);
+    padding: 0.35rem 0.85rem;
+    border-radius: var(--radius-full);
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.reciter-moshaf-pill:hover,
+.reciter-moshaf-pill.active {
+    background: var(--color-primary);
+    color: #ffffff;
+    border-color: var(--color-primary);
+}
+
+/* Mobile & Tablet Media Queries for TV Section */
+@media (max-width: 992px) {
+    .tv-theater-section {
+        border-radius: var(--radius-xl);
+    }
+    .tv-channels-grid {
+        grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    .tv-hero-banner {
+        padding: var(--space-5);
+    }
+    .tv-hero-content h2 {
+        font-size: 1.7rem;
+    }
+    .tv-details-bar {
+        padding: var(--space-4);
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .tv-channel-title-group {
+        display: none;
+    }
+    .tv-player-center-btn {
+        width: 56px;
+        height: 56px;
+        font-size: 1.4rem;
+    }
+    .tv-volume-slider {
+        width: 60px;
+    }
+    .tv-channels-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* ==========================================================================
+   18. SACRED GLASS DEDICATED FOOTER & SADAQAH JARIYAH
+   ========================================================================== */
+
+.glass-footer {
+    margin-top: auto;
+    background: var(--color-surface-glass-elevated);
+    border-top: 1px solid var(--color-border-subtle);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    padding: var(--space-8) var(--space-6) var(--space-10);
+    position: relative;
+    z-index: 10;
+    box-shadow: 0 -10px 30px -10px rgba(0, 0, 0, 0.4);
+}
+
+.footer-inner-container {
+    max-width: 900px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: center;
+    text-align: center;
+}
+
+.footer-dedication-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+    padding: var(--space-6) var(--space-8);
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.08) 0%, rgba(251, 191, 36, 0.05) 50%, rgba(6, 78, 59, 0.12) 100%);
+    border: 1px solid rgba(251, 191, 36, 0.25);
+    border-radius: var(--radius-2xl);
+    box-shadow: 0 12px 35px -10px rgba(0, 0, 0, 0.35), inset 0 1px 2px rgba(255, 255, 255, 0.1);
+    position: relative;
+    width: 100%;
+}
+
+.footer-rub-el-hizb {
+    font-size: 1.75rem;
+    color: var(--gold-400);
+    text-shadow: 0 0 15px rgba(251, 191, 36, 0.6);
+    line-height: 1;
+    margin-bottom: 0.2rem;
+}
+
+.footer-sadaqah-text {
+    font-size: 1.15rem;
+    font-weight: 700;
+    line-height: 1.7;
+    color: var(--color-text-primary);
+    max-width: 700px;
+}
+
+[data-theme="dark"] .footer-sadaqah-text {
+    background: linear-gradient(135deg, #ffffff 40%, var(--emerald-300) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.footer-divider {
+    width: 120px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold-400), transparent);
+    margin: 0.35rem 0;
+    opacity: 0.75;
+}
+
+.footer-author-text {
+    font-size: 0.95rem;
+    color: var(--color-text-muted);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+}
+
+.author-highlight {
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: var(--gold-400);
+    letter-spacing: 0.02em;
+}
+
+.footer-badge-year {
+    background: rgba(251, 191, 36, 0.15);
+    color: var(--gold-400);
+    border: 1px solid rgba(251, 191, 36, 0.35);
+    padding: 0.1rem 0.55rem;
+    border-radius: var(--radius-full);
+    font-size: 0.8rem;
+    font-weight: 800;
+    box-shadow: 0 2px 8px rgba(251, 191, 36, 0.2);
+}
+
+.footer-sep {
+    color: var(--color-border-hover);
+    margin: 0 0.2rem;
+}
+
+/* Header & Search Responsive Breakpoints */
+@media (max-width: 992px) {
+    .nav-container {
+        flex-wrap: wrap;
+        padding: 0 var(--space-4);
+        gap: var(--space-3);
+    }
+    .header-search-wrapper {
+        order: 3;
+        width: 100%;
+        max-width: 100%;
+        margin: 0.4rem 0 0;
+    }
+    .main-tabs-glass-track {
+        margin: 0 var(--space-3);
+    }
+    .tab-btn {
+        padding: 0.6rem 0.95rem;
+        font-size: 0.9rem;
+    }
+}
+
+@media (max-width: 640px) {
+    .brand h1 {
+        font-size: 1.25rem;
+    }
+    .brand-icon-wrapper {
+        width: 40px;
+        height: 40px;
+    }
+    .search-scope-indicator {
+        display: none;
+    }
+    .footer-dedication-box {
+        padding: var(--space-5) var(--space-4);
+    }
+    .footer-sadaqah-text {
+        font-size: 1rem;
+    }
+    .main-tabs {
+        justify-content: flex-start;
+    }
+}
+
+
+/* ==========================================================================
+   19. MOBILE HAMBURGER MENU & SLIDE-OUT DRAWER
+   ========================================================================== */
+
+/* Hamburger Toggle Button — hidden on tablet/desktop, visible on mobile */
+.mobile-menu-toggle {
+    display: none;
+}
+
+/* ---- Mobile Drawer Overlay (Dark scrim) ---- */
+.mobile-drawer-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 998;
+    background: rgba(0, 0, 0, 0.65);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity var(--duration-smooth) var(--ease-out),
+                visibility var(--duration-smooth) var(--ease-out);
+}
+
+.mobile-drawer-overlay.open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+/* ---- Mobile Drawer Sidebar ---- */
+.mobile-drawer {
+    position: fixed;
+    top: 0;
+    right: 0; /* RTL default — slides from right */
+    z-index: 999;
+    width: 300px;
+    max-width: 84vw;
+    height: 100vh;
+    height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    background: var(--color-surface-glass-elevated);
+    backdrop-filter: blur(32px);
+    -webkit-backdrop-filter: blur(32px);
+    border-left: 1px solid var(--color-border-subtle);
+    box-shadow: -12px 0 40px -8px rgba(0, 0, 0, 0.6);
+    transform: translateX(110%);
+    visibility: hidden;
+    pointer-events: none;
+    transition: transform var(--duration-smooth) var(--ease-spring),
+                visibility var(--duration-smooth) var(--ease-out);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
+[dir="ltr"] .mobile-drawer {
+    right: auto;
+    left: 0;
+    border-left: none;
+    border-right: 1px solid var(--color-border-subtle);
+    box-shadow: 12px 0 40px -8px rgba(0, 0, 0, 0.6);
+    transform: translateX(-110%);
+}
+
+.mobile-drawer.open {
+    transform: translateX(0);
+    visibility: visible;
+    pointer-events: auto;
+}
+
+/* --- Drawer Header --- */
+.mobile-drawer-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--space-5) var(--space-5);
+    border-bottom: 1px solid var(--color-border-subtle);
+    flex-shrink: 0;
+}
+
+.mobile-drawer-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+}
+
+.mobile-drawer-brand .brand-icon-wrapper {
+    width: 38px;
+    height: 38px;
+}
+
+.mobile-drawer-title {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: var(--color-text-primary);
+}
+
+.mobile-drawer-close {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: var(--radius-full);
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid var(--color-border-subtle);
+    color: var(--color-text-muted);
+    cursor: pointer;
+    font-size: 1.05rem;
+    transition: all var(--duration-fast);
+}
+
+.mobile-drawer-close:hover {
+    background: rgba(239, 68, 68, 0.15);
+    color: #ef4444;
+    border-color: rgba(239, 68, 68, 0.3);
+}
+
+/* --- Drawer Navigation Items --- */
+.mobile-drawer-nav {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: var(--space-4) var(--space-3);
+    gap: 0.3rem;
+}
+
+.mobile-drawer-item {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    padding: 0.85rem 1rem;
+    border-radius: var(--radius-lg);
+    background: transparent;
+    border: 1px solid transparent;
+    color: var(--color-text-secondary);
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all var(--duration-normal) var(--ease-out);
+    text-align: inherit;
+    width: 100%;
+}
+
+.mobile-drawer-item:hover {
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--color-text-primary);
+}
+
+[data-theme="light"] .mobile-drawer-item:hover {
+    background: rgba(15, 23, 42, 0.04);
+}
+
+.mobile-drawer-item.active {
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.2), rgba(5, 150, 105, 0.12));
+    border-color: rgba(52, 211, 153, 0.4);
+    color: var(--color-text-primary);
+    font-weight: 700;
+    box-shadow: 0 2px 12px rgba(16, 185, 129, 0.15);
+}
+
+[data-theme="light"] .mobile-drawer-item.active {
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.12), rgba(5, 150, 105, 0.08));
+    border-color: rgba(5, 150, 105, 0.3);
+    color: var(--emerald-800);
+}
+
+.mobile-drawer-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: var(--radius-md);
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--emerald-400);
+    font-size: 1.05rem;
+    flex-shrink: 0;
+    transition: all var(--duration-fast);
+}
+
+[data-theme="light"] .mobile-drawer-icon {
+    background: rgba(16, 185, 129, 0.08);
+    color: var(--emerald-600);
+}
+
+.mobile-drawer-item.active .mobile-drawer-icon {
+    background: rgba(16, 185, 129, 0.25);
+    color: var(--emerald-300);
+    box-shadow: 0 0 12px rgba(16, 185, 129, 0.2);
+}
+
+[data-theme="light"] .mobile-drawer-item.active .mobile-drawer-icon {
+    background: rgba(5, 150, 105, 0.18);
+    color: var(--emerald-700);
+}
+
+/* --- Drawer Footer --- */
+.mobile-drawer-footer {
+    padding: var(--space-4) var(--space-5);
+    border-top: 1px solid var(--color-border-subtle);
+    flex-shrink: 0;
+}
+
+.mobile-drawer-controls {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: var(--space-3);
+}
+
+.mobile-drawer-sadaqah {
+    font-size: 0.78rem;
+    color: var(--color-text-muted);
+    text-align: center;
+    line-height: 1.6;
+    opacity: 0.8;
+}
+
+/* ==========================================================================
+   20. RESPONSIVE BREAKPOINT: MOBILE (<768px) — TOP HEADER CONTROLS MODE
+   ========================================================================== */
+
+@media (max-width: 768px) {
+    /* Header Container & Top Row */
+    .glass-nav {
+        padding: 0.5rem 0 0.55rem;
+    }
+    
+    .nav-container {
+        padding: 0 var(--space-3);
+        display: flex;
+        flex-direction: column;
+        gap: 0.4rem;
+        width: 100%;
+    }
+
+    /* Fixed Row 1 on Mobile: [1. Hamburger -> 2. Brand] on Right, [3. Lang -> 4. Theme] on Left */
+    .nav-top-bar {
+        display: flex;
+        width: 100%;
+        justify-content: space-between;
+        align-items: center;
+        gap: 0.4rem;
+        flex-wrap: nowrap;
+    }
+
+    /* Group 1 (Right in RTL / Left in LTR): 1. Hamburger -> 2. Brand */
+    .nav-start-group {
+        display: flex;
+        align-items: center;
+        gap: 0.45rem;
+        flex-shrink: 0;
+    }
+
+    .mobile-menu-toggle {
+        display: inline-flex !important;
+        width: 38px;
+        height: 38px;
+        font-size: 1.05rem;
+        flex-shrink: 0;
+        margin: 0;
+        border-radius: var(--radius-md);
+        background: var(--color-input-bg);
+        border: 1px solid var(--color-border-subtle);
+        color: var(--color-text-primary);
+        align-items: center;
+        justify-content: center;
+    }
+
+    .main-tabs-container {
+        display: none !important;
+    }
+
+    .brand {
+        display: flex;
+        align-items: center;
+        gap: 0.45rem;
+        cursor: pointer;
+        flex-shrink: 0;
+    }
+
+    .brand-icon-wrapper {
+        width: 34px;
+        height: 34px;
+        flex-shrink: 0;
+        border-radius: var(--radius-md);
+    }
+
+    .brand-icon-wrapper svg {
+        width: 26px;
+        height: 26px;
+    }
+
+    .brand-text {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .brand h1 {
+        font-size: 1.05rem;
+        font-weight: 800;
+        line-height: 1.2;
+        margin: 0;
+        white-space: nowrap;
+        display: flex;
+        align-items: center;
+        gap: 0.3rem;
+    }
+
+    .brand-badge {
+        font-size: 0.58rem;
+        padding: 0.1rem 0.35rem;
+    }
+
+    .brand-tagline {
+        display: none;
+    }
+
+    /* Group 2 (Left in RTL / Right in LTR): 3. Language Selector -> 4. Theme Mode Toggle */
+    .nav-controls {
+        display: flex;
+        align-items: center;
+        gap: 0.35rem;
+        flex-shrink: 0;
+    }
+
+    .nav-controls .custom-lang-selector {
+        display: flex !important;
+        align-items: center;
+        height: 38px;
+        padding: 0 0.55rem;
+        gap: 0.3rem;
+        border-radius: var(--radius-full);
+        background: var(--color-input-bg);
+        border: 1px solid var(--color-border-subtle);
+        flex-shrink: 0;
+    }
+
+    .nav-controls .custom-lang-selector i {
+        font-size: 0.82rem;
+        color: var(--color-primary);
+        flex-shrink: 0;
+    }
+
+    .nav-controls .custom-lang-selector select {
+        font-size: 0.8rem;
+        font-weight: 700;
+        max-width: 66px;
+        background: transparent;
+        border: none;
+        outline: none;
+        color: var(--color-text-primary);
+        cursor: pointer;
+        padding: 0;
+    }
+
+    .nav-controls .theme-toggle-btn {
+        display: inline-flex !important;
+        width: 38px;
+        height: 38px;
+        font-size: 0.95rem;
+        flex-shrink: 0;
+        border-radius: var(--radius-full);
+        background: var(--color-input-bg);
+        border: 1px solid var(--color-border-subtle);
+        color: var(--color-text-primary);
+        align-items: center;
+        justify-content: center;
+    }
+
+    /* Row 2: Search Capsule */
+    .header-search-wrapper {
+        width: 100%;
+        max-width: 100%;
+        margin: 0;
+        order: unset;
+    }
+
+    .luxury-search-box {
+        padding: 0.25rem 0.6rem;
+        height: 40px;
+    }
+
+    .search-scope-indicator {
+        display: none;
+    }
+
+    .search-shortcut {
+        display: none;
+    }
+}
+
+@media (max-width: 375px) {
+    .nav-container {
+        padding: 0 var(--space-2);
+    }
+    .nav-top-bar {
+        gap: 0.25rem;
+    }
+    .nav-start-group {
+        gap: 0.35rem;
+    }
+    .mobile-menu-toggle {
+        width: 35px;
+        height: 35px;
+        font-size: 0.95rem;
+    }
+    .brand-icon-wrapper {
+        width: 30px;
+        height: 30px;
+    }
+    .brand-icon-wrapper svg {
+        width: 22px;
+        height: 22px;
+    }
+    .brand h1 {
+        font-size: 0.95rem;
+    }
+    .brand-badge {
+        display: none;
+    }
+    .nav-controls {
+        gap: 0.25rem;
+    }
+    .nav-controls .custom-lang-selector {
+        height: 35px;
+        padding: 0 0.4rem;
+        gap: 0.2rem;
+    }
+    .nav-controls .custom-lang-selector select {
+        font-size: 0.74rem;
+        max-width: 52px;
+    }
+    .nav-controls .theme-toggle-btn {
+        width: 35px;
+        height: 35px;
+        font-size: 0.88rem;
+    }
+    .luxury-search-box {
+        height: 38px;
+    }
+}
+
+/* ==========================================================================
+   SURAH READER QUICK NAVIGATION & FLOATING BACK TO TOP
+   ========================================================================== */
+
+.surah-bottom-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    margin-top: var(--space-8);
+    padding: var(--space-5) var(--space-6);
+    border-radius: var(--radius-2xl);
+    background: var(--color-surface-glass-elevated);
+    border: 1px solid var(--color-border-subtle);
+    box-shadow: var(--color-card-shadow);
+    flex-wrap: wrap;
+}
+
+.surah-nav-btn-wrapper {
+    flex: 1;
+    min-width: 140px;
+}
+
+.surah-nav-btn-wrapper.next {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.btn-surah-nav {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--color-border-subtle);
+    border-radius: var(--radius-xl);
+    padding: 0.65rem 1.25rem;
+    color: var(--color-text-primary);
+    font-family: inherit;
+    cursor: pointer;
+    transition: all var(--duration-fast) var(--ease-spring);
+}
+
+[data-theme="light"] .btn-surah-nav {
+    background: rgba(15, 23, 42, 0.03);
+}
+
+.btn-surah-nav:hover {
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.15), rgba(5, 150, 105, 0.1));
+    border-color: var(--emerald-400);
+    color: var(--color-primary);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px -4px rgba(16, 185, 129, 0.2);
+}
+
+.surah-nav-text {
+    display: flex;
+    flex-direction: column;
+    text-align: right;
+}
+
+[dir="ltr"] .surah-nav-text {
+    text-align: left;
+}
+
+.nav-label {
+    font-size: 0.75rem;
+    color: var(--color-text-muted);
+    font-weight: 500;
+}
+
+.nav-surah-name {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--color-text-primary);
+}
+
+.btn-back-to-top {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--color-border-subtle);
+    border-radius: var(--radius-full);
+    padding: 0.6rem 1.15rem;
+    font-family: inherit;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--color-text-secondary);
+    cursor: pointer;
+    transition: all var(--duration-fast);
+}
+
+.btn-back-to-top:hover {
+    background: var(--color-surface-hover);
+    color: var(--color-primary);
+    border-color: var(--color-border-hover);
+    transform: translateY(-2px);
+}
+
+/* Floating Back To Top Button */
+.floating-back-to-top {
+    position: fixed;
+    bottom: 95px;
+    right: 24px;
+    z-index: 95;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--color-surface-glass-elevated);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--color-border-subtle);
+    color: var(--color-primary);
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.4), 0 0 15px rgba(16, 185, 129, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(20px) scale(0.85);
+    transition: all var(--duration-normal) var(--ease-spring);
+}
+
+[dir="ltr"] .floating-back-to-top {
+    right: auto;
+    left: 24px;
+}
+
+.floating-back-to-top.visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0) scale(1);
+}
+
+.floating-back-to-top:hover {
+    background: var(--grad-emerald-mystic);
+    color: #ffffff;
+    border-color: rgba(52, 211, 153, 0.8);
+    transform: translateY(-4px) scale(1.08);
+    box-shadow: 0 14px 30px -4px rgba(16, 185, 129, 0.4);
+}
+
+.floating-back-to-top:active {
+    transform: translateY(0) scale(0.95);
+}
+
+@media (max-width: 768px) {
+    .floating-back-to-top {
+        bottom: 85px;
+        right: 16px;
+        width: 40px;
+        height: 40px;
+        font-size: 1rem;
+    }
+    [dir="ltr"] .floating-back-to-top {
+        left: 16px;
+    }
+    .surah-bottom-nav {
+        flex-direction: column;
+        align-items: stretch;
+        padding: var(--space-4);
+        gap: var(--space-3);
+    }
+    .surah-nav-btn-wrapper {
+        width: 100%;
+    }
+    .btn-surah-nav {
+        width: 100%;
+        justify-content: space-between;
+    }
+    .btn-back-to-top {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+/* ==========================================================================
+   21. PROPHETIC HADITH SECTION LUXURY STYLING (HadeethEnc API Integration)
+   ========================================================================== */
+
+/* Hadith Hero Banner */
+.hadith-hero-banner {
+    padding: var(--space-8);
+    margin-bottom: var(--space-6);
+    border-radius: var(--radius-2xl);
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.1) 0%, rgba(245, 158, 11, 0.08) 50%, rgba(6, 78, 59, 0.22) 100%), var(--color-surface-glass);
+    border: 1px solid rgba(52, 211, 153, 0.28);
+    box-shadow: var(--shadow-glass-elevated);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+    position: relative;
+    overflow: hidden;
+}
+
+.hadith-hero-content {
+    max-width: 900px;
+}
+
+.hadith-hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(245, 158, 11, 0.15);
+    color: #fbbf24;
+    border: 1px solid rgba(245, 158, 11, 0.35);
+    padding: 0.35rem 1rem;
+    border-radius: var(--radius-full);
+    font-size: 0.85rem;
+    font-weight: 700;
+    margin-bottom: 0.75rem;
+}
+
+.hadith-hero-content h2 {
+    font-size: 2.2rem;
+    font-weight: 800;
+    margin-bottom: 0.5rem;
+    color: var(--color-text-main);
+    background: linear-gradient(135deg, #ffffff 30%, #fbbf24 80%, var(--emerald-400) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+[data-theme="light"] .hadith-hero-content h2 {
+    background: linear-gradient(135deg, var(--emerald-950) 30%, #b45309 80%, var(--emerald-700) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.hadith-hero-content p {
+    color: var(--color-text-muted);
+    font-size: 1.05rem;
+    line-height: 1.7;
+}
+
+/* Daily Hadith Card */
+.daily-hadith-card {
+    background: var(--color-surface-glass-elevated);
+    border: 1px solid rgba(245, 158, 11, 0.3);
+    border-radius: var(--radius-xl);
+    padding: var(--space-6);
+    box-shadow: 0 15px 35px -10px rgba(0, 0, 0, 0.4);
+    position: relative;
+    transition: transform var(--duration-normal), box-shadow var(--duration-normal);
+}
+
+.daily-hadith-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 20px 40px -10px rgba(16, 185, 129, 0.2);
+    border-color: rgba(52, 211, 153, 0.45);
+}
+
+.daily-hadith-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-bottom: var(--space-4);
+    padding-bottom: var(--space-3);
+    border-bottom: 1px solid var(--color-border-subtle);
+}
+
+.daily-hadith-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 700;
+    color: #fbbf24;
+    font-size: 0.95rem;
+}
+
+.daily-hadith-badges {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+}
+
+.daily-hadith-body {
+    margin-bottom: var(--space-5);
+}
+
+.daily-hadith-intro {
+    font-size: 0.95rem;
+    color: var(--color-text-muted);
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+}
+
+.daily-hadith-text {
+    font-family: 'Amiri', 'Scheherazade New', serif;
+    font-size: 1.45rem;
+    line-height: 2;
+    color: var(--emerald-400);
+    margin: 0.75rem 0;
+    padding: 0.5rem 1rem;
+    background: rgba(16, 185, 129, 0.06);
+    border-right: 4px solid var(--emerald-500);
+    border-radius: var(--radius-md);
+}
+
+[dir="ltr"] .daily-hadith-text {
+    border-right: none;
+    border-left: 4px solid var(--emerald-500);
+    font-size: 1.15rem;
+    font-family: inherit;
+    line-height: 1.7;
+}
+
+[data-theme="light"] .daily-hadith-text {
+    color: var(--emerald-900);
+    background: rgba(5, 150, 105, 0.08);
+}
+
+.daily-hadith-explanation {
+    color: var(--color-text-muted);
+    font-size: 0.98rem;
+    line-height: 1.65;
+    margin-top: 0.5rem;
+}
+
+.daily-hadith-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+/* Badges: Grade & Attribution */
+.hadith-grade-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.22rem 0.75rem;
+    border-radius: var(--radius-full);
+    font-size: 0.8rem;
+    font-weight: 700;
+    background: rgba(16, 185, 129, 0.15);
+    color: var(--emerald-400);
+    border: 1px solid rgba(52, 211, 153, 0.3);
+}
+
+.hadith-grade-badge.sahih {
+    background: rgba(16, 185, 129, 0.2);
+    color: #34d399;
+    border-color: rgba(52, 211, 153, 0.45);
+}
+
+.hadith-grade-badge.hasan {
+    background: rgba(245, 158, 11, 0.18);
+    color: #fbbf24;
+    border-color: rgba(245, 158, 11, 0.4);
+}
+
+.hadith-attribution-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.22rem 0.75rem;
+    border-radius: var(--radius-full);
+    font-size: 0.8rem;
+    font-weight: 600;
+    background: rgba(56, 189, 248, 0.14);
+    color: #38bdf8;
+    border: 1px solid rgba(56, 189, 248, 0.3);
+}
+
+.hadith-id-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.22rem 0.65rem;
+    border-radius: var(--radius-full);
+    font-size: 0.78rem;
+    font-weight: 600;
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--color-text-muted);
+    border: 1px solid var(--color-border-subtle);
+}
+
+/* Hadith Control Bar & Breadcrumbs */
+.hadith-control-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--space-4);
+    padding: var(--space-4) var(--space-6);
+    margin-bottom: var(--space-6);
+    border-radius: var(--radius-xl);
+}
+
+.hadith-breadcrumbs {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.breadcrumb-item {
+    background: none;
+    border: none;
+    color: var(--color-text-muted);
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 0.3rem 0.6rem;
+    border-radius: var(--radius-md);
+    transition: all var(--duration-fast);
+}
+
+.breadcrumb-item:hover {
+    color: var(--emerald-400);
+    background: rgba(16, 185, 129, 0.1);
+}
+
+.breadcrumb-item.active {
+    color: var(--emerald-400);
+    font-weight: 700;
+}
+
+.breadcrumb-sep {
+    color: var(--color-border-subtle);
+    font-weight: 700;
+}
+
+.breadcrumb-current {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--color-text-main);
+}
+
+.hadith-search-wrapper {
+    flex: 1;
+    max-width: 450px;
+    min-width: 260px;
+}
+
+.hadith-search-box {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: var(--color-surface-glass);
+    border: 1px solid var(--color-border-subtle);
+    border-radius: var(--radius-full);
+    padding: 0.3rem 0.75rem;
+}
+
+.hadith-search-box input {
+    border: none;
+    background: transparent;
+    outline: none;
+    color: var(--color-text-main);
+    width: 100%;
+    font-size: 0.92rem;
+}
+
+/* Subview Transitions */
+.hadith-subview {
+    animation: fadeIn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.hadith-view-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--space-4);
+    margin-bottom: var(--space-6);
+}
+
+.hadith-view-title-group {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.hadith-view-title-group h3 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--color-text-main);
+}
+
+/* Categories Grid */
+.hadith-categories-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: var(--space-5);
+}
+
+.hadith-category-card {
+    background: var(--color-surface-glass);
+    border: 1px solid var(--color-border-subtle);
+    border-radius: var(--radius-xl);
+    padding: var(--space-5);
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    cursor: pointer;
+    transition: all var(--duration-normal);
+    position: relative;
+    overflow: hidden;
+}
+
+.hadith-category-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--emerald-400), #fbbf24);
+    opacity: 0;
+    transition: opacity var(--duration-fast);
+}
+
+.hadith-category-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(52, 211, 153, 0.4);
+    box-shadow: var(--shadow-glass-elevated);
+    background: var(--color-surface-glass-elevated);
+}
+
+.hadith-category-card:hover::before {
+    opacity: 1;
+}
+
+.hadith-cat-icon-box {
+    width: 48px;
+    height: 48px;
+    border-radius: var(--radius-lg);
+    background: rgba(16, 185, 129, 0.12);
+    color: var(--emerald-400);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    flex-shrink: 0;
+    border: 1px solid rgba(52, 211, 153, 0.2);
+    transition: all var(--duration-fast);
+}
+
+.hadith-category-card:hover .hadith-cat-icon-box {
+    background: var(--emerald-500);
+    color: #ffffff;
+    box-shadow: 0 0 15px rgba(16, 185, 129, 0.5);
+}
+
+.hadith-cat-info {
+    flex: 1;
+}
+
+.hadith-cat-info h4 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--color-text-main);
+    margin-bottom: 0.35rem;
+}
+
+.hadith-cat-count {
+    font-size: 0.85rem;
+    color: var(--color-text-muted);
+}
+
+.hadith-cat-arrow {
+    color: var(--color-text-muted);
+    font-size: 1.1rem;
+    transition: transform var(--duration-fast), color var(--duration-fast);
+}
+
+.hadith-category-card:hover .hadith-cat-arrow {
+    color: var(--emerald-400);
+    transform: translateX(-4px);
+}
+
+[dir="ltr"] .hadith-category-card:hover .hadith-cat-arrow {
+    transform: translateX(4px);
+}
+
+/* Hadith Cards List */
+.hadith-cards-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    margin-bottom: var(--space-6);
+}
+
+.hadith-item-card {
+    background: var(--color-surface-glass);
+    border: 1px solid var(--color-border-subtle);
+    border-radius: var(--radius-xl);
+    padding: var(--space-5);
+    cursor: pointer;
+    transition: all var(--duration-normal);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+}
+
+.hadith-item-card:hover {
+    transform: translateY(-2px);
+    border-color: rgba(52, 211, 153, 0.4);
+    background: var(--color-surface-glass-elevated);
+    box-shadow: var(--shadow-glass-elevated);
+}
+
+.hadith-item-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.hadith-item-number {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--emerald-400);
+    background: rgba(16, 185, 129, 0.1);
+    padding: 0.2rem 0.6rem;
+    border-radius: var(--radius-md);
+}
+
+.hadith-item-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--color-text-main);
+    line-height: 1.6;
+}
+
+.hadith-item-snippet {
+    font-family: 'Amiri', 'Scheherazade New', serif;
+    font-size: 1.25rem;
+    line-height: 1.8;
+    color: var(--color-text-muted);
+}
+
+[dir="ltr"] .hadith-item-snippet {
+    font-family: inherit;
+    font-size: 1rem;
+}
+
+/* Search Highlights */
+.hadith-item-snippet mark,
+.hadith-search-results-list mark,
+mark.hadith-highlight {
+    background: linear-gradient(135deg, rgba(251, 191, 36, 0.35) 0%, rgba(245, 158, 11, 0.45) 100%);
+    color: #fbbf24;
+    padding: 0.1rem 0.35rem;
+    border-radius: 4px;
+    font-weight: 700;
+    border-bottom: 2px solid #f59e0b;
+}
+
+[data-theme="light"] .hadith-item-snippet mark,
+[data-theme="light"] mark.hadith-highlight {
+    color: #92400e;
+    background: rgba(251, 191, 36, 0.35);
+}
+
+.hadith-item-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    padding-top: var(--space-2);
+    border-top: 1px solid var(--color-border-subtle);
+}
+
+.hadith-translations-pills {
+    display: flex;
+    gap: 0.35rem;
+    flex-wrap: wrap;
+}
+
+.trans-pill {
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--color-text-muted);
+    padding: 0.15rem 0.45rem;
+    border-radius: var(--radius-sm);
+}
+
+/* Pagination Bar */
+.hadith-pagination-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--space-4);
+    padding: var(--space-4) var(--space-6);
+    border-radius: var(--radius-xl);
+}
+
+.pagination-info {
+    font-size: 0.92rem;
+    color: var(--color-text-muted);
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+}
+
+.pagination-info strong {
+    color: var(--color-text-main);
+}
+
+.pagination-dot {
+    margin: 0 0.25rem;
+    opacity: 0.5;
+}
+
+.pagination-controls {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.btn-pagination {
+    background: var(--color-surface-glass);
+    border: 1px solid var(--color-border-subtle);
+    color: var(--color-text-main);
+    padding: 0.4rem 0.85rem;
+    border-radius: var(--radius-lg);
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    transition: all var(--duration-fast);
+}
+
+.btn-pagination:hover:not(:disabled) {
+    background: var(--emerald-500);
+    color: #ffffff;
+    border-color: var(--emerald-500);
+}
+
+.btn-pagination:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.pagination-pages-pills {
+    display: flex;
+    gap: 0.25rem;
+}
+
+.page-pill-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: var(--radius-md);
+    background: var(--color-surface-glass);
+    border: 1px solid var(--color-border-subtle);
+    color: var(--color-text-main);
+    font-weight: 700;
+    font-size: 0.88rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all var(--duration-fast);
+}
+
+.page-pill-btn:hover {
+    border-color: var(--emerald-400);
+    color: var(--emerald-400);
+}
+
+.page-pill-btn.active {
+    background: var(--emerald-500);
+    color: #ffffff;
+    border-color: var(--emerald-500);
+    box-shadow: 0 0 10px rgba(16, 185, 129, 0.4);
+}
+
+.pagination-per-page {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.88rem;
+    color: var(--color-text-muted);
+}
+
+/* Full Hadith Detail View */
+.hadith-detail-top-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--space-4);
+    margin-bottom: var(--space-6);
+}
+
+.hadith-detail-actions-cluster {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+}
+
+.hadith-trans-selector-box {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: var(--color-surface-glass);
+    border: 1px solid var(--color-border-subtle);
+    padding: 0.3rem 0.75rem;
+    border-radius: var(--radius-lg);
+    font-size: 0.88rem;
+    color: var(--color-text-muted);
+}
+
+.icon-btn-action {
+    width: 40px;
+    height: 40px;
+    border-radius: var(--radius-lg);
+    background: var(--color-surface-glass);
+    border: 1px solid var(--color-border-subtle);
+    color: var(--color-text-main);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: all var(--duration-fast);
+}
+
+.icon-btn-action:hover {
+    background: rgba(16, 185, 129, 0.15);
+    border-color: var(--emerald-400);
+    color: var(--emerald-400);
+    transform: translateY(-2px);
+}
+
+.hadith-detail-card {
+    border-radius: var(--radius-2xl);
+    padding: var(--space-8);
+    background: var(--color-surface-glass-elevated);
+    border: 1px solid rgba(52, 211, 153, 0.25);
+    box-shadow: var(--shadow-glass-elevated);
+}
+
+.hadith-detail-header {
+    margin-bottom: var(--space-6);
+    padding-bottom: var(--space-5);
+    border-bottom: 1px solid var(--color-border-subtle);
+}
+
+.hadith-detail-badges-row {
+    display: flex;
+    gap: 0.6rem;
+    margin-bottom: var(--space-3);
+    align-items: center;
+}
+
+.hadith-detail-title {
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: var(--color-text-main);
+    line-height: 1.5;
+}
+
+/* Hadith Matn Box with decorative quotes */
+.hadith-matn-box {
+    position: relative;
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.08) 0%, rgba(6, 78, 59, 0.18) 100%);
+    border: 1px solid rgba(52, 211, 153, 0.35);
+    border-radius: var(--radius-xl);
+    padding: var(--space-8) var(--space-8);
+    margin-bottom: var(--space-8);
+    box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.hadith-decor-bracket {
+    position: absolute;
+    font-size: 3.5rem;
+    color: rgba(245, 158, 11, 0.4);
+    font-family: 'Amiri', serif;
+    line-height: 1;
+    user-select: none;
+}
+
+.hadith-decor-bracket.right {
+    top: 10px;
+    right: 15px;
+}
+
+.hadith-decor-bracket.left {
+    bottom: 10px;
+    left: 15px;
+}
+
+.hadith-matn-inner {
+    text-align: center;
+    position: relative;
+    z-index: 1;
+}
+
+.hadith-intro-text {
+    font-size: 1.15rem;
+    color: var(--color-text-muted);
+    margin-bottom: 0.75rem;
+    font-weight: 600;
+}
+
+.hadith-main-text {
+    font-family: 'Amiri', 'Scheherazade New', serif;
+    font-size: 2.1rem;
+    line-height: 2.3;
+    color: #ffffff;
+    font-weight: 700;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+}
+
+[dir="ltr"] .hadith-main-text {
+    font-family: inherit;
+    font-size: 1.4rem;
+    line-height: 1.8;
+}
+
+[data-theme="light"] .hadith-main-text {
+    color: var(--emerald-950);
+    text-shadow: none;
+}
+
+/* Hadith Segmented Tabs */
+.hadith-tabs-container {
+    margin-bottom: var(--space-6);
+}
+
+.hadith-tabs-nav {
+    display: flex;
+    gap: 0.5rem;
+    background: var(--color-surface-glass);
+    padding: 0.4rem;
+    border-radius: var(--radius-xl);
+    border: 1px solid var(--color-border-subtle);
+    margin-bottom: var(--space-6);
+    flex-wrap: wrap;
+}
+
+.hadith-tab-btn {
+    flex: 1;
+    min-width: 140px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1rem;
+    background: none;
+    border: none;
+    color: var(--color-text-muted);
+    font-weight: 700;
+    font-size: 0.95rem;
+    border-radius: var(--radius-lg);
+    cursor: pointer;
+    transition: all var(--duration-fast);
+}
+
+.hadith-tab-btn:hover {
+    color: var(--color-text-main);
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.hadith-tab-btn.active {
+    background: var(--emerald-500);
+    color: #ffffff;
+    box-shadow: 0 4px 15px rgba(16, 185, 129, 0.35);
+}
+
+.hadith-pane {
+    animation: fadeIn 0.25s ease;
+}
+
+.hadith-explanation-content {
+    font-size: 1.15rem;
+    line-height: 2;
+    color: var(--color-text-main);
+    background: var(--color-surface-glass);
+    padding: var(--space-6);
+    border-radius: var(--radius-xl);
+    border: 1px solid var(--color-border-subtle);
+}
+
+/* Hints / Benefits Cards */
+.hadith-hints-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+}
+
+.hadith-hint-card {
+    display: flex;
+    gap: var(--space-4);
+    align-items: flex-start;
+    background: var(--color-surface-glass);
+    border: 1px solid var(--color-border-subtle);
+    padding: var(--space-5);
+    border-radius: var(--radius-xl);
+    transition: all var(--duration-fast);
+}
+
+.hadith-hint-card:hover {
+    border-color: rgba(245, 158, 11, 0.4);
+    background: var(--color-surface-glass-elevated);
+}
+
+.hadith-hint-number {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: rgba(245, 158, 11, 0.2);
+    color: #fbbf24;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 0.9rem;
+    flex-shrink: 0;
+}
+
+.hadith-hint-text {
+    font-size: 1.05rem;
+    line-height: 1.8;
+    color: var(--color-text-main);
+}
+
+/* Words Meanings Grid */
+.hadith-words-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: var(--space-4);
+}
+
+.hadith-word-card {
+    background: var(--color-surface-glass);
+    border: 1px solid var(--color-border-subtle);
+    border-radius: var(--radius-xl);
+    padding: var(--space-5);
+}
+
+.hadith-word-term {
+    font-family: 'Amiri', serif;
+    font-size: 1.35rem;
+    color: #fbbf24;
+    font-weight: 700;
+    margin-bottom: 0.35rem;
+}
+
+.hadith-word-def {
+    font-size: 1rem;
+    color: var(--color-text-muted);
+    line-height: 1.6;
+}
+
+/* Reference Box */
+.hadith-reference-box {
+    background: var(--color-surface-glass);
+    border: 1px solid var(--color-border-subtle);
+    border-radius: var(--radius-xl);
+    padding: var(--space-6);
+    font-size: 1.05rem;
+    line-height: 1.9;
+    color: var(--color-text-main);
+    white-space: pre-line;
+}
+
+/* Source Footer */
+.hadith-source-footer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding-top: var(--space-5);
+    border-top: 1px solid var(--color-border-subtle);
+    color: var(--color-text-muted);
+    font-size: 0.88rem;
+}
+
+/* Hadith Quick Modal Styles */
+.hadith-modal-content {
+    max-width: 750px;
+    max-height: 85vh;
+    overflow-y: auto;
+    border-radius: var(--radius-2xl);
+    background: var(--color-surface-glass-elevated);
+    border: 1px solid rgba(52, 211, 153, 0.3);
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.7);
+    padding: var(--space-6);
+}
+
+.hadith-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--space-4);
+    padding-bottom: var(--space-3);
+    border-bottom: 1px solid var(--color-border-subtle);
+}
+
+.hadith-modal-header-badges {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.modal-hadith-title {
+    font-size: 1.35rem;
+    font-weight: 800;
+    margin-bottom: var(--space-4);
+    color: var(--color-text-main);
+}
+
+.modal-hadith-text-box {
+    background: rgba(16, 185, 129, 0.07);
+    border: 1px solid rgba(52, 211, 153, 0.25);
+    border-radius: var(--radius-xl);
+    padding: var(--space-5);
+    margin-bottom: var(--space-5);
+}
+
+.modal-hadith-intro {
+    font-size: 0.95rem;
+    color: var(--color-text-muted);
+    margin-bottom: 0.4rem;
+}
+
+.modal-hadith-matn {
+    font-family: 'Amiri', 'Scheherazade New', serif;
+    font-size: 1.55rem;
+    line-height: 2.1;
+    color: var(--emerald-400);
+    font-weight: 700;
+}
+
+[data-theme="light"] .modal-hadith-matn {
+    color: var(--emerald-900);
+}
+
+.modal-hadith-section {
+    margin-bottom: var(--space-4);
+}
+
+.modal-hadith-section h4 {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #fbbf24;
+    margin-bottom: 0.4rem;
+}
+
+.modal-hadith-explanation {
+    color: var(--color-text-muted);
+    line-height: 1.7;
+    font-size: 0.98rem;
+}
+
+.modal-hadith-hints {
+    list-style: square;
+    padding-right: 1.5rem;
+    color: var(--color-text-muted);
+    line-height: 1.7;
+}
+
+[dir="ltr"] .modal-hadith-hints {
+    padding-right: 0;
+    padding-left: 1.5rem;
+}
+
+.hadith-modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.75rem;
+    margin-top: var(--space-6);
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--color-border-subtle);
+}
+
+.custom-select-sm {
+    background: var(--color-surface-glass);
+    border: 1px solid var(--color-border-subtle);
+    color: var(--color-text-main);
+    padding: 0.25rem 0.6rem;
+    border-radius: var(--radius-md);
+    font-size: 0.85rem;
+    outline: none;
+}
+
+.btn-primary-xs {
+    background: var(--emerald-500);
+    color: #ffffff;
+    border: none;
+    padding: 0.25rem 0.75rem;
+    border-radius: var(--radius-full);
+    font-size: 0.82rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all var(--duration-fast);
+}
+
+.btn-primary-xs:hover {
+    background: var(--emerald-400);
+}
+
+@media (max-width: 768px) {
+    .hadith-hero-banner {
+        padding: var(--space-5);
+    }
+    .hadith-hero-content h2 {
+        font-size: 1.6rem;
+    }
+    .daily-hadith-text {
+        font-size: 1.25rem;
+    }
+    .hadith-control-bar {
+        padding: var(--space-4);
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .hadith-search-wrapper {
+        max-width: 100%;
+    }
+    .hadith-main-text {
+        font-size: 1.5rem;
+        line-height: 2;
+    }
+    .hadith-tab-btn {
+        min-width: 100px;
+        font-size: 0.85rem;
+        padding: 0.5rem;
+    }
+    .hadith-categories-grid {
+        grid-template-columns: 1fr;
+    }
+    .hadith-pagination-bar {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+}
+
+

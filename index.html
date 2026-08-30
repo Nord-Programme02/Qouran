@@ -1,26 +1,39 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl" data-theme="dark">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="القرآن الكريم — منصة عصرية راقية لقراءة القرآن الكريم والاستماع لأشهر القراء ومتابعة الإذاعات المباشرة على مدار الساعة.">
-    <meta name="keywords" content="Quran, القرآن الكريم, تلاوات, إذاعات القرآن, استماع قرآن, قراءة القرآن, مصحف">
+    <meta name="description"
+        content="القرآن الكريم — منصة عصرية راقية لقراءة القرآن الكريم والاستماع لأشهر القراء ومتابعة الإذاعات والقنوات التلفزيونية المباشرة على مدار الساعة.">
+    <meta name="keywords"
+        content="Quran, القرآن الكريم, تلاوات, إذاعات القرآن, قنوات القرآن, بث مباشر, استماع قرآن, قراءة القرآن, مصحف, مكة مباشر, المدينة مباشر">
     <meta name="theme-color" content="#0b1120">
     <meta http-equiv="X-Content-Type-Options" content="nosniff">
     <meta name="referrer" content="no-referrer">
     <title id="page-title">القرآن الكريم | Al-Quran</title>
-    
+
     <!-- Google Fonts (Amiri, Cairo, Plus Jakarta Sans, Scheherazade New) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Scheherazade+New:wght@400;700&display=swap" rel="stylesheet">
-    
+    <link rel="preconnect" href="https://api.quran.com">
+    <link rel="preconnect" href="https://www.mp3quran.net">
+    <link rel="preconnect" href="https://verses.quran.com">
+    <link rel="preconnect" href="https://hadeethenc.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Scheherazade+New:wght@400;700&display=swap"
+        rel="stylesheet">
+
     <!-- FontAwesome 6 Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    
+
+    <!-- Hls.js for High Performance Live Video Streaming (IPTV / M3U8) -->
+    <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.7/dist/hls.min.js"></script>
+
     <!-- Design System Stylesheet -->
     <link rel="stylesheet" href="styles.css">
 </head>
+
 <body>
 
     <!-- Atmospheric Animated Background -->
@@ -34,107 +47,251 @@
     <!-- Sticky Glass Navigation Header -->
     <header class="glass-nav" role="banner">
         <div class="nav-container">
-            
-            <!-- Brand Logo -->
-            <div class="brand" id="brand-logo" tabindex="0" role="button" data-i18n-aria="app_title" aria-label="القرآن الكريم">
-                <div class="brand-icon-wrapper" aria-hidden="true">
-                    <svg viewBox="0 0 40 40" width="30" height="30" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <rect x="7" y="7" width="26" height="26" rx="3" transform="rotate(45 20 20)" fill="url(#brandGrad1)" stroke="#34d399" stroke-width="1.5" stroke-opacity="0.8"/>
-                        <rect x="7" y="7" width="26" height="26" rx="3" fill="url(#brandGrad2)" stroke="#fbbf24" stroke-width="1.5" stroke-opacity="0.8"/>
-                        <path d="M14 24.5C17 23 19 23.5 20 25C21 23.5 23 23 26 24.5V14.5C23 13 21 13.5 20 15C19 13.5 17 13 14 14.5V24.5Z" fill="#ffffff" fill-opacity="0.95"/>
-                        <path d="M20 15V25" stroke="#059669" stroke-width="1.2" stroke-linecap="round"/>
-                        <defs>
-                            <linearGradient id="brandGrad1" x1="7" y1="7" x2="33" y2="33" gradientUnits="userSpaceOnUse">
-                                <stop stop-color="#10b981" stop-opacity="0.6"/>
-                                <stop offset="1" stop-color="#047857" stop-opacity="0.8"/>
-                            </linearGradient>
-                            <linearGradient id="brandGrad2" x1="7" y1="7" x2="33" y2="33" gradientUnits="userSpaceOnUse">
-                                <stop stop-color="#f59e0b" stop-opacity="0.45"/>
-                                <stop offset="1" stop-color="#10b981" stop-opacity="0.65"/>
-                            </linearGradient>
-                        </defs>
-                    </svg>
+
+            <!-- Mobile Top Row Bar: 1. Hamburger -> 2. Brand -> 3. Lang -> 4. Theme (Row 1 on Mobile, Inline on Desktop) -->
+            <div class="nav-top-bar">
+
+                <!-- Brand & Mobile Hamburger Start Group (Right side in RTL / Left in LTR) -->
+                <div class="nav-start-group">
+                    <!-- 1. Mobile Hamburger Toggle (Rightmost in RTL) -->
+                    <button class="icon-btn mobile-menu-toggle" id="mobile-menu-toggle" aria-label="القائمة الرئيسية"
+                        data-i18n-aria="menu_toggle" title="القائمة الرئيسية" aria-expanded="false" aria-controls="mobile-drawer">
+                        <i class="fa-solid fa-bars" aria-hidden="true"></i>
+                    </button>
+
+                    <!-- 2. Brand Logo with Sacred Crest -->
+                    <div class="brand" id="brand-logo" tabindex="0" role="button" data-i18n-aria="app_title"
+                        aria-label="القرآن الكريم">
+                        <div class="brand-icon-wrapper" aria-hidden="true">
+                            <svg viewBox="0 0 40 40" width="32" height="32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <rect x="7" y="7" width="26" height="26" rx="3" transform="rotate(45 20 20)"
+                                    fill="url(#brandGrad1)" stroke="#34d399" stroke-width="1.5" stroke-opacity="0.8" />
+                                <rect x="7" y="7" width="26" height="26" rx="3" fill="url(#brandGrad2)" stroke="#fbbf24"
+                                    stroke-width="1.5" stroke-opacity="0.8" />
+                                <path
+                                    d="M14 24.5C17 23 19 23.5 20 25C21 23.5 23 23 26 24.5V14.5C23 13 21 13.5 20 15C19 13.5 17 13 14 14.5V24.5Z"
+                                    fill="#ffffff" fill-opacity="0.95" />
+                                <path d="M20 15V25" stroke="#059669" stroke-width="1.2" stroke-linecap="round" />
+                                <defs>
+                                    <linearGradient id="brandGrad1" x1="7" y1="7" x2="33" y2="33"
+                                        gradientUnits="userSpaceOnUse">
+                                        <stop stop-color="#10b981" stop-opacity="0.6" />
+                                        <stop offset="1" stop-color="#047857" stop-opacity="0.8" />
+                                    </linearGradient>
+                                    <linearGradient id="brandGrad2" x1="7" y1="7" x2="33" y2="33"
+                                        gradientUnits="userSpaceOnUse">
+                                        <stop stop-color="#f59e0b" stop-opacity="0.45" />
+                                        <stop offset="1" stop-color="#10b981" stop-opacity="0.65" />
+                                    </linearGradient>
+                                </defs>
+                            </svg>
+                        </div>
+                        <div class="brand-text">
+                            <h1>
+                                <span data-i18n="app_title">القرآن الكريم</span>
+                                <span class="brand-badge">PRO</span>
+                            </h1>
+                            <span class="brand-tagline" data-i18n="app_tagline">نور وهداية وتلاوة</span>
+                        </div>
+                    </div>
                 </div>
-                <div class="brand-text">
-                    <h1>
-                        <span data-i18n="app_title">القرآن الكريم</span>
-                        <span class="brand-badge">PRO</span>
-                    </h1>
-                    <span class="brand-tagline" data-i18n="app_tagline">نور وهداية وتلاوة</span>
+
+                <!-- Quick Controls & Preferences (3. Language Selector -> 4. Theme Mode Toggle on Left in RTL) -->
+                <div class="nav-controls">
+
+                    <!-- 3. Language Selector -->
+                    <div class="lang-selector custom-lang-selector">
+                        <i class="fa-solid fa-globe" aria-hidden="true"></i>
+                        <select id="lang-select" data-i18n-aria="lang_select_title" aria-label="اختر لغة المنصة">
+                            <option value="ar">العربية</option>
+                            <option value="en">English</option>
+                            <option value="fr">Français</option>
+                            <option value="ur">اردو</option>
+                            <option value="id">Bahasa Indonesia</option>
+                            <option value="tr">Türkçe</option>
+                            <option value="ru">Русский</option>
+                            <option value="bn">বাংলা</option>
+                        </select>
+                    </div>
+
+                    <!-- 4. Theme Mode Toggle (Leftmost in RTL) -->
+                    <button class="icon-btn theme-toggle-btn" id="theme-toggle" data-i18n-title="theme_toggle_title"
+                        data-i18n-aria="theme_toggle_title" aria-label="تبديل المظهر الليلي والفاتح" title="تبديل المظهر">
+                        <i class="fa-solid fa-moon" aria-hidden="true"></i>
+                    </button>
+
                 </div>
             </div>
-            
-            <!-- Search & Controls -->
-            <div class="nav-controls">
-                
-                <!-- Instant Search with Keyboard Shortcut -->
-                <div class="search-box">
-                    <i class="fa-solid fa-magnifying-glass search-icon" aria-hidden="true"></i>
-                    <input type="search" id="search-input" data-i18n-placeholder="search_placeholder" data-i18n-aria="search_placeholder" placeholder="ابحث عن سورة، قارئ، أو إذاعة..." autocomplete="off" spellcheck="false">
-                    <span class="search-shortcut" id="search-shortcut-badge">/</span>
-                    <button class="search-clear-btn" id="search-clear-btn" aria-label="مسح البحث">
-                        <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+
+            <!-- Luxury Sacred Search Capsule (Row 2 on Mobile, Center on Desktop) -->
+            <div class="header-search-wrapper">
+                <div class="search-box luxury-search-box" id="main-search-box">
+                    <div class="search-icon-box">
+                        <i class="fa-solid fa-magnifying-glass search-icon" aria-hidden="true"></i>
+                    </div>
+                    <div class="search-scope-indicator" id="search-scope-badge" data-i18n="search_scope_reader">المصحف
+                    </div>
+                    <input type="search" id="search-input" data-i18n-placeholder="search_placeholder"
+                        data-i18n-aria="search_placeholder" placeholder="ابحث عن سورة، قارئ، رواية، إذاعة، أو قناة..."
+                        autocomplete="off" spellcheck="false">
+                    <div class="search-actions-box">
+                        <span class="search-results-pill" id="search-results-counter" style="display:none;">0</span>
+                        <button class="search-clear-btn" id="search-clear-btn" aria-label="مسح البحث" title="مسح البحث">
+                            <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+                        </button>
+                        <kbd class="search-shortcut" id="search-shortcut-badge" title="اضغط / أو Ctrl+K للبحث الفوري">
+                            <span class="kbd-key">/</span>
+                        </kbd>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Segmented Floating Island Navigation Tabs (Desktop/Tablet) -->
+        <nav class="main-tabs-container" aria-label="القائمة الرئيسية">
+            <div class="main-tabs-glass-track">
+                <div class="main-tabs" role="tablist">
+                    <button class="tab-btn active" data-tab="tab-reader" role="tab" aria-selected="true"
+                        aria-controls="tab-reader">
+                        <div class="tab-icon-wrapper"><i class="fa-solid fa-book-open" aria-hidden="true"></i></div>
+                        <span data-i18n="tab_read">المصحف الشريف</span>
+                        <div class="tab-active-indicator"></div>
+                    </button>
+                    <button class="tab-btn" data-tab="tab-reciters" role="tab" aria-selected="false"
+                        aria-controls="tab-reciters">
+                        <div class="tab-icon-wrapper"><i class="fa-solid fa-headphones" aria-hidden="true"></i></div>
+                        <span data-i18n="tab_listen">أصوات القراء</span>
+                        <div class="tab-active-indicator"></div>
+                    </button>
+                    <button class="tab-btn" data-tab="tab-radios" role="tab" aria-selected="false"
+                        aria-controls="tab-radios">
+                        <div class="tab-icon-wrapper"><i class="fa-solid fa-tower-broadcast" aria-hidden="true"></i>
+                        </div>
+                        <span data-i18n="tab_radios">الإذاعات المباشرة</span>
+                        <div class="tab-active-indicator"></div>
+                    </button>
+                    <button class="tab-btn" data-tab="tab-tv" role="tab" aria-selected="false" aria-controls="tab-tv">
+                        <div class="tab-icon-wrapper"><i class="fa-solid fa-tv" aria-hidden="true"></i></div>
+                        <span data-i18n="tab_tv">القنوات التلفزيونية</span>
+                        <span class="tab-live-beacon" title="بث حي 24/7"></span>
+                        <div class="tab-active-indicator"></div>
+                    </button>
+                    <button class="tab-btn" data-tab="tab-hadith" role="tab" aria-selected="false"
+                        aria-controls="tab-hadith">
+                        <div class="tab-icon-wrapper"><i class="fa-solid fa-book-journal-whills" aria-hidden="true"></i>
+                        </div>
+                        <span data-i18n="tab_hadith">الأحاديث النبوية</span>
+                        <div class="tab-active-indicator"></div>
+                    </button>
+                    <button class="tab-btn" data-tab="tab-bookmarks" role="tab" aria-selected="false"
+                        aria-controls="tab-bookmarks">
+                        <div class="tab-icon-wrapper"><i class="fa-solid fa-bookmark" aria-hidden="true"></i></div>
+                        <span data-i18n="tab_bookmarks">المفضلة والعلامات</span>
+                        <div class="tab-active-indicator"></div>
                     </button>
                 </div>
-                
-                <!-- Theme Mode Toggle -->
-                <button class="icon-btn" id="theme-toggle" data-i18n-title="theme_toggle_title" data-i18n-aria="theme_toggle_title" aria-label="تبديل المظهر الليلي والفاتح" title="تبديل المظهر">
-                    <i class="fa-solid fa-moon" aria-hidden="true"></i>
-                </button>
-
-                <!-- Language Selector -->
-                <div class="lang-selector">
-                    <i class="fa-solid fa-globe" aria-hidden="true"></i>
-                    <select id="lang-select" data-i18n-aria="lang_select_title" aria-label="اختر لغة المنصة">
-                        <option value="ar">العربية</option>
-                        <option value="en">English</option>
-                    </select>
-                </div>
-
-            </div>
-        </div>
-        
-        <!-- Navigation Tabs (Read, Listen, Radios, Bookmarks) -->
-        <nav class="main-tabs-container" aria-label="القائمة الرئيسية">
-            <div class="main-tabs" role="tablist">
-                <button class="tab-btn active" data-tab="tab-reader" role="tab" aria-selected="true" aria-controls="tab-reader">
-                    <i class="fa-solid fa-book-open" aria-hidden="true"></i>
-                    <span data-i18n="tab_read">المصحف الشريف</span>
-                </button>
-                <button class="tab-btn" data-tab="tab-reciters" role="tab" aria-selected="false" aria-controls="tab-reciters">
-                    <i class="fa-solid fa-headphones" aria-hidden="true"></i>
-                    <span data-i18n="tab_listen">أصوات القراء</span>
-                </button>
-                <button class="tab-btn" data-tab="tab-radios" role="tab" aria-selected="false" aria-controls="tab-radios">
-                    <i class="fa-solid fa-tower-broadcast" aria-hidden="true"></i>
-                    <span data-i18n="tab_radios">الإذاعات المباشرة</span>
-                </button>
-                <button class="tab-btn" data-tab="tab-bookmarks" role="tab" aria-selected="false" aria-controls="tab-bookmarks">
-                    <i class="fa-solid fa-bookmark" aria-hidden="true"></i>
-                    <span data-i18n="tab_bookmarks">المفضلة والعلامات</span>
-                </button>
             </div>
         </nav>
     </header>
 
+    <!-- Mobile Slide-Out Drawer Overlay -->
+    <div class="mobile-drawer-overlay" id="mobile-drawer-overlay" aria-hidden="true"></div>
+
+    <!-- Mobile Slide-Out Drawer Navigation -->
+    <aside class="mobile-drawer" id="mobile-drawer" aria-label="القائمة الجانبية" role="navigation">
+
+        <!-- Drawer Header -->
+        <div class="mobile-drawer-header">
+            <div class="mobile-drawer-brand">
+                <div class="brand-icon-wrapper" aria-hidden="true">
+                    <svg viewBox="0 0 40 40" width="28" height="28" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="7" y="7" width="26" height="26" rx="3" transform="rotate(45 20 20)"
+                            fill="url(#mobileGrad1)" stroke="#34d399" stroke-width="1.5" stroke-opacity="0.8" />
+                        <rect x="7" y="7" width="26" height="26" rx="3" fill="url(#mobileGrad2)" stroke="#fbbf24"
+                            stroke-width="1.5" stroke-opacity="0.8" />
+                        <path
+                            d="M14 24.5C17 23 19 23.5 20 25C21 23.5 23 23 26 24.5V14.5C23 13 21 13.5 20 15C19 13.5 17 13 14 14.5V24.5Z"
+                            fill="#ffffff" fill-opacity="0.95" />
+                        <path d="M20 15V25" stroke="#059669" stroke-width="1.2" stroke-linecap="round" />
+                        <defs>
+                            <linearGradient id="mobileGrad1" x1="7" y1="7" x2="33" y2="33"
+                                gradientUnits="userSpaceOnUse">
+                                <stop stop-color="#10b981" stop-opacity="0.6" />
+                                <stop offset="1" stop-color="#047857" stop-opacity="0.8" />
+                            </linearGradient>
+                            <linearGradient id="mobileGrad2" x1="7" y1="7" x2="33" y2="33"
+                                gradientUnits="userSpaceOnUse">
+                                <stop stop-color="#f59e0b" stop-opacity="0.45" />
+                                <stop offset="1" stop-color="#10b981" stop-opacity="0.65" />
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                </div>
+                <div class="mobile-drawer-title">
+                    <span data-i18n="app_title">القرآن الكريم</span>
+                    <span class="brand-badge">PRO</span>
+                </div>
+            </div>
+            <button class="mobile-drawer-close" id="mobile-drawer-close" aria-label="إغلاق القائمة">
+                <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+            </button>
+        </div>
+
+        <!-- Drawer Navigation Items -->
+        <nav class="mobile-drawer-nav" role="tablist">
+            <button class="mobile-drawer-item active" data-tab="tab-reader">
+                <div class="mobile-drawer-icon"><i class="fa-solid fa-book-open" aria-hidden="true"></i></div>
+                <span data-i18n="tab_read">المصحف الشريف</span>
+            </button>
+            <button class="mobile-drawer-item" data-tab="tab-reciters">
+                <div class="mobile-drawer-icon"><i class="fa-solid fa-headphones" aria-hidden="true"></i></div>
+                <span data-i18n="tab_listen">أصوات القراء</span>
+            </button>
+            <button class="mobile-drawer-item" data-tab="tab-radios">
+                <div class="mobile-drawer-icon"><i class="fa-solid fa-tower-broadcast" aria-hidden="true"></i></div>
+                <span data-i18n="tab_radios">الإذاعات المباشرة</span>
+            </button>
+            <button class="mobile-drawer-item" data-tab="tab-tv">
+                <div class="mobile-drawer-icon"><i class="fa-solid fa-tv" aria-hidden="true"></i></div>
+                <span data-i18n="tab_tv">القنوات التلفزيونية</span>
+                <span class="tab-live-beacon" title="بث حي 24/7"></span>
+            </button>
+            <button class="mobile-drawer-item" data-tab="tab-hadith">
+                <div class="mobile-drawer-icon"><i class="fa-solid fa-book-journal-whills" aria-hidden="true"></i></div>
+                <span data-i18n="tab_hadith">الأحاديث النبوية</span>
+            </button>
+            <button class="mobile-drawer-item" data-tab="tab-bookmarks">
+                <div class="mobile-drawer-icon"><i class="fa-solid fa-bookmark" aria-hidden="true"></i></div>
+                <span data-i18n="tab_bookmarks">المفضلة والعلامات</span>
+            </button>
+        </nav>
+
+        <!-- Drawer Footer -->
+        <div class="mobile-drawer-footer">
+            <p class="mobile-drawer-sadaqah" data-i18n="footer_sadaqah">صدقة جارية عني وعن كل عائلتي — نسألكم خالص الدعاء</p>
+        </div>
+    </aside>
+
     <!-- Main Content Container -->
     <main class="main-container" role="main">
-        
+
         <!-- ================================================================ -->
         <!-- TAB 1: QURAN READER (المصحف الشريف) -->
         <!-- ================================================================ -->
         <div id="tab-reader" class="tab-pane active" role="tabpanel">
-            
+
             <!-- Surah List View -->
             <section id="surah-list-view" class="view-section active">
-                
+
                 <!-- Hero Banner with Daily Inspiration -->
                 <div class="hero-banner glass-card">
                     <div class="hero-content">
                         <div class="hero-text">
                             <h2><span data-i18n="hero_title">القرآن الكريم</span></h2>
-                            <p data-i18n="hero_subtitle">اقرأ، تدبر، واستمع إلى آيات الذكر الحكيم بأجمل التلاوات القرآنية.</p>
-                            
+                            <p data-i18n="hero_subtitle">اقرأ، تدبر، واستمع إلى آيات الذكر الحكيم بأجمل التلاوات
+                                القرآنية.</p>
+
                             <!-- Quick Stats -->
                             <div class="hero-stats">
                                 <div class="stat-item">
@@ -153,6 +310,10 @@
                                     <span class="stat-value">120+</span>
                                     <span class="stat-label" data-i18n="stat_radios">إذاعة حية</span>
                                 </div>
+                                <div class="stat-item">
+                                    <span class="stat-value">20+</span>
+                                    <span class="stat-label" data-i18n="stat_tv">قناة فضائية</span>
+                                </div>
                             </div>
                         </div>
 
@@ -169,7 +330,8 @@
                             </div>
                             <div class="daily-ayah-ref">
                                 <span>سورة الإسراء • الآية 9</span>
-                                <button class="action-btn-circle" id="daily-ayah-play" data-i18n-title="listen_ayah" data-i18n-aria="listen_ayah" title="استمع للآية" aria-label="استمع للآية">
+                                <button class="action-btn-circle" id="daily-ayah-play" data-i18n-title="listen_ayah"
+                                    data-i18n-aria="listen_ayah" title="استمع للآية" aria-label="استمع للآية">
                                     <i class="fa-solid fa-play"></i>
                                 </button>
                             </div>
@@ -192,15 +354,51 @@
                         <i class="fa-solid fa-star"></i> <span data-i18n="filter_popular">السور الأكثر قراءة</span>
                     </button>
                 </div>
-                
+
                 <!-- Loading Shimmer Skeletons -->
                 <div id="loading-spinner" class="skeleton-grid" role="status" aria-label="جاري تحميل السور...">
-                    <div class="skeleton-card"><div class="skeleton-box" style="width:46px;height:46px;border-radius:12px;"></div><div style="flex:1;"><div class="skeleton-box" style="height:18px;width:60%;margin-bottom:8px;"></div><div class="skeleton-box" style="height:12px;width:40%;"></div></div></div>
-                    <div class="skeleton-card"><div class="skeleton-box" style="width:46px;height:46px;border-radius:12px;"></div><div style="flex:1;"><div class="skeleton-box" style="height:18px;width:60%;margin-bottom:8px;"></div><div class="skeleton-box" style="height:12px;width:40%;"></div></div></div>
-                    <div class="skeleton-card"><div class="skeleton-box" style="width:46px;height:46px;border-radius:12px;"></div><div style="flex:1;"><div class="skeleton-box" style="height:18px;width:60%;margin-bottom:8px;"></div><div class="skeleton-box" style="height:12px;width:40%;"></div></div></div>
-                    <div class="skeleton-card"><div class="skeleton-box" style="width:46px;height:46px;border-radius:12px;"></div><div style="flex:1;"><div class="skeleton-box" style="height:18px;width:60%;margin-bottom:8px;"></div><div class="skeleton-box" style="height:12px;width:40%;"></div></div></div>
-                    <div class="skeleton-card"><div class="skeleton-box" style="width:46px;height:46px;border-radius:12px;"></div><div style="flex:1;"><div class="skeleton-box" style="height:18px;width:60%;margin-bottom:8px;"></div><div class="skeleton-box" style="height:12px;width:40%;"></div></div></div>
-                    <div class="skeleton-card"><div class="skeleton-box" style="width:46px;height:46px;border-radius:12px;"></div><div style="flex:1;"><div class="skeleton-box" style="height:18px;width:60%;margin-bottom:8px;"></div><div class="skeleton-box" style="height:12px;width:40%;"></div></div></div>
+                    <div class="skeleton-card">
+                        <div class="skeleton-box" style="width:46px;height:46px;border-radius:12px;"></div>
+                        <div style="flex:1;">
+                            <div class="skeleton-box" style="height:18px;width:60%;margin-bottom:8px;"></div>
+                            <div class="skeleton-box" style="height:12px;width:40%;"></div>
+                        </div>
+                    </div>
+                    <div class="skeleton-card">
+                        <div class="skeleton-box" style="width:46px;height:46px;border-radius:12px;"></div>
+                        <div style="flex:1;">
+                            <div class="skeleton-box" style="height:18px;width:60%;margin-bottom:8px;"></div>
+                            <div class="skeleton-box" style="height:12px;width:40%;"></div>
+                        </div>
+                    </div>
+                    <div class="skeleton-card">
+                        <div class="skeleton-box" style="width:46px;height:46px;border-radius:12px;"></div>
+                        <div style="flex:1;">
+                            <div class="skeleton-box" style="height:18px;width:60%;margin-bottom:8px;"></div>
+                            <div class="skeleton-box" style="height:12px;width:40%;"></div>
+                        </div>
+                    </div>
+                    <div class="skeleton-card">
+                        <div class="skeleton-box" style="width:46px;height:46px;border-radius:12px;"></div>
+                        <div style="flex:1;">
+                            <div class="skeleton-box" style="height:18px;width:60%;margin-bottom:8px;"></div>
+                            <div class="skeleton-box" style="height:12px;width:40%;"></div>
+                        </div>
+                    </div>
+                    <div class="skeleton-card">
+                        <div class="skeleton-box" style="width:46px;height:46px;border-radius:12px;"></div>
+                        <div style="flex:1;">
+                            <div class="skeleton-box" style="height:18px;width:60%;margin-bottom:8px;"></div>
+                            <div class="skeleton-box" style="height:12px;width:40%;"></div>
+                        </div>
+                    </div>
+                    <div class="skeleton-card">
+                        <div class="skeleton-box" style="width:46px;height:46px;border-radius:12px;"></div>
+                        <div style="flex:1;">
+                            <div class="skeleton-box" style="height:18px;width:60%;margin-bottom:8px;"></div>
+                            <div class="skeleton-box" style="height:12px;width:40%;"></div>
+                        </div>
+                    </div>
                 </div>
 
                 <!-- Surahs Grid -->
@@ -209,12 +407,14 @@
 
             <!-- Surah Detail & Verses Reading View -->
             <section id="surah-detail-view" class="view-section">
-                
+
                 <!-- Sticky Surah Navigation Bar -->
                 <div class="reader-header-bar glass-card">
                     <div class="reader-nav-actions">
-                        <button id="back-button" class="btn-back" data-i18n-aria="back_to_surahs" aria-label="العودة لقائمة السور">
-                            <i class="fa-solid fa-arrow-right" aria-hidden="true"></i> <span data-i18n="back_to_surahs">العودة للسور</span>
+                        <button id="back-button" class="btn-back" data-i18n-aria="back_to_surahs"
+                            aria-label="العودة لقائمة السور">
+                            <i class="fa-solid fa-arrow-right" aria-hidden="true"></i> <span
+                                data-i18n="back_to_surahs">العودة للسور</span>
                         </button>
                     </div>
 
@@ -229,15 +429,19 @@
 
                     <!-- Reader Controls (Font Scaling & Audio Trigger) -->
                     <div class="reader-controls-cluster">
-                        <button id="play-entire-surah-btn" class="btn-primary" data-i18n-aria="play_surah" aria-label="استمع للسورة كاملة">
+                        <button id="play-entire-surah-btn" class="btn-primary" data-i18n-aria="play_surah"
+                            aria-label="استمع للسورة كاملة">
                             <i class="fa-solid fa-circle-play" aria-hidden="true"></i>
                             <span data-i18n="play_surah">استماع للسورة</span>
                         </button>
 
                         <div class="font-scaler" data-i18n-title="font_size" title="حجم الخط">
-                            <button class="font-scale-btn" id="font-decrease-btn" data-i18n-title="font_size" aria-label="تصغير الخط">A-</button>
-                            <button class="font-scale-btn" id="font-reset-btn" data-i18n-title="font_size" aria-label="إعادة ضبط حجم الخط">A</button>
-                            <button class="font-scale-btn" id="font-increase-btn" data-i18n-title="font_size" aria-label="تكبير الخط">A+</button>
+                            <button class="font-scale-btn" id="font-decrease-btn" data-i18n-title="font_size"
+                                aria-label="تصغير الخط">A-</button>
+                            <button class="font-scale-btn" id="font-reset-btn" data-i18n-title="font_size"
+                                aria-label="إعادة ضبط حجم الخط">A</button>
+                            <button class="font-scale-btn" id="font-increase-btn" data-i18n-title="font_size"
+                                aria-label="تكبير الخط">A+</button>
                         </div>
                     </div>
                 </div>
@@ -257,14 +461,42 @@
         <!-- TAB 2: RECITERS & AUDIO RECITATIONS (أصوات القراء) -->
         <!-- ================================================================ -->
         <div id="tab-reciters" class="tab-pane" role="tabpanel">
-            
+
             <!-- Reciters List View -->
             <section id="reciters-list-view" class="view-section active">
                 <div class="page-header">
                     <h2 data-i18n="reciters_title">أصوات القراء والتلاوات</h2>
-                    <p data-i18n="reciters_subtitle">استمع لأعذب التلاوات القرآنية المرتلة والمجودة لكبار قراء العالم الإسلامي.</p>
+                    <p data-i18n="reciters_subtitle">استمع لأعذب التلاوات القرآنية المرتلة والمجودة لكبار قراء العالم
+                        الإسلامي بمختلف الروايات.</p>
                 </div>
-                
+
+                <!-- Riwayah / Recitation Type Filter Chips Bar -->
+                <div class="filter-chips-bar reciter-filter-chips" role="toolbar" aria-label="تصفية الروايات">
+                    <button class="chip-btn active" data-rewaya-filter="all">
+                        <i class="fa-solid fa-layer-group"></i> <span data-i18n="rewaya_all">جميع الروايات
+                            والقراء</span>
+                    </button>
+                    <button class="chip-btn" data-rewaya-filter="hafs">
+                        <i class="fa-solid fa-book-quran"></i> <span data-i18n="rewaya_hafs">حفص عن عاصم</span>
+                    </button>
+                    <button class="chip-btn" data-rewaya-filter="warsh">
+                        <i class="fa-solid fa-book-open-reader"></i> <span data-i18n="rewaya_warsh">ورش عن نافع</span>
+                    </button>
+                    <button class="chip-btn" data-rewaya-filter="qaloon">
+                        <i class="fa-solid fa-quran"></i> <span data-i18n="rewaya_qaloon">قالون عن نافع</span>
+                    </button>
+                    <button class="chip-btn" data-rewaya-filter="duri">
+                        <i class="fa-solid fa-scroll"></i> <span data-i18n="rewaya_duri">الدوري عن أبي عمرو</span>
+                    </button>
+                    <button class="chip-btn" data-rewaya-filter="mujawwad">
+                        <i class="fa-solid fa-microphone-lines"></i> <span data-i18n="rewaya_mujawwad">المصحف
+                            المجود</span>
+                    </button>
+                    <button class="chip-btn" data-rewaya-filter="muallim">
+                        <i class="fa-solid fa-graduation-cap"></i> <span data-i18n="rewaya_muallim">المصحف المعلم</span>
+                    </button>
+                </div>
+
                 <div id="reciters-loading-spinner" class="spinner" role="status">
                     <i class="fa-solid fa-circle-notch fa-spin" aria-hidden="true"></i>
                     <span class="sr-only">جاري تحميل القراء...</span>
@@ -277,23 +509,29 @@
             <section id="reciter-detail-view" class="view-section">
                 <div class="reader-header-bar glass-card">
                     <div class="reader-nav-actions">
-                        <button id="reciter-back-button" class="btn-back" data-i18n-aria="back_to_reciters" aria-label="العودة لقائمة القراء">
-                            <i class="fa-solid fa-arrow-right" aria-hidden="true"></i> <span data-i18n="back_to_reciters">العودة للقراء</span>
+                        <button id="reciter-back-button" class="btn-back" data-i18n-aria="back_to_reciters"
+                            aria-label="العودة لقائمة القراء">
+                            <i class="fa-solid fa-arrow-right" aria-hidden="true"></i> <span
+                                data-i18n="back_to_reciters">العودة للقراء</span>
                         </button>
                     </div>
 
                     <div class="reader-title-center">
                         <h2 id="detail-reciter-name" style="font-size: 2.2rem;">--</h2>
-                        <p id="detail-reciter-rewaya" style="color: var(--color-primary);">--</p>
+                        <div class="reciter-moshaf-selector-wrapper" id="reciter-moshaf-selector-container">
+                            <p id="detail-reciter-rewaya" style="color: var(--color-primary);">--</p>
+                        </div>
                     </div>
 
                     <div class="reader-controls-cluster">
-                        <button id="download-all-btn" class="btn-primary" data-i18n-aria="download_all" aria-label="تحميل المصحف كاملاً">
-                            <i class="fa-solid fa-cloud-arrow-down" aria-hidden="true"></i> <span data-i18n="download_all">تحميل المصحف كاملاً</span>
+                        <button id="download-all-btn" class="btn-primary" data-i18n-aria="download_all"
+                            aria-label="تحميل المصحف كاملاً">
+                            <i class="fa-solid fa-cloud-arrow-down" aria-hidden="true"></i> <span
+                                data-i18n="download_all">تحميل المصحف كاملاً</span>
                         </button>
                     </div>
                 </div>
-                
+
                 <div class="surah-grid" id="reciter-surahs-grid"></div>
             </section>
         </div>
@@ -304,9 +542,10 @@
         <div id="tab-radios" class="tab-pane" role="tabpanel">
             <div class="page-header">
                 <h2 data-i18n="radios_title">الإذاعات القرآنية المباشرة</h2>
-                <p data-i18n="radios_subtitle">بث قرآني مباشر عالي النقاء على مدار 24 ساعة بمختلف الروايات والتفاسير.</p>
+                <p data-i18n="radios_subtitle">بث قرآني مباشر عالي النقاء على مدار 24 ساعة بمختلف الروايات والتفاسير.
+                </p>
             </div>
-            
+
             <div id="radios-loading-spinner" class="spinner" role="status">
                 <i class="fa-solid fa-circle-notch fa-spin" aria-hidden="true"></i>
                 <span class="sr-only">جاري تحميل الإذاعات...</span>
@@ -316,18 +555,457 @@
         </div>
 
         <!-- ================================================================ -->
-        <!-- TAB 4: BOOKMARKS & FAVORITES (العلامات المرجعية والمفضلة) -->
+        <!-- TAB 4: LIVE QURAN & ISLAMIC TV (القنوات التلفزيونية والبث المباشر) -->
+        <!-- ================================================================ -->
+        <div id="tab-tv" class="tab-pane" role="tabpanel">
+
+            <!-- TV Page Header & Live Banner -->
+            <div class="tv-hero-banner glass-card">
+                <div class="tv-hero-content">
+                    <div class="tv-hero-badge">
+                        <span class="live-pulse-dot"></span>
+                        <span data-i18n="tv_hero_badge">بث تلفزيوني حي ومباشر على مدار الساعة (24/7)</span>
+                    </div>
+                    <h2 data-i18n="tv_title">القنوات التلفزيونية القرآنية والإسلامية</h2>
+                    <p data-i18n="tv_subtitle">شاهد البث المباشر عالي النقاء من الحرمين الشريفين وأفضل القنوات الفضائية
+                        القرآنية والعلمية بدقة HD.</p>
+                </div>
+            </div>
+
+            <!-- TV Category Filter Chips -->
+            <div class="filter-chips-bar tv-filter-chips" role="toolbar" aria-label="تصفية القنوات التلفزيونية">
+                <button class="chip-btn active" data-tv-filter="all">
+                    <i class="fa-solid fa-border-all"></i> <span data-i18n="tv_filter_all">جميع القنوات</span>
+                </button>
+                <button class="chip-btn" data-tv-filter="sanctuaries">
+                    <i class="fa-solid fa-kaaba"></i> <span data-i18n="tv_filter_sanctuaries">الحرمين الشريفين</span>
+                </button>
+                <button class="chip-btn" data-tv-filter="quran">
+                    <i class="fa-solid fa-book-quran"></i> <span data-i18n="tv_filter_quran">قنوات القرآن الكريم</span>
+                </button>
+                <button class="chip-btn" data-tv-filter="islamic">
+                    <i class="fa-solid fa-mosque"></i> <span data-i18n="tv_filter_islamic">قنوات إسلامية وعلمية</span>
+                </button>
+                <button class="chip-btn" data-tv-filter="intl">
+                    <i class="fa-solid fa-globe"></i> <span data-i18n="tv_filter_intl">قنوات عالمية</span>
+                </button>
+            </div>
+
+            <!-- Master Cinematic TV Theater Player -->
+            <section class="tv-theater-section glass-card" id="tv-theater-container">
+                <div class="tv-ambient-glow" id="tv-ambient-glow" aria-hidden="true"></div>
+                <div class="tv-player-wrapper">
+                    <div class="video-container" id="video-container">
+                        <!-- Video Element -->
+                        <video id="tv-video-element" playsinline webkit-playsinline x5-playsinline preload="metadata"
+                            poster="https://images.unsplash.com/photo-1591604129939-f1efa4d9f7fa?auto=format&fit=crop&w=1200&q=80"></video>
+
+                        <!-- TV Live Overlay & Status Indicators -->
+                        <div class="tv-player-overlay" id="tv-player-overlay">
+
+                            <!-- Top Bar: Live Pill & Quality Badge -->
+                            <div class="tv-overlay-top">
+                                <div class="tv-live-pill">
+                                    <span class="live-pulse-dot"></span>
+                                    <span data-i18n="live_badge">مباشر • LIVE</span>
+                                </div>
+                                <div class="tv-quality-pill" id="tv-quality-badge">1080p HD</div>
+                            </div>
+
+                            <!-- Central Play/Buffer Button -->
+                            <div class="tv-player-center-btn" id="tv-central-play-btn" role="button" tabindex="0"
+                                data-i18n-aria="play_pause" aria-label="تشغيل البث">
+                                <i class="fa-solid fa-play" aria-hidden="true"></i>
+                            </div>
+
+                            <!-- Bottom Custom Controls Bar -->
+                            <div class="tv-player-controls-bar">
+                                <div class="tv-controls-left">
+                                    <button class="tv-ctrl-btn" id="tv-play-btn" data-i18n-title="play_pause"
+                                        data-i18n-aria="play_pause" title="تشغيل / إيقاف" aria-label="تشغيل أو إيقاف">
+                                        <i class="fa-solid fa-play" aria-hidden="true"></i>
+                                    </button>
+                                    <div class="tv-volume-group">
+                                        <button class="tv-ctrl-btn" id="tv-mute-btn" data-i18n-title="mute"
+                                            data-i18n-aria="volume" title="كتم / تشغيل الصوت" aria-label="مستوى الصوت">
+                                            <i class="fa-solid fa-volume-high" aria-hidden="true"></i>
+                                        </button>
+                                        <input type="range" class="tv-volume-slider" id="tv-volume-slider" min="0"
+                                            max="100" value="90" data-i18n-aria="volume" aria-label="مستوى صوت البث">
+                                    </div>
+                                    <div class="tv-channel-title-group">
+                                        <span class="tv-now-channel-name" id="tv-current-channel-name">قناة القرآن
+                                            الكريم</span>
+                                        <span class="tv-now-channel-meta" id="tv-current-channel-meta">بث مباشر من
+                                            المسجد الحرام بمكة المكرمة</span>
+                                    </div>
+                                </div>
+
+                                <div class="tv-controls-right">
+                                    <button class="tv-ctrl-btn" id="tv-reload-btn" data-i18n-title="tv_reload"
+                                        data-i18n-aria="tv_reload" title="إعادة الاتصال بالبث"
+                                        aria-label="إعادة تحميل البث">
+                                        <i class="fa-solid fa-rotate-right" aria-hidden="true"></i>
+                                    </button>
+                                    <button class="tv-ctrl-btn" id="tv-pip-btn" data-i18n-title="tv_pip"
+                                        data-i18n-aria="tv_pip" title="نافذة عائمة (Picture-in-Picture)"
+                                        aria-label="نافذة مصغرة عائمة">
+                                        <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                                    </button>
+                                    <button class="tv-ctrl-btn" id="tv-fullscreen-btn" data-i18n-title="tv_fullscreen"
+                                        data-i18n-aria="tv_fullscreen" title="ملء الشاشة" aria-label="ملء الشاشة">
+                                        <i class="fa-solid fa-expand" aria-hidden="true"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TV Channel Info Card & Fast Details -->
+                    <div class="tv-details-bar">
+                        <div class="tv-channel-brand-box">
+                            <div class="tv-logo-wrapper">
+                                <img id="tv-active-logo" class="tv-active-logo"
+                                    src="https://aloula.faulio.com/storage/mediagallery/da/6c/fullhd_7eaf7e165c4cad5b3a45eff65d2011e18be5d670.png"
+                                    alt="شعار القناة">
+                            </div>
+                            <div class="tv-brand-info">
+                                <div class="tv-live-status-pill">
+                                    <span class="live-pulse-dot" style="width:6px;height:6px;"></span>
+                                    <span data-i18n="tv_watching">تشاهد الآن</span>
+                                </div>
+                                <h3 id="tv-active-title">قناة القرآن الكريم</h3>
+                                <p id="tv-active-desc">بث حي مباشر من المسجد الحرام بمكة المكرمة على مدار 24 ساعة بأعذب
+                                    التلاوات القرآنية.</p>
+                            </div>
+                        </div>
+                        <div class="tv-channel-badges-cluster">
+                            <span class="revelation-badge meccan" id="tv-active-category">الحرمين الشريفين</span>
+                            <span class="revelation-badge medinan" id="tv-active-country">المملكة العربية
+                                السعودية</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TV Channels Grid (قائمة جميع القنوات الفضائية) -->
+            <div class="tv-channels-grid-header">
+                <h3 data-i18n="tv_all_channels_title">دليل القنوات الفضائية المباشرة</h3>
+                <span class="tv-channels-count" id="tv-channels-count-badge">20 قناة متاحة</span>
+            </div>
+
+            <div class="surah-grid tv-channels-grid" id="tv-channels-grid"></div>
+        </div>
+
+        <!-- ================================================================ -->
+        <!-- TAB 5: PROPHETIC HADITH (الأحاديث النبوية الشريفة) -->
+        <!-- ================================================================ -->
+        <div id="tab-hadith" class="tab-pane" role="tabpanel">
+
+            <!-- Hadith Hero Banner & Daily Hadith Card -->
+            <section class="hadith-hero-banner glass-card">
+                <div class="hadith-hero-content">
+                    <div class="hadith-hero-badge">
+                        <i class="fa-solid fa-scroll"></i>
+                        <span data-i18n="hadith_hero_badge">موسوعة الأحاديث النبوية الشريفة المشروحة</span>
+                    </div>
+                    <h2 data-i18n="hadith_hero_title">الحديث النبوي الشريف</h2>
+                    <p data-i18n="hadith_hero_desc">موسوعة علمية موثوقة تضم آلاف الأحاديث النبوية الشريفة مع الشرح
+                        المبسط، الفوائد والدروس المستنبطة، معاني الكلمات، والتخريج بالاعتماد على موسوعة HadeethEnc.</p>
+                </div>
+
+                <!-- Daily Hadith Feature Card -->
+                <div class="daily-hadith-card" id="daily-hadith-card">
+                    <div class="daily-hadith-header">
+                        <div class="daily-hadith-tag">
+                            <i class="fa-solid fa-star-and-crescent"></i>
+                            <span data-i18n="hadith_daily_title">حديث اليوم والتأمل</span>
+                        </div>
+                        <div class="daily-hadith-badges" id="daily-hadith-badges">
+                            <span class="hadith-grade-badge sahih" id="daily-hadith-grade">صحيح</span>
+                            <span class="hadith-attribution-badge" id="daily-hadith-attr">متفق عليه</span>
+                        </div>
+                    </div>
+                    <div class="daily-hadith-body">
+                        <p class="daily-hadith-intro" id="daily-hadith-intro">عن عمر بن الخطاب رضي الله عنه قال: قال
+                            رسول الله ﷺ:</p>
+                        <blockquote class="daily-hadith-text" id="daily-hadith-text">«إِنَّمَا الأَعْمَالُ
+                            بِالنِّيَّاتِ، وَإِنَّمَا لِكُلِّ امْرِئٍ مَا نَوَى»</blockquote>
+                        <p class="daily-hadith-explanation" id="daily-hadith-explanation">النية هي روح العمل وأساس قبوله
+                            عند الله سبحانه وتعالى.</p>
+                    </div>
+                    <div class="daily-hadith-actions">
+                        <button class="btn-primary-sm" id="daily-hadith-view-btn">
+                            <i class="fa-solid fa-book-open-reader"></i>
+                            <span data-i18n="hadith_view_details">عرض الحديث والشرح الكامل</span>
+                        </button>
+                        <button class="btn-icon-sm" id="daily-hadith-copy-btn" title="نسخ الحديث"
+                            data-i18n-title="hadith_copy_text">
+                            <i class="fa-regular fa-copy"></i>
+                        </button>
+                        <button class="btn-icon-sm" id="daily-hadith-bookmark-btn" title="حفظ الحديث"
+                            data-i18n-title="hadith_bookmark_btn">
+                            <i class="fa-regular fa-bookmark"></i>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Hadith Navigation / Breadcrumbs & Search Controls -->
+            <div class="hadith-control-bar glass-card">
+                <!-- Breadcrumbs & Navigation Track -->
+                <div class="hadith-breadcrumbs" id="hadith-breadcrumbs">
+                    <button class="breadcrumb-item active" id="hadith-nav-roots"
+                        data-i18n="hadith_categories_title">أبواب وتصنيفات الحديث الشريف</button>
+                    <span class="breadcrumb-sep" id="hadith-breadcrumb-sep1" style="display:none;">/</span>
+                    <button class="breadcrumb-item" id="hadith-nav-subcat" style="display:none;"></button>
+                    <span class="breadcrumb-sep" id="hadith-breadcrumb-sep2" style="display:none;">/</span>
+                    <span class="breadcrumb-current" id="hadith-nav-current" style="display:none;"></span>
+                </div>
+
+                <!-- Fast Hadith Keyword Search Box -->
+                <div class="hadith-search-wrapper">
+                    <div class="search-box hadith-search-box">
+                        <i class="fa-solid fa-magnifying-glass search-icon" aria-hidden="true"></i>
+                        <input type="search" id="hadith-search-input" data-i18n-placeholder="hadith_search_placeholder"
+                            placeholder="ابحث في نصوص الأحاديث، الرواة، أو الموضوعات..." autocomplete="off">
+                        <button class="search-clear-btn" id="hadith-search-clear" style="display: none;"
+                            aria-label="مسح">
+                            <i class="fa-solid fa-xmark"></i>
+                        </button>
+                        <button class="btn-primary-xs" id="hadith-search-submit-btn"
+                            data-i18n="hadith_search_btn">بحث</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Loading Spinner for Hadith Sections -->
+            <div id="hadith-loading-spinner" class="spinner" style="display: none; padding: 4rem 1rem;">
+                <i class="fa-solid fa-circle-notch fa-spin"></i>
+                <p data-i18n="hadith_loading" style="margin-top: 1rem; color: var(--color-text-muted);">جاري تحميل
+                    الأحاديث...</p>
+            </div>
+
+            <!-- VIEW 1: Root Categories Grid (الأقسام الرئيسية) -->
+            <div id="hadith-roots-view" class="hadith-subview active">
+                <div class="section-title-box">
+                    <h3 data-i18n="hadith_categories_title">أبواب وتصنيفات الحديث الشريف</h3>
+                    <span class="badge-count" id="hadith-roots-count">-- باب رئيسي</span>
+                </div>
+                <div class="hadith-categories-grid" id="hadith-roots-grid"></div>
+            </div>
+
+            <!-- VIEW 2: Subcategories Grid (التصنيفات الفرعية) -->
+            <div id="hadith-subcategories-view" class="hadith-subview" style="display: none;">
+                <div class="hadith-view-header">
+                    <button class="btn-secondary-sm" id="hadith-back-to-roots-btn">
+                        <i class="fa-solid fa-arrow-right-long" id="hadith-back-icon-1"></i>
+                        <span data-i18n="hadith_back_to_categories">العودة للتصنيفات الرئيسية</span>
+                    </button>
+                    <div class="hadith-view-title-group">
+                        <h3 id="hadith-active-root-title">--</h3>
+                        <span class="badge-count" id="hadith-subcat-count">-- قسم فرعي</span>
+                    </div>
+                </div>
+                <div class="hadith-categories-grid" id="hadith-subcategories-grid"></div>
+            </div>
+
+            <!-- VIEW 3: Hadiths List & Pagination (قائمة الأحاديث والصفحات) -->
+            <div id="hadith-list-view" class="hadith-subview" style="display: none;">
+                <div class="hadith-view-header">
+                    <button class="btn-secondary-sm" id="hadith-back-to-subcat-btn">
+                        <i class="fa-solid fa-arrow-right-long" id="hadith-back-icon-2"></i>
+                        <span data-i18n="hadith_back_to_subcategories">العودة للتصنيفات</span>
+                    </button>
+                    <div class="hadith-view-title-group">
+                        <h3 id="hadith-active-category-title">--</h3>
+                        <span class="badge-count" id="hadith-list-total-count">-- حديث</span>
+                    </div>
+                </div>
+
+                <!-- Hadith Cards List Container -->
+                <div class="hadith-cards-list" id="hadith-cards-list"></div>
+
+                <!-- Pagination Bar -->
+                <div class="hadith-pagination-bar glass-card" id="hadith-pagination-bar">
+                    <div class="pagination-info">
+                        <span data-i18n="hadith_page">الصفحة</span>
+                        <strong id="hadith-page-current">1</strong>
+                        <span data-i18n="hadith_page_of">من</span>
+                        <strong id="hadith-page-last">1</strong>
+                        <span class="pagination-dot">•</span>
+                        <span data-i18n="hadith_total_items">إجمالي الأحاديث:</span>
+                        <strong id="hadith-page-total-items">0</strong>
+                    </div>
+
+                    <div class="pagination-controls">
+                        <button class="btn-pagination" id="hadith-prev-page-btn" disabled>
+                            <i class="fa-solid fa-chevron-right" id="hadith-prev-icon"></i>
+                            <span data-i18n="hadith_prev_page">السابق</span>
+                        </button>
+                        <div class="pagination-pages-pills" id="hadith-pagination-pills"></div>
+                        <button class="btn-pagination" id="hadith-next-page-btn">
+                            <span data-i18n="hadith_next_page">التالي</span>
+                            <i class="fa-solid fa-chevron-left" id="hadith-next-icon"></i>
+                        </button>
+                    </div>
+
+                    <div class="pagination-per-page">
+                        <label for="hadith-per-page-select" data-i18n="hadith_per_page">في الصفحة:</label>
+                        <select id="hadith-per-page-select" class="custom-select-sm">
+                            <option value="10">10</option>
+                            <option value="20" selected>20</option>
+                            <option value="30">30</option>
+                            <option value="50">50</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- VIEW 4: Search Results View (نتائج البحث في الأحاديث) -->
+            <div id="hadith-search-view" class="hadith-subview" style="display: none;">
+                <div class="hadith-view-header">
+                    <button class="btn-secondary-sm" id="hadith-back-from-search-btn">
+                        <i class="fa-solid fa-arrow-right-long" id="hadith-back-icon-3"></i>
+                        <span data-i18n="hadith_back_to_categories">العودة للأبواب</span>
+                    </button>
+                    <div class="hadith-view-title-group">
+                        <h3><span data-i18n="search_results">نتائج البحث</span>: "<span
+                                id="hadith-search-query-display"></span>"</h3>
+                        <span class="badge-count" id="hadith-search-results-count">0 نتائج</span>
+                    </div>
+                </div>
+                <div class="hadith-cards-list" id="hadith-search-results-list"></div>
+                <div id="hadith-search-empty-state" class="empty-state-card" style="display: none;">
+                    <i class="fa-solid fa-magnifying-glass-chart"></i>
+                    <h4 data-i18n="hadith_no_results">لم يتم العثور على أحاديث مطابقة للبحث.</h4>
+                </div>
+            </div>
+
+            <!-- VIEW 5: Single Hadith Detail View (عرض تفاصيل الحديث الكاملة) -->
+            <div id="hadith-detail-view" class="hadith-subview" style="display: none;">
+                <div class="hadith-detail-top-nav">
+                    <button class="btn-secondary-sm" id="hadith-back-to-list-btn">
+                        <i class="fa-solid fa-arrow-right-long" id="hadith-back-icon-4"></i>
+                        <span data-i18n="hadith_back_to_list">العودة لقائمة الأحاديث</span>
+                    </button>
+
+                    <!-- Hadith Action Bar & Translation Selector -->
+                    <div class="hadith-detail-actions-cluster">
+                        <!-- Available Translations Selector -->
+                        <div class="hadith-trans-selector-box">
+                            <i class="fa-solid fa-language"></i>
+                            <span class="trans-label" data-i18n="hadith_translations_label">ترجمة الحديث:</span>
+                            <select id="hadith-lang-select" class="custom-select-sm"
+                                aria-label="اختر لغة ترجمة الحديث"></select>
+                        </div>
+
+                        <!-- Action Buttons -->
+                        <button class="icon-btn-action" id="hadith-detail-copy-text-btn"
+                            data-i18n-title="hadith_copy_text" title="نسخ نص الحديث">
+                            <i class="fa-regular fa-copy"></i>
+                        </button>
+                        <button class="icon-btn-action" id="hadith-detail-copy-all-btn"
+                            data-i18n-title="hadith_copy_explanation" title="نسخ الشرح والفوائد">
+                            <i class="fa-solid fa-paste"></i>
+                        </button>
+                        <button class="icon-btn-action" id="hadith-detail-bookmark-btn"
+                            data-i18n-title="hadith_bookmark_btn" title="حفظ في المفضلة">
+                            <i class="fa-regular fa-bookmark"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Main Hadith Luxury Card -->
+                <article class="hadith-detail-card glass-card">
+                    <!-- Hadith Header / Title & Badges -->
+                    <header class="hadith-detail-header">
+                        <div class="hadith-detail-badges-row">
+                            <span class="hadith-grade-badge" id="hadith-detail-grade">--</span>
+                            <span class="hadith-attribution-badge" id="hadith-detail-attribution">--</span>
+                            <span class="hadith-id-badge" id="hadith-detail-id">#--</span>
+                        </div>
+                        <h2 class="hadith-detail-title" id="hadith-detail-title">--</h2>
+                    </header>
+
+                    <!-- Hadith Matn Display -->
+                    <div class="hadith-matn-box">
+                        <div class="hadith-decor-bracket right">﴿</div>
+                        <div class="hadith-matn-inner">
+                            <p class="hadith-intro-text" id="hadith-detail-intro">--</p>
+                            <p class="hadith-main-text" id="hadith-detail-matn">--</p>
+                        </div>
+                        <div class="hadith-decor-bracket left">﴾</div>
+                    </div>
+
+                    <!-- Hadith Segmented Tabs (Explanation, Hints, Words, Reference) -->
+                    <div class="hadith-tabs-container">
+                        <div class="hadith-tabs-nav" role="tablist">
+                            <button class="hadith-tab-btn active" data-hadith-tab="hadith-pane-explanation">
+                                <i class="fa-solid fa-book-open"></i>
+                                <span data-i18n="hadith_explanation_tab">الشرح والتفسير</span>
+                            </button>
+                            <button class="hadith-tab-btn" data-hadith-tab="hadith-pane-hints">
+                                <i class="fa-solid fa-lightbulb"></i>
+                                <span data-i18n="hadith_hints_tab">الفوائد والدروس</span>
+                            </button>
+                            <button class="hadith-tab-btn" data-hadith-tab="hadith-pane-words">
+                                <i class="fa-solid fa-spell-check"></i>
+                                <span data-i18n="hadith_words_tab">معاني المفردات</span>
+                            </button>
+                            <button class="hadith-tab-btn" data-hadith-tab="hadith-pane-reference">
+                                <i class="fa-solid fa-quote-left"></i>
+                                <span data-i18n="hadith_reference_tab">المراجع والتخريج</span>
+                            </button>
+                        </div>
+
+                        <!-- Tab 1: Explanation -->
+                        <div class="hadith-pane active" id="hadith-pane-explanation">
+                            <div class="hadith-explanation-content" id="hadith-detail-explanation">--</div>
+                        </div>
+
+                        <!-- Tab 2: Hints & Benefits -->
+                        <div class="hadith-pane" id="hadith-pane-hints" style="display: none;">
+                            <div class="hadith-hints-list" id="hadith-detail-hints"></div>
+                        </div>
+
+                        <!-- Tab 3: Words Meanings -->
+                        <div class="hadith-pane" id="hadith-pane-words" style="display: none;">
+                            <div class="hadith-words-grid" id="hadith-detail-words"></div>
+                        </div>
+
+                        <!-- Tab 4: Reference -->
+                        <div class="hadith-pane" id="hadith-pane-reference" style="display: none;">
+                            <div class="hadith-reference-box" id="hadith-detail-reference">--</div>
+                        </div>
+                    </div>
+
+                    <!-- Source Attribution Watermark -->
+                    <footer class="hadith-source-footer">
+                        <i class="fa-solid fa-shield-halved"></i>
+                        <span data-i18n="hadith_source_attribution">المصدر: موسوعة الأحاديث النبوية
+                            (HadeethEnc.com)</span>
+                    </footer>
+                </article>
+            </div>
+
+        </div>
+
+        <!-- ================================================================ -->
+        <!-- TAB 6: BOOKMARKS & FAVORITES (العلامات المرجعية والمفضلة) -->
         <!-- ================================================================ -->
         <div id="tab-bookmarks" class="tab-pane" role="tabpanel">
             <div class="page-header">
                 <h2 data-i18n="bookmarks_title">العلامات المرجعية والمفضلة</h2>
                 <p data-i18n="bookmarks_subtitle">الآيات والسور المحفوظة للمتابعة والقراءة لاحقاً.</p>
             </div>
-            
+
             <div id="bookmarks-container" class="verses-container">
-                <div style="text-align: center; padding: 4rem 1rem; color: var(--color-text-muted);" id="bookmarks-empty-state">
+                <div style="text-align: center; padding: 4rem 1rem; color: var(--color-text-muted);"
+                    id="bookmarks-empty-state">
                     <i class="fa-regular fa-bookmark" style="font-size: 3rem; margin-bottom: 1rem; opacity: 0.5;"></i>
-                    <p data-i18n="no_bookmarks">لم تقم بحفظ أي آيات مرجعية بعد. اضغط على أيقونة العلامة المرجعية بجانب أي آية لحفظها هنا.</p>
+                    <p data-i18n="no_bookmarks">لم تقم بحفظ أي آيات مرجعية بعد. اضغط على أيقونة العلامة المرجعية بجانب
+                        أي آية لحفظها هنا.</p>
                 </div>
             </div>
         </div>
@@ -337,9 +1015,10 @@
     <!-- ================================================================ -->
     <!-- GLOBAL FLOATING AUDIO PLAYER DOCK -->
     <!-- ================================================================ -->
-    <div class="global-audio-player" id="audio-player-container" style="display: none;" role="region" aria-label="مشغل الصوت">
+    <div class="global-audio-player" id="audio-player-container" style="display: none;" role="region"
+        aria-label="مشغل الصوت">
         <audio id="audio-element" preload="auto"></audio>
-        
+
         <!-- Track Artwork & Info -->
         <div class="player-info">
             <div class="player-artwork" id="player-artwork">
@@ -359,19 +1038,24 @@
         <!-- Center Controls & Seek Bar -->
         <div class="player-center-section">
             <div class="player-buttons-row">
-                <button class="player-ctrl-btn" id="player-repeat-btn" data-i18n-title="repeat" data-i18n-aria="repeat" title="تكرار التشغيل" aria-label="تكرار التشغيل">
+                <button class="player-ctrl-btn" id="player-repeat-btn" data-i18n-title="repeat" data-i18n-aria="repeat"
+                    title="تكرار التشغيل" aria-label="تكرار التشغيل">
                     <i class="fa-solid fa-repeat" aria-hidden="true"></i>
                 </button>
-                <button class="player-ctrl-btn" id="player-prev-btn" data-i18n-title="previous" data-i18n-aria="previous" title="المقطع السابق" aria-label="المقطع السابق">
+                <button class="player-ctrl-btn" id="player-prev-btn" data-i18n-title="previous"
+                    data-i18n-aria="previous" title="المقطع السابق" aria-label="المقطع السابق">
                     <i class="fa-solid fa-backward-step" aria-hidden="true"></i>
                 </button>
-                <button class="player-play-main" id="player-play-btn" data-i18n-title="play_pause" data-i18n-aria="play_pause" title="تشغيل / إيقاف" aria-label="تشغيل أو إيقاف">
+                <button class="player-play-main" id="player-play-btn" data-i18n-title="play_pause"
+                    data-i18n-aria="play_pause" title="تشغيل / إيقاف" aria-label="تشغيل أو إيقاف">
                     <i class="fa-solid fa-play" aria-hidden="true"></i>
                 </button>
-                <button class="player-ctrl-btn" id="player-next-btn" data-i18n-title="next" data-i18n-aria="next" title="المقطع التالي" aria-label="المقطع التالي">
+                <button class="player-ctrl-btn" id="player-next-btn" data-i18n-title="next" data-i18n-aria="next"
+                    title="المقطع التالي" aria-label="المقطع التالي">
                     <i class="fa-solid fa-forward-step" aria-hidden="true"></i>
                 </button>
-                <button class="speed-badge-btn" id="player-speed-btn" data-i18n-title="playback_speed" data-i18n-aria="playback_speed" title="سرعة التشغيل" aria-label="سرعة التشغيل">
+                <button class="speed-badge-btn" id="player-speed-btn" data-i18n-title="playback_speed"
+                    data-i18n-aria="playback_speed" title="سرعة التشغيل" aria-label="سرعة التشغيل">
                     1.0x
                 </button>
             </div>
@@ -383,15 +1067,17 @@
                 <span class="player-time" id="player-time-total">00:00</span>
             </div>
         </div>
-        
+
         <!-- Right Controls (Volume, Close) -->
         <div class="player-right-controls">
             <div class="player-volume-box">
-                <i class="fa-solid fa-volume-high" id="volume-icon" role="button" tabindex="0" data-i18n-title="volume" data-i18n-aria="volume" aria-label="مستوى الصوت" title="مستوى الصوت"></i>
+                <i class="fa-solid fa-volume-high" id="volume-icon" role="button" tabindex="0" data-i18n-title="volume"
+                    data-i18n-aria="volume" aria-label="مستوى الصوت" title="مستوى الصوت"></i>
                 <input type="range" id="player-volume-slider" value="85" min="0" max="100" aria-label="مستوى الصوت">
             </div>
-            
-            <button class="player-close-btn" id="player-close-btn" data-i18n-title="close_player" data-i18n-aria="close_player" aria-label="إغلاق المشغل" title="إغلاق">
+
+            <button class="player-close-btn" id="player-close-btn" data-i18n-title="close_player"
+                data-i18n-aria="close_player" aria-label="إغلاق المشغل" title="إغلاق">
                 <i class="fa-solid fa-xmark" aria-hidden="true"></i>
             </button>
         </div>
@@ -400,11 +1086,13 @@
     <!-- ================================================================ -->
     <!-- TAFSIR MODAL (نافذة التفسير الميسر) -->
     <!-- ================================================================ -->
-    <div id="tafsir-modal" class="modal-overlay" style="display: none;" role="dialog" aria-modal="true" aria-labelledby="tafsir-modal-title">
+    <div id="tafsir-modal" class="modal-overlay" style="display: none;" role="dialog" aria-modal="true"
+        aria-labelledby="tafsir-modal-title">
         <div class="modal-content tafsir-modal-content">
             <div class="tafsir-modal-header">
                 <h3 id="tafsir-modal-title" data-i18n="tafsir_title">تفسير الآية الكريمة</h3>
-                <button class="icon-btn" id="close-tafsir-btn" data-i18n-aria="close" data-i18n-title="close" aria-label="إغلاق" title="إغلاق">
+                <button class="icon-btn" id="close-tafsir-btn" data-i18n-aria="close" data-i18n-title="close"
+                    aria-label="إغلاق" title="إغلاق">
                     <i class="fa-solid fa-xmark"></i>
                 </button>
             </div>
@@ -417,9 +1105,53 @@
     </div>
 
     <!-- ================================================================ -->
+    <!-- HADITH QUICK MODAL (نافذة عرض الحديث السريع) -->
+    <!-- ================================================================ -->
+    <div id="hadith-modal" class="modal-overlay" style="display: none;" role="dialog" aria-modal="true"
+        aria-labelledby="hadith-modal-title">
+        <div class="modal-content hadith-modal-content">
+            <div class="hadith-modal-header">
+                <div class="hadith-modal-header-badges">
+                    <span class="hadith-grade-badge sahih" id="modal-hadith-grade">--</span>
+                    <span class="hadith-attribution-badge" id="modal-hadith-attribution">--</span>
+                </div>
+                <button class="icon-btn" id="close-hadith-modal-btn" data-i18n-aria="close" data-i18n-title="close"
+                    aria-label="إغلاق" title="إغلاق">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div id="hadith-modal-loading" class="spinner" style="display: none; padding: 2rem;">
+                <i class="fa-solid fa-circle-notch fa-spin"></i>
+            </div>
+            <div class="hadith-modal-body" id="hadith-modal-body">
+                <h3 id="hadith-modal-title" class="modal-hadith-title">--</h3>
+                <div class="modal-hadith-text-box">
+                    <p class="modal-hadith-intro" id="modal-hadith-intro"></p>
+                    <blockquote class="modal-hadith-matn" id="modal-hadith-matn">--</blockquote>
+                </div>
+                <div class="modal-hadith-section">
+                    <h4 data-i18n="hadith_explanation_tab">الشرح والتفسير</h4>
+                    <p class="modal-hadith-explanation" id="modal-hadith-explanation">--</p>
+                </div>
+                <div class="modal-hadith-section" id="modal-hadith-hints-section">
+                    <h4 data-i18n="hadith_hints_tab">الفوائد والدروس</h4>
+                    <ul class="modal-hadith-hints" id="modal-hadith-hints"></ul>
+                </div>
+            </div>
+            <div class="hadith-modal-footer">
+                <button class="btn-primary-sm" id="modal-hadith-full-btn" data-i18n="hadith_view_details">فتح الحديث في
+                    قسم الحديث</button>
+                <button class="btn-secondary-sm" id="modal-hadith-copy-btn" data-i18n="hadith_copy_text">نسخ
+                    الحديث</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================================================================ -->
     <!-- BULK DOWNLOAD MODAL (نافذة التحميل المتعدد) -->
     <!-- ================================================================ -->
-    <div id="download-modal" class="modal-overlay" style="display: none;" role="dialog" aria-modal="true" aria-labelledby="download-modal-title">
+    <div id="download-modal" class="modal-overlay" style="display: none;" role="dialog" aria-modal="true"
+        aria-labelledby="download-modal-title">
         <div class="modal-content">
             <div style="font-size: 2.5rem; color: var(--color-primary); margin-bottom: 1rem;">
                 <i class="fa-solid fa-cloud-arrow-down fa-bounce"></i>
@@ -439,18 +1171,34 @@
     <!-- Toast Notification Hub -->
     <div id="toast-container" aria-live="polite" aria-atomic="true"></div>
 
-    <!-- Modern Glass Footer -->
+    <!-- Floating Quick Back to Top Action Button -->
+    <button class="floating-back-to-top" id="floating-back-to-top" aria-label="العودة لأعلى الصفحة" data-i18n-aria="back_to_top" title="العودة للأعلى">
+        <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
+    </button>
+
+    <!-- Dedicated Sacred Glass Footer -->
     <footer class="glass-footer" role="contentinfo">
-        <p>
-            <span data-i18n="built_with">تم التصميم والتطوير بعناية فائقة</span> 
-            <i class="fa-solid fa-heart" style="color: var(--emerald-500); margin: 0 0.25rem;" aria-hidden="true"></i> 
-            <span data-i18n="by">لخدمة كتاب الله العزيز</span> • 
-            <strong>NORD PROGRAMME</strong>
-        </p>
+        <div class="footer-inner-container">
+            <div class="footer-dedication-box">
+                <div class="footer-rub-el-hizb" aria-hidden="true">۞</div>
+                <p class="footer-sadaqah-text" data-i18n="footer_sadaqah">
+                    صدقة جارية عني وعن كل عائلتي — نسألكم خالص الدعاء
+                </p>
+                <div class="footer-divider" aria-hidden="true"></div>
+                <p class="footer-author-text">
+                    <span data-i18n="developed_by">تصميم وتطوير: </span>
+                    <strong class="author-highlight" data-i18n="developer_name">عياشين عبد الكريم</strong>
+                    <span class="footer-badge-year" data-i18n="footer_year">2026</span>
+                    <span class="footer-sep">•</span>
+                    <span data-i18n="by">لخدمة كتاب الله العزيز</span>
+                </p>
+            </div>
+        </div>
     </footer>
 
     <!-- Translations & Application Scripts -->
     <script src="translations.js"></script>
     <script src="app.js"></script>
 </body>
+
 </html>

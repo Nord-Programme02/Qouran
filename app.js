@@ -1,7 +1,8 @@
 /* ==========================================================================
-   AL-QURAN PLATFORM — APPLICATION SCRIPT
+   AL-QURAN PLATFORM — MASTER APPLICATION SCRIPT
    Built with UI/UX Pro Max Architecture: Comprehensive State Management,
-   Audio Engine, MediaSession API, Bookmark Sync, Font Scaler & I18N Engine
+   Live IPTV Streaming Engine (HLS.js), Riwayah Filter Engine,
+   Multi-Attribute Search, Audio Engine, MediaSession API, & I18N Engine
    ========================================================================== */
 
 'use strict';
@@ -11,6 +12,7 @@
 // ==========================================================================
 const API_BASE = 'https://api.quran.com/api/v4';
 const AUDIO_API_BASE = 'https://www.mp3quran.net/api/v3';
+const HADEETH_API_BASE = 'https://hadeethenc.com/api/v1';
 
 // Quran.com Translation Resource IDs
 const TRANSLATION_MAP = {
@@ -141,7 +143,7 @@ const DAILY_AYAHS = [
             ar: "قل يا عبادي الذين أفرطوا في الذنوب لا تيأسوا من مغفرة ورحمة الله.",
             en: "Say, 'O My servants who have transgressed against themselves, do not despair of the mercy of Allah.'",
             fr: "Dis: «Ô Mes serviteurs qui avez commis des excès à votre propre détriment, ne désespérez pas de la miséricorde d'Allah.»",
-            ur: "کہہ دو: اے میرے بندو جنہوں نے اپنی جانوں پر زیادتی کی ہے! اللہ کی رحمت سے مایوس نہ ہو。",
+            ur: "کہہ دو: اے میرے بندو جنہوں نے اپنی جانوں پر زیادتی کی ہے! اللہ کی رحمت سے مایوس نہ ہو۔",
             id: "Katakanlah: 'Wahai hamba-hamba-Ku yang melampaui batas terhadap diri mereka sendiri, janganlah berputus asa dari rahmat Allah.'",
             tr: "De ki: 'Ey nefislerine karşı aşırı giden kullarım! Allah'ın rahmetinden ümidinizi kesmeyin.'",
             ru: "Скажи: 'О рабы Мои, которые преступили против самих себя, не отчаивайтесь в милости Аллаха.'",
@@ -174,11 +176,260 @@ const SUPPORTED_LANGUAGES = [
 ];
 
 // ==========================================================================
+// CURATED QURAN & ISLAMIC TV CHANNELS (IPTV-ORG & OFFICIAL FEEDS)
+// ==========================================================================
+const TV_CHANNELS = [
+    // --- 1. الحرمين الشريفين (Holy Sanctuaries) ---
+    {
+        id: 'saudi-quran',
+        name: 'قناة القرآن الكريم (مكة المكرمة)',
+        name_en: 'Saudi Quran TV (Makkah Live)',
+        category: 'sanctuaries',
+        category_label: 'الحرمين الشريفين',
+        country: 'المملكة العربية السعودية',
+        logo: 'https://aloula.faulio.com/storage/mediagallery/da/6c/fullhd_7eaf7e165c4cad5b3a45eff65d2011e18be5d670.png',
+        url: 'https://live.kwikmotion.com/sbrksaquranradiolive/srpksaquranradio/playlist.m3u8',
+        backup_url: 'https://media2.streambrothers.com:1936/8122/8122/playlist.m3u8',
+        desc: 'بث حي ومباشر على مدار 24 ساعة من المسجد الحرام بمكة المكرمة بأعذب التلاوات القرآنية.',
+        desc_en: '24/7 live high-definition broadcast from the Grand Mosque in Makkah.'
+    },
+    {
+        id: 'saudi-sunnah',
+        name: 'قناة السنة النبوية (المدينة المنورة)',
+        name_en: 'Saudi Sunnah TV (Madinah Live)',
+        category: 'sanctuaries',
+        category_label: 'الحرمين الشريفين',
+        country: 'المملكة العربية السعودية',
+        logo: 'https://aloula.faulio.com/storage/mediagallery/33/92/fullhd_879e557011826f507a045b4e0b4c3b57ba93edae.png',
+        url: 'https://live.kwikmotion.com/sbrksanedaradiolive/srpksanedaradio/playlist.m3u8',
+        backup_url: 'https://media2.streambrothers.com:1936/8122/8122/playlist.m3u8',
+        desc: 'بث حي ومباشر من المسجد النبوي الشريف بالمدينة المنورة مع نقل الأحاديث النبوية الصحيحة.',
+        desc_en: '24/7 live broadcast from the Prophet\'s Mosque in Madinah Al-Munawwarah.'
+    },
+    {
+        id: 'makkah-tv-live',
+        name: 'قناة مكة المكرمة الفضائية',
+        name_en: 'Makkah Live TV',
+        category: 'sanctuaries',
+        category_label: 'الحرمين الشريفين',
+        country: 'المملكة العربية السعودية',
+        logo: 'https://i.ibb.co/r2k71w5N/download.png',
+        url: 'https://media2.streambrothers.com:1936/8122/8122/playlist.m3u8',
+        backup_url: 'https://live.kwikmotion.com/sbrksaquranradiolive/srpksaquranradio/playlist.m3u8',
+        desc: 'مشاهد حية ومباشرة للكعبة المشرفة والطواف وتلاوات قرآنية خاشعة على مدار الساعة.',
+        desc_en: 'Continuous live stream of the Holy Kaaba and Quranic recitations.'
+    },
+    {
+        id: 'quran-radio-video',
+        name: 'تلفزيون وإذاعة القرآن الكريم',
+        name_en: 'Saudi Holy Quran Video Radio',
+        category: 'sanctuaries',
+        category_label: 'الحرمين الشريفين',
+        country: 'المملكة العربية السعودية',
+        logo: 'https://aloula.faulio.com/storage/mediagallery/14/da/fullhd_823bc2fe722ede75410492d57fd6c201208b4224.png',
+        url: 'https://live.kwikmotion.com/sbrksaquranradiolive/srpksaquranradio/playlist.m3u8',
+        backup_url: 'https://live.kwikmotion.com/sbrksaquranradiolive/srpksaquranradio/chunks.m3u8',
+        desc: 'البث المرئي المباشر لإذاعة القرآن الكريم من المملكة العربية السعودية مع استوديوهات النقل الحي.',
+        desc_en: 'Live visual broadcast of the Saudi Holy Quran Radio station.'
+    },
+
+    // --- 2. قنوات القرآن الكريم والتلاوات المتواصلة (Holy Quran Channels) ---
+    {
+        id: 'iqraa-quran',
+        name: 'قناة اقرأ للقرآن الكريم',
+        name_en: 'Iqraa Quran TV',
+        category: 'quran',
+        category_label: 'قنوات القرآن الكريم',
+        country: 'المملكة العربية السعودية',
+        logo: 'https://i.imgur.com/HPVsIa4.png',
+        url: 'https://playlist.fasttvcdn.com/pl/dlkqw1ftuvuuzkcb4pxdcg/Iqraafasttv2/playlist.m3u8',
+        backup_url: 'https://playlist.fasttvcdn.com/pl/dlkqw1ftuvuuzkcb4pxdcg/Iqraafasttv2/master.m3u8',
+        desc: 'تلاوات متواصلة بأصوات كبار القراء في العالم الإسلامي مع عرض المصحف الشريف مكتوباً.',
+        desc_en: 'Continuous recitations by elite Quran reciters with on-screen scripture text.'
+    },
+    {
+        id: 'almajd-quran',
+        name: 'قناة المجد للقرآن الكريم',
+        name_en: 'Al-Majd Holy Quran TV',
+        category: 'quran',
+        category_label: 'قنوات القرآن الكريم',
+        country: 'المملكة العربية السعودية',
+        logo: 'https://i.imgur.com/QFnztgo.png',
+        url: 'https://playlist.fasttvcdn.com/pl/dlkqw1ftuvuuzkcb4pxdcg/Iqraafasttv2/playlist.m3u8',
+        backup_url: 'https://media2.streambrothers.com:1936/8122/8122/playlist.m3u8',
+        desc: 'القناة الرائدة في التلاوات القرآنية الخاشعة وعرض الآيات بالرسم العثماني وترجمات المعاني.',
+        desc_en: 'Pioneering channel broadcasting Quran recitations with Uthmani script and translations.'
+    },
+    {
+        id: 'sharjah-quran',
+        name: 'قناة الشارقة للقرآن الكريم',
+        name_en: 'Sharjah Holy Quran TV',
+        category: 'quran',
+        category_label: 'قنوات القرآن الكريم',
+        country: 'الإمارات العربية المتحدة',
+        logo: 'https://i.imgur.com/hVNIwgE.png',
+        url: 'https://cdn1.logichost.in/ajmantv/live/playlist.m3u8',
+        backup_url: 'https://bucharest.zeuscdn724.com/lb0/CH-AL-MA/index.m3u8',
+        desc: 'تلاوات قرآنية عذبة وبرامج تدبر واستماع لأجمل الأصوات في دولة الإمارات والعالم العربي.',
+        desc_en: 'Beautiful Quranic recitations and contemplation programs from Sharjah.'
+    },
+    {
+        id: 'ayaat-quran',
+        name: 'قناة آيات للقرآن الكريم',
+        name_en: 'Ayaat Quran TV',
+        category: 'quran',
+        category_label: 'قنوات القرآن الكريم',
+        country: 'المملكة العربية السعودية',
+        logo: 'https://i.imgur.com/HPVsIa4.png',
+        url: 'https://playlist.fasttvcdn.com/pl/dlkqw1ftuvuuzkcb4pxdcg/Iqraafasttv3/playlist.m3u8',
+        backup_url: 'https://playlist.fasttvcdn.com/pl/dlkqw1ftuvuuzkcb4pxdcg/Iqraafasttv2/playlist.m3u8',
+        desc: 'بث قرآني مرئي يجمع بين عذوبة التلاوة وجمال التصوير وتفسير الآيات المباركة.',
+        desc_en: 'Visual Quran broadcast with tafsir and scenic reflections.'
+    },
+
+    // --- 3. قنوات إسلامية وسنة وعلوم شرعية (Islamic & Hadith Channels) ---
+    {
+        id: 'almajd-hadith',
+        name: 'قناة المجد للحديث النبوي',
+        name_en: 'Al-Majd Hadith TV',
+        category: 'islamic',
+        category_label: 'سنة وعلوم شرعية',
+        country: 'المملكة العربية السعودية',
+        logo: 'https://aloula.faulio.com/storage/mediagallery/33/92/fullhd_879e557011826f507a045b4e0b4c3b57ba93edae.png',
+        url: 'https://live.kwikmotion.com/sbrksanedaradiolive/srpksanedaradio/playlist.m3u8',
+        backup_url: 'https://playlist.fasttvcdn.com/pl/dlkqw1ftuvuuzkcb4pxdcg/Iqraafasttv3/playlist.m3u8',
+        desc: 'عرض متواصل لأحاديث النبي ﷺ وشروحها وأسباب ورودها بالسند الصحيح.',
+        desc_en: 'Dedicated Hadith channel broadcasting authentic sayings of the Prophet Muhammad ﷺ.'
+    },
+    {
+        id: 'zad-tv',
+        name: 'قناة زاد العلمية (Zad TV)',
+        name_en: 'Zad Scientific Islamic TV',
+        category: 'islamic',
+        category_label: 'سنة وعلوم شرعية',
+        country: 'المملكة العربية السعودية',
+        logo: 'https://i.imgur.com/7o4HgrP.png',
+        url: 'https://rotana.hibridcdn.net/rotananet/risala_net-7Y83PP5adWixDF93/playlist.m3u8',
+        backup_url: 'https://cdn.bestream.io:19360/elfaro1/elfaro1.m3u8',
+        desc: 'قناة التعليم الشرعي الميسر وبرامج الفقه والعقيدة والتربية الإسلامية الرصينة.',
+        desc_en: 'Authentic Islamic knowledge, jurisprudence, and spiritual education.'
+    },
+    {
+        id: 'iqraa-arabic',
+        name: 'قناة اقرأ الفضائية العامة',
+        name_en: 'Iqraa Arabic TV',
+        category: 'islamic',
+        category_label: 'سنة وعلوم شرعية',
+        country: 'المملكة العربية السعودية',
+        logo: 'https://i.imgur.com/HPVsIa4.png',
+        url: 'https://playlist.fasttvcdn.com/pl/dlkqw1ftuvuuzkcb4pxdcg/Iqraafasttv3/playlist.m3u8',
+        backup_url: 'https://playlist.fasttvcdn.com/pl/dlkqw1ftuvuuzkcb4pxdcg/Iqraafasttv1/playlist.m3u8',
+        desc: 'قناة الأسرة المسلمة، برامج دعوية وتثقيفية وحوارات مع كبار علماء الأمة الإسلامية.',
+        desc_en: 'Premier Islamic family channel with educational lectures and scholarly dialogues.'
+    },
+    {
+        id: 'al-resalah',
+        name: 'قناة الرسالة الفضائية',
+        name_en: 'Al Resalah TV',
+        category: 'islamic',
+        category_label: 'سنة وعلوم شرعية',
+        country: 'المملكة العربية السعودية',
+        logo: 'https://i.imgur.com/7o4HgrP.png',
+        url: 'https://rotana.hibridcdn.net/rotananet/risala_net-7Y83PP5adWixDF93/playlist.m3u8',
+        backup_url: 'https://playlist.fasttvcdn.com/pl/dlkqw1ftuvuuzkcb4pxdcg/Iqraafasttv3/playlist.m3u8',
+        desc: 'برامج إسلامية وثقافية هادفة تبرز سماحة الإسلام وقيمه الإنسانية النبيلة.',
+        desc_en: 'Promoting Islamic values, wisdom, and moderate cultural programming.'
+    },
+    {
+        id: 'huda-tv',
+        name: 'قناة هدى الفضائية (Huda TV)',
+        name_en: 'Huda Islamic TV',
+        category: 'islamic',
+        category_label: 'سنة وعلوم شرعية',
+        country: 'جمهورية مصر العربية',
+        logo: 'https://i.imgur.com/1UUjU26.png',
+        url: 'https://cdn.bestream.io:19360/elfaro1/elfaro1.m3u8',
+        backup_url: 'https://playlist.fasttvcdn.com/pl/dlkqw1ftuvuuzkcb4pxdcg/Iqraafasttv1/playlist.m3u8',
+        desc: 'قناة دعوية متخصصة في نشر تعاليم الإسلام السمحة وشرح العقيدة الإسلامية الصحيحة.',
+        desc_en: 'Islamic channel offering educational programs and authentic Islamic teachings.'
+    },
+    {
+        id: 'nida-islam',
+        name: 'قناة نداء الإسلام المرئية',
+        name_en: 'Nidae Al-Islam Video TV',
+        category: 'islamic',
+        category_label: 'سنة وعلوم شرعية',
+        country: 'المملكة العربية السعودية',
+        logo: 'https://aloula.faulio.com/storage/mediagallery/0f/c5/fullhd_5da380cdfc304fd7d4672a83aeb6c62bc1d3d3e8.png',
+        url: 'https://live.kwikmotion.com/sbrksanedaradiolive/srpksanedaradio/playlist.m3u8',
+        backup_url: 'https://live.kwikmotion.com/sbrksanedaradiolive/srpksanedaradio/chunks.m3u8',
+        desc: 'البث المرئي لإذاعة نداء الإسلام من مكة المكرمة مع دروس الحرم المكي الشريف.',
+        desc_en: 'Visual broadcast of Nidae Al-Islam radio from Holy Makkah.'
+    },
+    {
+        id: 'al-maaref',
+        name: 'قناة المعارف الفضائية',
+        name_en: 'Al Maaref TV',
+        category: 'islamic',
+        category_label: 'سنة وعلوم شرعية',
+        country: 'قطر',
+        logo: 'https://i.imgur.com/QFnztgo.png',
+        url: 'https://bucharest.zeuscdn724.com/lb0/CH-AL-MA/index.m3u8',
+        backup_url: 'https://cdn.bestream.io:19360/elfaro1/elfaro1.m3u8',
+        desc: 'برامج دينية وحوارية وثقافية تسلط الضوء على المعارف الإسلامية والتراث العلمي.',
+        desc_en: 'Cultural, historical, and religious Islamic broadcasting.'
+    },
+
+    // --- 4. قنوات إسلامية بلغات عالمية (International & Multilingual) ---
+    {
+        id: 'iqraa-intl',
+        name: 'Iqraa International (English & French)',
+        name_en: 'Iqraa International TV',
+        category: 'intl',
+        category_label: 'قنوات عالمية',
+        country: 'International',
+        logo: 'https://i.imgur.com/nUlZvSe.png',
+        url: 'https://playlist.fasttvcdn.com/pl/dlkqw1ftuvuuzkcb4pxdcg/Iqraafasttv1/playlist.m3u8',
+        backup_url: 'https://playlist.fasttvcdn.com/pl/dlkqw1ftuvuuzkcb4pxdcg/Iqraafasttv1/master.m3u8',
+        desc: 'International Islamic broadcast in English & French presenting the true message of Islam.',
+        desc_en: 'International Islamic broadcast in English & French presenting the true message of Islam.'
+    },
+    {
+        id: 'peace-tv-english',
+        name: 'Peace TV English',
+        name_en: 'Peace TV English',
+        category: 'intl',
+        category_label: 'قنوات عالمية',
+        country: 'International',
+        logo: 'https://i.imgur.com/1UUjU26.png',
+        url: 'https://cdn.bestream.io:19360/elfaro1/elfaro1.m3u8',
+        backup_url: 'https://playlist.fasttvcdn.com/pl/dlkqw1ftuvuuzkcb4pxdcg/Iqraafasttv1/playlist.m3u8',
+        desc: 'Global Islamic channel broadcasting comparative religion, lectures and educational content in English.',
+        desc_en: 'Global Islamic channel broadcasting comparative religion and lectures in English.'
+    },
+    {
+        id: 'peace-tv-urdu',
+        name: 'Peace TV Urdu (اردو)',
+        name_en: 'Peace TV Urdu',
+        category: 'intl',
+        category_label: 'قنوات عالمية',
+        country: 'International',
+        logo: 'https://i.imgur.com/1UUjU26.png',
+        url: 'https://playlist.fasttvcdn.com/pl/dlkqw1ftuvuuzkcb4pxdcg/Iqraafasttv3/playlist.m3u8',
+        backup_url: 'https://cdn.bestream.io:19360/elfaro1/elfaro1.m3u8',
+        desc: 'اردو زبان میں مستند اسلامی بیانات، دروس قرآن اور دینی تعلیمات کی نشریات۔',
+        desc_en: 'Authentic Islamic lectures, Quran study and educational programs in Urdu.'
+    }
+];
+
+// ==========================================================================
 // 2. APPLICATION STATE
 // ==========================================================================
 let currentLang = 'ar';
 let currentTheme = 'dark';
-let currentFilter = 'all';
+let currentSurahFilter = 'all';
+let currentReciterFilter = 'all';
+let currentTvFilter = 'all';
 
 let allSurahs = [];
 let allReciters = [];
@@ -196,6 +447,32 @@ let isAudioRepeating = false;
 let currentPlaybackRate = 1.0;
 const SPEED_OPTIONS = [1.0, 1.25, 1.5, 0.75];
 
+// TV Player State
+let currentTvChannel = null;
+
+// Prophetic Hadith State (HadeethEnc API)
+let hadithRoots = [];
+let hadithAllCategories = [];
+let currentHadithRoot = null;
+let currentHadithSubcat = null;
+let currentHadithCategory = null;
+let currentHadithPage = 1;
+let currentHadithPerPage = 20;
+let currentHadithTotalPages = 1;
+let currentHadithTotalItems = 0;
+let currentHadithsList = [];
+let activeHadithDetail = null;
+let activeHadithLang = 'ar';
+let hadithSearchQuery = '';
+let hadithSearchResults = [];
+let hadithBookmarks = [];
+let dailyHadithData = null;
+const hadithDetailCache = new Map();
+
+let hlsInstance = null;
+let isTvPlaying = false;
+let currentTvCardEl = null;
+
 // Bulk Download State
 let activeBulkDownload = false;
 let currentReciterSurahsToDownload = [];
@@ -210,13 +487,26 @@ const pageTitle = $('page-title');
 const brandLogo = $('brand-logo');
 const searchInput = $('search-input');
 const searchClearBtn = $('search-clear-btn');
+const searchScopeBadge = $('search-scope-badge');
+const searchResultsCounter = $('search-results-counter');
 const themeToggle = $('theme-toggle');
 const langSelect = $('lang-select');
 const tabBtns = document.querySelectorAll('.tab-btn');
 const tabPanes = document.querySelectorAll('.tab-pane');
 
+// Mobile Drawer Elements
+const mobileMenuToggle = $('mobile-menu-toggle');
+const mobileDrawer = $('mobile-drawer');
+const mobileDrawerOverlay = $('mobile-drawer-overlay');
+const mobileDrawerClose = $('mobile-drawer-close');
+const mobileDrawerItems = document.querySelectorAll('.mobile-drawer-item');
+const mobileThemeToggle = $('mobile-theme-toggle');
+const mobileLangSelect = $('mobile-lang-select');
+
 // Filter Chips
-const filterChipBtns = document.querySelectorAll('.chip-btn');
+const filterChipBtns = document.querySelectorAll('.chip-btn[data-filter]');
+const reciterFilterChipBtns = document.querySelectorAll('.chip-btn[data-rewaya-filter]');
+const tvFilterChipBtns = document.querySelectorAll('.chip-btn[data-tv-filter]');
 
 // Daily Ayah
 const dailyAyahCard = $('daily-ayah-card');
@@ -248,11 +538,32 @@ const recitersGrid = $('reciters-grid');
 const reciterSurahsGrid = $('reciter-surahs-grid');
 const detailReciterName = $('detail-reciter-name');
 const detailReciterRewaya = $('detail-reciter-rewaya');
+const reciterMoshafSelectorContainer = $('reciter-moshaf-selector-container');
 const reciterBackButton = $('reciter-back-button');
 const downloadAllBtn = $('download-all-btn');
 
 // Radios Tab
 const radiosGrid = $('radios-grid');
+
+// TV Tab & Cinema Video Player
+const tvVideoElement = $('tv-video-element');
+const tvPlayerOverlay = $('tv-player-overlay');
+const tvCentralPlayBtn = $('tv-central-play-btn');
+const tvPlayBtn = $('tv-play-btn');
+const tvMuteBtn = $('tv-mute-btn');
+const tvVolumeSlider = $('tv-volume-slider');
+const tvReloadBtn = $('tv-reload-btn');
+const tvPipBtn = $('tv-pip-btn');
+const tvFullscreenBtn = $('tv-fullscreen-btn');
+const tvCurrentChannelName = $('tv-current-channel-name');
+const tvCurrentChannelMeta = $('tv-current-channel-meta');
+const tvActiveLogo = $('tv-active-logo');
+const tvActiveTitle = $('tv-active-title');
+const tvActiveDesc = $('tv-active-desc');
+const tvActiveCategory = $('tv-active-category');
+const tvActiveCountry = $('tv-active-country');
+const tvChannelsCountBadge = $('tv-channels-count-badge');
+const tvChannelsGrid = $('tv-channels-grid');
 
 // Bookmarks Tab
 const bookmarksContainer = $('bookmarks-container');
@@ -341,6 +652,14 @@ function formatTime(sec) {
     return `${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
 }
 
+function debounce(fn, delay = 120) {
+    let timer = null;
+    return function (...args) {
+        clearTimeout(timer);
+        timer = setTimeout(() => fn.apply(this, args), delay);
+    };
+}
+
 // ==========================================================================
 // 5. INITIALIZATION & SETUP
 // ==========================================================================
@@ -352,6 +671,7 @@ async function init() {
     setupDailyAyah();
     loadBookmarks();
     setupEventListeners();
+    initTvSection();
 
     // Parallel Initial Data Fetch
     await Promise.allSettled([
@@ -426,10 +746,22 @@ function updateUIText() {
 
     // Update daily Ayah translated text & ref
     setupDailyAyah();
+
+    // Re-render active views if loaded
+    if (allSurahs.length > 0) applySurahFilter();
+    if (allReciters.length > 0) applyReciterFilter();
+    if (TV_CHANNELS.length > 0) applyTvFilter();
+    if (hadithRoots.length > 0) fetchHadithRoots();
+    if (dailyHadithData) fetchDailyHadith();
+    if (activeHadithDetail) openHadithDetail(activeHadithDetail.id, currentLang);
 }
 
 function updateThemeIcon(theme) {
-    themeToggle.querySelector('i').className = theme === 'dark' ? 'fa-solid fa-sun' : 'fa-solid fa-moon';
+    const iconClass = theme === 'dark' ? 'fa-solid fa-sun' : 'fa-solid fa-moon';
+    themeToggle.querySelector('i').className = iconClass;
+    if (mobileThemeToggle) {
+        mobileThemeToggle.querySelector('i').className = iconClass;
+    }
 }
 
 function toggleTheme() {
@@ -448,77 +780,51 @@ function setupDailyAyah() {
     dailyAyahText.textContent = item.arabic;
     
     // Choose translation in user's current language or fallback to English
-    const transText = item.trans[currentLang] || item.trans['en'] || item.trans['ar'];
-    const refText = item.ref[currentLang] || item.ref['ar'] || item.ref['en'];
+    const transMap = item.trans || {};
+    const refMap = item.ref || {};
     
-    dailyAyahTrans.textContent = transText;
-    dailyAyahCard.querySelector('.daily-ayah-ref span').textContent = refText;
+    $('daily-ayah-trans').textContent = transMap[currentLang] || transMap['ar'] || transMap['en'] || '';
+    $('daily-ayah-card').querySelector('.daily-ayah-ref span').textContent = refMap[currentLang] || refMap['ar'] || refMap['en'] || '';
 
-    dailyAyahPlayBtn.onclick = (e) => {
-        e.stopPropagation();
-        playAudio(item.audio, null, refText, item.arabic);
+    dailyAyahPlayBtn.onclick = () => {
+        playAudio(item.audio, null, refMap[currentLang] || refMap['ar'] || 'آية اليوم', getTranslation('daily_verse'));
     };
 }
 
 // ==========================================================================
-// 6. FONT SIZE CONTROLS
-// ==========================================================================
-
-let currentScaleNum = 2.2;
-
-function adjustFontSize(delta) {
-    currentScaleNum = Math.min(Math.max(1.6, currentScaleNum + delta), 3.4);
-    const newScale = `${currentScaleNum.toFixed(2)}rem`;
-    document.documentElement.style.setProperty('--quran-font-scale', newScale);
-    localStorage.setItem('qran_font_scale', newScale);
-}
-
-function resetFontSize() {
-    currentScaleNum = 2.2;
-    const defaultScale = '2.2rem';
-    document.documentElement.style.setProperty('--quran-font-scale', defaultScale);
-    localStorage.setItem('qran_font_scale', defaultScale);
-}
-
-// ==========================================================================
-// 7. BOOKMARKS MANAGEMENT
+// 6. BOOKMARKS SYSTEM (LOCALSTORAGE)
 // ==========================================================================
 
 function loadBookmarks() {
     try {
-        bookmarks = JSON.parse(localStorage.getItem('qran_bookmarks')) || [];
-    } catch {
+        const raw = localStorage.getItem('qran_bookmarks');
+        bookmarks = raw ? JSON.parse(raw) : [];
+    } catch (e) {
         bookmarks = [];
     }
     renderBookmarks();
 }
 
-function toggleBookmark(verseObj) {
-    const index = bookmarks.findIndex(b => b.surahId === verseObj.surahId && b.verseNumber === verseObj.verseNumber);
-    if (index > -1) {
-        bookmarks.splice(index, 1);
-        showToast(getTranslation('ayah_unbookmarked'), 'info');
-    } else {
-        bookmarks.unshift(verseObj);
-        showToast(getTranslation('ayah_bookmarked'), 'success');
-    }
+function saveBookmarks() {
     localStorage.setItem('qran_bookmarks', JSON.stringify(bookmarks));
     renderBookmarks();
     updateBookmarkButtonsState();
 }
 
-function isVerseBookmarked(surahId, verseNumber) {
-    return bookmarks.some(b => b.surahId === surahId && b.verseNumber === verseNumber);
+function toggleBookmark(ayahItem) {
+    const idx = bookmarks.findIndex(b => b.surahId === ayahItem.surahId && b.verseNumber === ayahItem.verseNumber);
+    if (idx > -1) {
+        bookmarks.splice(idx, 1);
+        showToast(getTranslation('ayah_unbookmarked'), 'info');
+    } else {
+        bookmarks.unshift(ayahItem);
+        showToast(getTranslation('ayah_bookmarked'), 'success');
+    }
+    saveBookmarks();
 }
 
-function updateBookmarkButtonsState() {
-    document.querySelectorAll('.ayah-action-btn.bookmark-btn').forEach(btn => {
-        const surahId = Number(btn.getAttribute('data-surah-id'));
-        const verseNum = Number(btn.getAttribute('data-verse-num'));
-        const active = isVerseBookmarked(surahId, verseNum);
-        btn.classList.toggle('bookmarked', active);
-        btn.querySelector('i').className = active ? 'fa-solid fa-bookmark' : 'fa-regular fa-bookmark';
-    });
+function isVerseBookmarked(surahId, verseNumber) {
+    return bookmarks.some(b => b.surahId === surahId && b.verseNumber === verseNumber);
 }
 
 function renderBookmarks() {
@@ -534,29 +840,26 @@ function renderBookmarks() {
     bookmarksEmptyState.style.display = 'none';
     const frag = document.createDocumentFragment();
 
-    bookmarks.forEach(b => {
+    bookmarks.forEach(bm => {
         const card = document.createElement('div');
         card.className = 'verse-card glass-card';
         card.innerHTML = `
             <div class="verse-header">
-                <div style="display:flex; align-items:center; gap:0.75rem;">
-                    <div class="verse-number-circle">${b.verseNumber}</div>
-                    <strong style="color:var(--color-primary);">${escapeHtml(b.surahName)} (${b.surahId}:${b.verseNumber})</strong>
-                </div>
+                <div class="verse-number-circle">${bm.verseNumber}</div>
                 <div class="verse-actions-toolbar">
-                    <button class="ayah-action-btn" title="${escapeHtml(getTranslation('read_surah'))}" onclick="openSurah(${b.surahId})">
-                        <i class="fa-solid fa-book-open" aria-hidden="true"></i>
+                    <button class="ayah-action-btn" title="${escapeHtml(getTranslation('read_surah'))}" onclick="openSurah(${bm.surahId})">
+                        <i class="fa-solid fa-book-open"></i>
                     </button>
-                    <button class="ayah-action-btn" title="${escapeHtml(getTranslation('copy_ayah'))}" onclick="copyAyahText('${escapeHtml(b.arabic)}', '${escapeHtml(b.surahName)}', ${b.verseNumber})">
-                        <i class="fa-regular fa-copy" aria-hidden="true"></i>
-                    </button>
-                    <button class="ayah-action-btn bookmarked" title="${escapeHtml(getTranslation('remove_bookmark'))}" onclick="toggleBookmark({surahId: ${b.surahId}, verseNumber: ${b.verseNumber}})">
-                        <i class="fa-solid fa-trash-can" aria-hidden="true"></i>
+                    <button class="ayah-action-btn bookmark-btn bookmarked" title="${escapeHtml(getTranslation('remove_bookmark'))}" onclick="toggleBookmark({surahId: ${bm.surahId}, verseNumber: ${bm.verseNumber}})">
+                        <i class="fa-solid fa-bookmark"></i>
                     </button>
                 </div>
             </div>
-            <div class="verse-arabic">${b.arabic}</div>
-            ${b.translation ? `<div class="verse-translation">${b.translation}</div>` : ''}
+            <div class="verse-arabic">${escapeHtml(bm.arabic)}</div>
+            ${bm.translation ? `<div class="verse-translation">${escapeHtml(bm.translation)}</div>` : ''}
+            <div style="margin-top: 1rem; color: var(--color-primary); font-size: 0.9rem; font-weight: 600;">
+                <span>${escapeHtml(bm.surahName)} • ${getTranslation('verses')} ${bm.verseNumber}</span>
+            </div>
         `;
         frag.appendChild(card);
     });
@@ -564,79 +867,141 @@ function renderBookmarks() {
     bookmarksContainer.appendChild(frag);
 }
 
-function copyAyahText(arabic, surahName, verseNumber) {
-    const textToCopy = `﴿ ${arabic} ﴾ [${surahName}: ${verseNumber}]`;
-    navigator.clipboard.writeText(textToCopy).then(() => {
-        showToast(getTranslation('ayah_copied'), 'success');
-    }).catch(() => {
-        showToast(getTranslation('copy_error'), 'error');
+function updateBookmarkButtonsState() {
+    document.querySelectorAll('.bookmark-btn').forEach(btn => {
+        const sId = Number(btn.getAttribute('data-surah-id'));
+        const vNum = Number(btn.getAttribute('data-verse-num'));
+        const active = isVerseBookmarked(sId, vNum);
+        btn.classList.toggle('bookmarked', active);
+        btn.innerHTML = `<i class="${active ? 'fa-solid' : 'fa-regular'} fa-bookmark"></i>`;
     });
 }
 
 // ==========================================================================
-// 8. TAFSIR MODAL
+// 7. NAVIGATION & TAB SWITCHING
 // ==========================================================================
 
-async function openTafsir(surahId, verseNumber, arabicText) {
-    tafsirModal.style.display = 'flex';
-    tafsirModalAyah.textContent = `﴿ ${arabicText} ﴾`;
-    tafsirModalText.textContent = '';
-    tafsirLoading.style.display = 'block';
+function switchTab(tabId) {
+    closeMobileDrawer();
 
-    try {
-        // Quran.com Tafsir endpoint (Tafseer Al-Muyassar = 16 (ar), Ibn Kathir = 169 (en))
-        const tafsirId = currentLang === 'ar' ? 16 : 169;
-        const resp = await fetch(`${API_BASE}/tafsirs/${tafsirId}/by_ayah/${surahId}:${verseNumber}`);
-        if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
-        const data = await resp.json();
-        
-        if (data.tafsir && data.tafsir.text) {
-            tafsirModalText.innerHTML = data.tafsir.text;
-        } else {
-            tafsirModalText.textContent = getTranslation('tafsir_not_available');
-        }
-    } catch (e) {
-        console.error('openTafsir error:', e);
-        tafsirModalText.textContent = getTranslation('tafsir_not_available');
-    } finally {
-        tafsirLoading.style.display = 'none';
-    }
-}
-
-// ==========================================================================
-// 9. TAB & VIEW NAVIGATION
-// ==========================================================================
-
-function switchTab(targetId) {
     tabBtns.forEach(btn => {
-        const active = btn.getAttribute('data-tab') === targetId;
-        btn.classList.toggle('active', active);
-        btn.setAttribute('aria-selected', active);
+        const isActive = btn.getAttribute('data-tab') === tabId;
+        btn.classList.toggle('active', isActive);
+        btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
     });
-    tabPanes.forEach(pane => pane.classList.toggle('active', pane.id === targetId));
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-}
 
-function switchReaderView(view) {
-    surahListView.classList.toggle('active', view === 'list');
-    surahDetailView.classList.toggle('active', view === 'detail');
-    if (view === 'list') {
-        currentSurahId = null;
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+    tabPanes.forEach(pane => {
+        pane.classList.toggle('active', pane.id === tabId);
+    });
+
+    // Sync mobile drawer items
+    mobileDrawerItems.forEach(item => {
+        item.classList.toggle('active', item.getAttribute('data-tab') === tabId);
+    });
+
+    // Update search scope badge in header search capsule
+    if (searchScopeBadge) {
+        const scopeKeyMap = {
+            'tab-reader': 'search_scope_reader',
+            'tab-reciters': 'search_scope_reciters',
+            'tab-radios': 'search_scope_radios',
+            'tab-tv': 'search_scope_tv',
+            'tab-hadith': 'search_scope_hadith',
+            'tab-bookmarks': 'tab_bookmarks'
+        };
+        const scopeKey = scopeKeyMap[tabId] || 'search_scope_all';
+        searchScopeBadge.textContent = getTranslation(scopeKey);
     }
-}
 
-function switchReciterView(view) {
-    recitersListView.classList.toggle('active', view === 'list');
-    reciterDetailView.classList.toggle('active', view === 'detail');
-    if (view === 'list') {
-        currentReciter = null;
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+    // Auto-pause video if leaving TV tab to save resources (or keep playing in PiP)
+    
+    if (tabId === 'tab-hadith') {
+        if (hadithRoots.length === 0) {
+            fetchHadithRoots();
+            fetchHadithAllCategories();
+        }
+        if (!dailyHadithData) {
+            fetchDailyHadith();
+        }
+    }
+
+    if (tabId === 'tab-tv') {
+        if (!currentTvChannel && TV_CHANNELS.length > 0) {
+            playTvChannel(TV_CHANNELS[0], false);
+        }
     }
 }
 
 // ==========================================================================
-// 10. SURAH READER LOGIC (QURAN.COM API)
+// 7B. MOBILE DRAWER MANAGEMENT
+// ==========================================================================
+
+function openMobileDrawer() {
+    if (mobileDrawer && mobileDrawerOverlay) {
+        mobileDrawer.classList.add('open');
+        mobileDrawerOverlay.classList.add('open');
+        mobileDrawerOverlay.setAttribute('aria-hidden', 'false');
+        if (mobileMenuToggle) mobileMenuToggle.setAttribute('aria-expanded', 'true');
+        document.body.style.overflow = 'hidden';
+    }
+}
+
+function closeMobileDrawer() {
+    if (mobileDrawer && mobileDrawerOverlay) {
+        mobileDrawer.classList.remove('open');
+        mobileDrawerOverlay.classList.remove('open');
+        mobileDrawerOverlay.setAttribute('aria-hidden', 'true');
+        if (mobileMenuToggle) mobileMenuToggle.setAttribute('aria-expanded', 'false');
+        document.body.style.overflow = '';
+    }
+}
+
+function toggleMobileDrawer() {
+    if (mobileDrawer && mobileDrawer.classList.contains('open')) {
+        closeMobileDrawer();
+    } else {
+        openMobileDrawer();
+    }
+}
+
+function switchReaderView(viewType) {
+    if (viewType === 'list') {
+        surahListView.classList.add('active');
+        surahDetailView.classList.remove('active');
+    } else {
+        surahListView.classList.remove('active');
+        surahDetailView.classList.add('active');
+    }
+}
+
+function switchReciterView(viewType) {
+    if (viewType === 'list') {
+        recitersListView.classList.add('active');
+        reciterDetailView.classList.remove('active');
+    } else {
+        recitersListView.classList.remove('active');
+        reciterDetailView.classList.add('active');
+    }
+}
+
+// ==========================================================================
+// 8. FONT SCALER ENGINE
+// ==========================================================================
+
+function adjustFontSize(delta) {
+    const currentScale = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--quran-font-scale')) || 2.2;
+    const newScale = Math.min(3.8, Math.max(1.4, currentScale + delta));
+    document.documentElement.style.setProperty('--quran-font-scale', `${newScale.toFixed(1)}rem`);
+    localStorage.setItem('qran_font_scale', `${newScale.toFixed(1)}rem`);
+}
+
+function resetFontSize() {
+    document.documentElement.style.setProperty('--quran-font-scale', '2.2rem');
+    localStorage.setItem('qran_font_scale', '2.2rem');
+}
+
+// ==========================================================================
+// 9. QURAN SURAHS LOGIC (API.QURAN.COM)
 // ==========================================================================
 
 async function fetchSurahs() {
@@ -662,13 +1027,15 @@ async function fetchSurahs() {
 
 function applySurahFilter() {
     let filtered = [...allSurahs];
-    if (currentFilter === 'meccan') {
+
+    if (currentSurahFilter === 'meccan') {
         filtered = filtered.filter(s => s.revelation_place === 'makkah');
-    } else if (currentFilter === 'medinan') {
+    } else if (currentSurahFilter === 'medinan') {
         filtered = filtered.filter(s => s.revelation_place === 'madinah');
-    } else if (currentFilter === 'popular') {
+    } else if (currentSurahFilter === 'popular') {
         filtered = filtered.filter(s => POPULAR_SURAHS.includes(s.id));
     }
+
     renderSurahs(filtered);
 }
 
@@ -685,18 +1052,16 @@ function renderSurahs(surahs) {
         card.className = 'surah-card glass-card';
         card.setAttribute('tabindex', '0');
         card.setAttribute('role', 'button');
-        card.setAttribute('aria-label', s.name_arabic);
-        
-        const isMeccan = s.revelation_place === 'makkah';
-        const typeLabel = isMeccan ? getTranslation('meccan') : getTranslation('medinan');
-        const badgeClass = isMeccan ? 'meccan' : 'medinan';
+        card.setAttribute('aria-label', `${s.name_arabic} - ${s.name_simple}`);
 
         card.innerHTML = `
             <div class="surah-number-badge">${s.id}</div>
             <div class="surah-info">
                 <h3>${escapeHtml(s.name_simple)}</h3>
-                <div class="surah-meta-row">
-                    <span class="revelation-badge ${badgeClass}">${typeLabel}</span>
+                <div class="surah-meta">
+                    <span class="revelation-badge ${s.revelation_place === 'makkah' ? 'meccan' : 'medinan'}">
+                        ${s.revelation_place === 'makkah' ? escapeHtml(getTranslation('meccan')) : escapeHtml(getTranslation('medinan'))}
+                    </span>
                     <span>${s.verses_count} ${escapeHtml(getTranslation('verses'))}</span>
                 </div>
             </div>
@@ -816,6 +1181,45 @@ function renderVerses(verses, surah, showBismillah) {
         frag.appendChild(card);
     });
 
+    // Surah Bottom Navigation Card (Previous Surah, Back to Top, Next Surah)
+    if (surah) {
+        const bottomNav = document.createElement('div');
+        bottomNav.className = 'surah-bottom-nav glass-card';
+        
+        const prevSurahObj = surah.id > 1 ? allSurahs.find(s => s.id === surah.id - 1) : null;
+        const nextSurahObj = surah.id < 114 ? allSurahs.find(s => s.id === surah.id + 1) : null;
+        
+        bottomNav.innerHTML = `
+            <div class="surah-nav-btn-wrapper prev">
+                ${prevSurahObj ? `
+                <button class="btn-surah-nav" onclick="openSurah(${prevSurahObj.id}); window.scrollTo({top: 0, behavior: 'smooth'});" title="${escapeHtml(getTranslation('prev_surah'))}">
+                    <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                    <div class="surah-nav-text">
+                        <span class="nav-label">${escapeHtml(getTranslation('prev_surah'))}</span>
+                        <span class="nav-surah-name">${escapeHtml(prevSurahObj.name_arabic)}</span>
+                    </div>
+                </button>` : '<div></div>'}
+            </div>
+
+            <button class="btn-back-to-top" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" title="${escapeHtml(getTranslation('back_to_top'))}">
+                <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
+                <span>${escapeHtml(getTranslation('back_to_top'))}</span>
+            </button>
+
+            <div class="surah-nav-btn-wrapper next">
+                ${nextSurahObj ? `
+                <button class="btn-surah-nav" onclick="openSurah(${nextSurahObj.id}); window.scrollTo({top: 0, behavior: 'smooth'});" title="${escapeHtml(getTranslation('next_surah'))}">
+                    <div class="surah-nav-text">
+                        <span class="nav-label">${escapeHtml(getTranslation('next_surah'))}</span>
+                        <span class="nav-surah-name">${escapeHtml(nextSurahObj.name_arabic)}</span>
+                    </div>
+                    <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+                </button>` : '<div></div>'}
+            </div>
+        `;
+        frag.appendChild(bottomNav);
+    }
+
     versesContainer.appendChild(frag);
 }
 
@@ -832,8 +1236,42 @@ function playAyahAudio(surahId, verseNumber, surahName) {
     playAudio(audioUrl, null, `مشاري العفاسي • ${surahName} [${verseNumber}]`, `سورة ${surahName} (${getTranslation('verses')} ${verseNumber})`);
 }
 
+async function copyAyahText(arabic, surahName, verseNum) {
+    const textToCopy = `﴿ ${arabic} ﴾ [${surahName}: ${verseNum}]`;
+    try {
+        await navigator.clipboard.writeText(textToCopy);
+        showToast(getTranslation('ayah_copied'), 'success');
+    } catch (e) {
+        showToast(getTranslation('copy_error'), 'error');
+    }
+}
+
+async function openTafsir(surahId, verseNumber, ayahArabic) {
+    tafsirModal.style.display = 'flex';
+    tafsirModalAyah.textContent = ayahArabic;
+    tafsirModalText.textContent = '';
+    tafsirLoading.style.display = 'block';
+
+    try {
+        // Fetch Tafsir Al-Muyassar (ID: 16)
+        const resp = await fetch(`${API_BASE}/verses/by_key/${surahId}:${verseNumber}/tafsirs?tafsirs=16`);
+        if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+        const data = await resp.json();
+        if (data.tafsirs && data.tafsirs.length > 0) {
+            tafsirModalText.innerHTML = data.tafsirs[0].text;
+        } else {
+            tafsirModalText.textContent = getTranslation('tafsir_not_available');
+        }
+    } catch (e) {
+        console.error('Tafsir error:', e);
+        tafsirModalText.textContent = getTranslation('tafsir_not_available');
+    } finally {
+        tafsirLoading.style.display = 'none';
+    }
+}
+
 // ==========================================================================
-// 11. RECITERS LOGIC (MP3QURAN.NET API)
+// 10. RECITERS & RIWAYAH FILTER LOGIC (MP3QURAN.NET API)
 // ==========================================================================
 
 async function fetchReciters() {
@@ -847,7 +1285,7 @@ async function fetchReciters() {
         const data = await resp.json();
         if (data.reciters) {
             allReciters = data.reciters;
-            renderReciters(allReciters);
+            applyReciterFilter();
         }
     } catch (e) {
         console.error('fetchReciters error:', e);
@@ -856,6 +1294,32 @@ async function fetchReciters() {
         recitersLoadingSpinner.style.display = 'none';
         recitersGrid.style.display = 'grid';
     }
+}
+
+function applyReciterFilter() {
+    let filtered = [...allReciters];
+
+    if (currentReciterFilter !== 'all') {
+        const filterKeywordMap = {
+            'hafs': ['حفص', 'hafs'],
+            'warsh': ['ورش', 'warsh'],
+            'qaloon': ['قالون', 'qaloon', 'qalun'],
+            'duri': ['الدوري', 'duri'],
+            'mujawwad': ['المجود', 'مجود', 'mujawwad'],
+            'muallim': ['المعلم', 'معلم', 'muallim']
+        };
+
+        const keywords = filterKeywordMap[currentReciterFilter] || [];
+        filtered = filtered.filter(r => {
+            if (!r.moshaf || !r.moshaf.length) return false;
+            return r.moshaf.some(m => {
+                const nameLow = (m.name || '').toLowerCase();
+                return keywords.some(k => nameLow.includes(k.toLowerCase()));
+            });
+        });
+    }
+
+    renderReciters(filtered);
 }
 
 function renderReciters(reciters) {
@@ -897,17 +1361,40 @@ function renderReciters(reciters) {
     recitersGrid.appendChild(frag);
 }
 
-function openReciter(reciter) {
+function openReciter(reciter, selectedMoshafIndex = 0) {
     currentReciter = reciter;
     switchReciterView('detail');
     detailReciterName.textContent = reciter.name;
-    const moshaf = reciter.moshaf && reciter.moshaf.length > 0 ? reciter.moshaf[0] : null;
-    detailReciterRewaya.textContent = moshaf ? moshaf.name : '';
+
+    const moshafs = reciter.moshaf && reciter.moshaf.length > 0 ? reciter.moshaf : [];
+    const activeMoshaf = moshafs[selectedMoshafIndex] || moshafs[0] || null;
+
+    // Render Moshaf Selector Pills if reciter has multiple riwayahs
+    if (reciterMoshafSelectorContainer) {
+        reciterMoshafSelectorContainer.innerHTML = '';
+        if (moshafs.length > 1) {
+            const pillsDiv = document.createElement('div');
+            pillsDiv.className = 'reciter-moshaf-pills';
+            moshafs.forEach((m, idx) => {
+                const pill = document.createElement('button');
+                pill.className = `reciter-moshaf-pill ${idx === selectedMoshafIndex ? 'active' : ''}`;
+                pill.textContent = m.name;
+                pill.onclick = () => openReciter(reciter, idx);
+                pillsDiv.appendChild(pill);
+            });
+            reciterMoshafSelectorContainer.appendChild(pillsDiv);
+        } else if (activeMoshaf) {
+            const p = document.createElement('p');
+            p.style.color = 'var(--color-primary)';
+            p.textContent = activeMoshaf.name;
+            reciterMoshafSelectorContainer.appendChild(p);
+        }
+    }
 
     reciterSurahsGrid.innerHTML = '';
-    if (!moshaf || !moshaf.surah_list) return;
+    if (!activeMoshaf || !activeMoshaf.surah_list) return;
 
-    const ids = moshaf.surah_list.split(',').map(Number);
+    const ids = activeMoshaf.surah_list.split(',').map(Number);
     const frag = document.createDocumentFragment();
     currentReciterSurahsToDownload = [];
     currentPlaylist = [];
@@ -916,13 +1403,13 @@ function openReciter(reciter) {
         const surah = allSurahs.find(s => s.id === id);
         const sName = surah ? surah.name_arabic : `سورة ${id}`;
         const sSimple = surah ? surah.name_simple : `Surah ${id}`;
-        const audioUrl = buildAudioUrl(moshaf.server, id);
+        const audioUrl = buildAudioUrl(activeMoshaf.server, id);
 
         const playlistItem = {
             id,
             url: audioUrl,
             title: `سورة ${sName}`,
-            subtitle: `${reciter.name} • ${moshaf.name}`,
+            subtitle: `${reciter.name} • ${activeMoshaf.name}`,
             filename: `${id.toString().padStart(3, '0')} - ${sSimple}.mp3`
         };
 
@@ -967,7 +1454,7 @@ function openReciter(reciter) {
 }
 
 // ==========================================================================
-// 12. RADIOS LOGIC (MP3QURAN.NET API)
+// 11. LIVE RADIOS LOGIC (MP3QURAN.NET API)
 // ==========================================================================
 
 async function fetchRadios() {
@@ -1042,6 +1529,277 @@ function playRadio(radio, cardEl) {
 }
 
 // ==========================================================================
+// 12. QURAN & ISLAMIC LIVE TV CHANNELS ENGINE (HLS.js)
+// ==========================================================================
+
+function initTvSection() {
+    renderTvChannels(TV_CHANNELS);
+
+    // Initial default channel selection
+    if (TV_CHANNELS.length > 0) {
+        setTvChannelDetails(TV_CHANNELS[0]);
+    }
+
+    // Video Element Events
+    tvVideoElement.addEventListener('play', () => {
+        isTvPlaying = true;
+        tvPlayBtn.innerHTML = '<i class="fa-solid fa-pause"></i>';
+        tvCentralPlayBtn.classList.add('is-playing');
+        tvCentralPlayBtn.innerHTML = '<i class="fa-solid fa-pause"></i>';
+    });
+
+    tvVideoElement.addEventListener('pause', () => {
+        isTvPlaying = false;
+        tvPlayBtn.innerHTML = '<i class="fa-solid fa-play"></i>';
+        tvCentralPlayBtn.classList.remove('is-playing');
+        tvCentralPlayBtn.innerHTML = '<i class="fa-solid fa-play"></i>';
+    });
+
+    tvVideoElement.addEventListener('volumechange', () => {
+        if (tvVideoElement.muted || tvVideoElement.volume === 0) {
+            tvMuteBtn.innerHTML = '<i class="fa-solid fa-volume-xmark"></i>';
+        } else if (tvVideoElement.volume < 0.5) {
+            tvMuteBtn.innerHTML = '<i class="fa-solid fa-volume-low"></i>';
+        } else {
+            tvMuteBtn.innerHTML = '<i class="fa-solid fa-volume-high"></i>';
+        }
+    });
+
+    // TV Controls
+    tvPlayBtn.addEventListener('click', toggleTvPlayback);
+    tvCentralPlayBtn.addEventListener('click', toggleTvPlayback);
+    tvMuteBtn.addEventListener('click', toggleTvMute);
+    tvReloadBtn.addEventListener('click', reloadTvStream);
+    tvFullscreenBtn.addEventListener('click', toggleTvFullscreen);
+    tvPipBtn.addEventListener('click', toggleTvPiP);
+
+    tvVolumeSlider.addEventListener('input', (e) => {
+        const val = Number(e.target.value) / 100;
+        tvVideoElement.volume = val;
+        tvVideoElement.muted = (val === 0);
+    });
+}
+
+function applyTvFilter() {
+    let filtered = [...TV_CHANNELS];
+    if (currentTvFilter !== 'all') {
+        filtered = filtered.filter(ch => ch.category === currentTvFilter);
+    }
+    renderTvChannels(filtered);
+}
+
+function renderTvChannels(channels) {
+    if (!tvChannelsGrid) return;
+    tvChannelsGrid.innerHTML = '';
+
+    if (tvChannelsCountBadge) {
+        tvChannelsCountBadge.textContent = `${channels.length} ${getTranslation('stat_tv')}`;
+    }
+
+    if (!channels || channels.length === 0) {
+        tvChannelsGrid.innerHTML = `<p style="text-align:center;grid-column:1/-1;padding:2rem;color:var(--color-text-muted);">${escapeHtml(getTranslation('no_tv_found'))}</p>`;
+        return;
+    }
+
+    const frag = document.createDocumentFragment();
+    channels.forEach(ch => {
+        const isPlayingThis = currentTvChannel && currentTvChannel.id === ch.id;
+        const card = document.createElement('div');
+        card.className = `tv-channel-card glass-card ${isPlayingThis ? 'tv-active' : ''}`;
+        card.setAttribute('tabindex', '0');
+        card.setAttribute('role', 'button');
+        card.setAttribute('aria-label', ch.name);
+
+        const chName = currentLang === 'ar' ? ch.name : ch.name_en;
+        const chDesc = currentLang === 'ar' ? ch.desc : ch.desc_en;
+
+        card.innerHTML = `
+            <div class="tv-card-logo-box">
+                <img src="${escapeHtml(ch.logo)}" alt="${escapeHtml(chName)}" loading="lazy" onerror="this.src='https://cdn-icons-png.flaticon.com/512/3233/3233508.png'">
+            </div>
+            <div class="tv-card-info">
+                <h4>${escapeHtml(chName)}</h4>
+                <p>${escapeHtml(chDesc)}</p>
+            </div>
+            <div class="tv-card-status">
+                ${isPlayingThis ? `
+                    <div class="tv-equalizer" title="جارٍ البث">
+                        <div class="tv-eq-bar"></div>
+                        <div class="tv-eq-bar"></div>
+                        <div class="tv-eq-bar"></div>
+                    </div>
+                ` : `
+                    <span class="tv-card-live-tag">
+                        <span class="live-pulse-dot" style="width:7px;height:7px;"></span> LIVE
+                    </span>
+                `}
+                <span class="revelation-badge meccan" style="font-size:0.75rem;">${escapeHtml(ch.category_label)}</span>
+            </div>
+        `;
+
+        card.onclick = () => {
+            playTvChannel(ch, true);
+            applyTvFilter(); // Refresh cards to show active equalizer
+            // On mobile devices, smoothly scroll to the player
+            if (window.innerWidth <= 768) {
+                const theater = $('tv-theater-container');
+                if (theater) theater.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        };
+
+        card.onkeydown = (e) => {
+            if (e.key === 'Enter') card.click();
+        };
+
+        frag.appendChild(card);
+    });
+
+    tvChannelsGrid.appendChild(frag);
+}
+
+function setTvChannelDetails(channel) {
+    if (!channel) return;
+    currentTvChannel = channel;
+    const isAr = currentLang === 'ar';
+    const name = isAr ? channel.name : channel.name_en;
+    const desc = isAr ? channel.desc : channel.desc_en;
+
+    if (tvCurrentChannelName) tvCurrentChannelName.textContent = name;
+    if (tvCurrentChannelMeta) tvCurrentChannelMeta.textContent = desc;
+    if (tvActiveLogo) {
+        tvActiveLogo.src = channel.logo;
+        tvActiveLogo.onerror = () => { tvActiveLogo.src = 'https://cdn-icons-png.flaticon.com/512/3233/3233508.png'; };
+    }
+    if (tvActiveTitle) tvActiveTitle.textContent = name;
+    if (tvActiveDesc) tvActiveDesc.textContent = desc;
+    if (tvActiveCategory) tvActiveCategory.textContent = channel.category_label;
+    if (tvActiveCountry) tvActiveCountry.textContent = channel.country;
+}
+
+function playTvChannel(channel, autoPlay = true) {
+    if (!channel) return;
+    setTvChannelDetails(channel);
+
+    // Pause audio player smoothly so there's no sound overlap
+    if (audioElement && !audioElement.paused) {
+        audioElement.pause();
+        playerPlayBtn.innerHTML = '<i class="fa-solid fa-play"></i>';
+        playerArtwork.classList.add('paused');
+    }
+
+    if (tvCentralPlayBtn) {
+        tvCentralPlayBtn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i>';
+        tvCentralPlayBtn.classList.remove('is-playing');
+    }
+
+    if (Hls.isSupported()) {
+        if (hlsInstance) {
+            hlsInstance.destroy();
+        }
+        hlsInstance = new Hls({
+            enableWorker: true,
+            lowLatencyMode: true,
+            backBufferLength: 60,
+            maxBufferLength: 30
+        });
+
+        hlsInstance.loadSource(channel.url);
+        hlsInstance.attachMedia(tvVideoElement);
+
+        hlsInstance.on(Hls.Events.MANIFEST_PARSED, () => {
+            if (autoPlay) {
+                tvVideoElement.play().catch(() => {
+                    // Auto-play policy might require mute on first user interaction
+                    tvVideoElement.muted = true;
+                    tvVideoElement.play().catch(e => console.log('Autoplay muted attempt:', e));
+                });
+            }
+        });
+
+        hlsInstance.on(Hls.Events.ERROR, (event, data) => {
+            if (data.fatal) {
+                switch (data.type) {
+                    case Hls.ErrorTypes.NETWORK_ERROR:
+                        console.warn('TV HLS Network Error, attempting recovery with backup source...');
+                        if (channel.backup_url && channel.url !== channel.backup_url) {
+                            hlsInstance.loadSource(channel.backup_url);
+                        } else {
+                            hlsInstance.startLoad();
+                        }
+                        break;
+                    case Hls.ErrorTypes.MEDIA_ERROR:
+                        console.warn('TV HLS Media Error, recovering...');
+                        hlsInstance.recoverMediaError();
+                        break;
+                    default:
+                        hlsInstance.destroy();
+                        break;
+                }
+            }
+        });
+    } else if (tvVideoElement.canPlayType('application/vnd.apple.mpegurl')) {
+        // Native Safari / iOS HLS
+        tvVideoElement.src = channel.url;
+        if (autoPlay) {
+            tvVideoElement.play().catch(e => console.log('Native HLS play error:', e));
+        }
+    }
+}
+
+function toggleTvPlayback() {
+    if (!tvVideoElement) return;
+    if (tvVideoElement.paused) {
+        if (audioElement && !audioElement.paused) audioElement.pause();
+        tvVideoElement.play().catch(e => console.log('TV Play Error:', e));
+    } else {
+        tvVideoElement.pause();
+    }
+}
+
+function toggleTvMute() {
+    if (!tvVideoElement) return;
+    tvVideoElement.muted = !tvVideoElement.muted;
+    if (tvVideoElement.muted) {
+        tvVolumeSlider.value = 0;
+        tvMuteBtn.innerHTML = '<i class="fa-solid fa-volume-xmark"></i>';
+    } else {
+        const vol = (tvVideoElement.volume * 100) || 90;
+        tvVolumeSlider.value = vol;
+        tvMuteBtn.innerHTML = '<i class="fa-solid fa-volume-high"></i>';
+    }
+}
+
+function reloadTvStream() {
+    if (!currentTvChannel) return;
+    showToast(getTranslation('tv_reload'), 'info', 2000);
+    playTvChannel(currentTvChannel, true);
+}
+
+function toggleTvFullscreen() {
+    const container = $('video-container');
+    if (!container) return;
+    if (!document.fullscreenElement) {
+        if (container.requestFullscreen) container.requestFullscreen();
+        else if (container.webkitRequestFullscreen) container.webkitRequestFullscreen();
+        else if (container.msRequestFullscreen) container.msRequestFullscreen();
+    } else {
+        if (document.exitFullscreen) document.exitFullscreen();
+    }
+}
+
+async function toggleTvPiP() {
+    try {
+        if (document.pictureInPictureElement) {
+            await document.exitPictureInPicture();
+        } else if (document.pictureInPictureEnabled && tvVideoElement) {
+            await tvVideoElement.requestPictureInPicture();
+        }
+    } catch (e) {
+        console.warn('PiP error:', e);
+    }
+}
+
+// ==========================================================================
 // 13. AUDIO ENGINE & GLOBAL PLAYER
 // ==========================================================================
 
@@ -1052,6 +1810,11 @@ function buildAudioUrl(baseUrl, surahId) {
 }
 
 function playAudio(url, surahId, subtitle, title) {
+    // Pause TV video if playing to avoid conflicting audio streams
+    if (tvVideoElement && !tvVideoElement.paused) {
+        tvVideoElement.pause();
+    }
+
     audioPlayerContainer.style.display = 'flex';
     document.body.classList.add('player-open');
 
@@ -1069,9 +1832,12 @@ function playAudio(url, surahId, subtitle, title) {
     audioElement.playbackRate = currentPlaybackRate;
 
     audioElement.play().catch(e => {
-        console.error('Audio play failed:', e);
-        showToast(getTranslation('audio_error'), 'error');
-        playerArtwork.classList.add('paused');
+        // Ignore AbortError when switching rapidly between tracks or pausing
+        if (e.name !== 'AbortError') {
+            console.error('Audio play failed:', e);
+            showToast(getTranslation('audio_error'), 'error');
+            playerArtwork.classList.add('paused');
+        }
     });
 
     playerPlayBtn.innerHTML = '<i class="fa-solid fa-pause"></i>';
@@ -1119,7 +1885,9 @@ function playPrevTrack() {
 function toggleAudioPlayback() {
     if (!audioElement.src) return;
     if (audioElement.paused) {
-        audioElement.play().catch(() => showToast(getTranslation('audio_error'), 'error'));
+        audioElement.play().catch(e => {
+            if (e.name !== 'AbortError') showToast(getTranslation('audio_error'), 'error');
+        });
         playerPlayBtn.innerHTML = '<i class="fa-solid fa-pause"></i>';
         playerArtwork.classList.remove('paused');
     } else {
@@ -1176,7 +1944,10 @@ audioElement.addEventListener('ended', () => {
     }
 });
 
-audioElement.addEventListener('error', () => {
+audioElement.addEventListener('error', (e) => {
+    // Only show error toast if src is valid and error was not user aborted
+    if (!audioElement.src || audioElement.src === window.location.href) return;
+    if (audioElement.error && audioElement.error.code === MediaError.MEDIA_ERR_ABORTED) return;
     showToast(getTranslation('audio_error'), 'error');
     playerArtwork.classList.add('paused');
     playerPlayBtn.innerHTML = '<i class="fa-solid fa-play"></i>';
@@ -1210,7 +1981,7 @@ volumeIcon.addEventListener('click', () => {
 
 playerCloseBtn.addEventListener('click', () => {
     audioElement.pause();
-    audioElement.src = '';
+    audioElement.removeAttribute('src');
     audioPlayerContainer.style.display = 'none';
     document.body.classList.remove('player-open');
     if (currentRadioCardEl) {
@@ -1243,8 +2014,8 @@ async function downloadAudio(url, filename, btnEl) {
         document.body.appendChild(a);
         a.click();
         document.body.removeChild(a);
+        URL.revokeObjectURL(blobUrl);
 
-        setTimeout(() => URL.revokeObjectURL(blobUrl), 6000);
         showToast(getTranslation('download_complete'), 'success');
     } catch (e) {
         console.error('Download error:', e);
@@ -1331,16 +2102,866 @@ async function fallbackSequentialDownload() {
 }
 
 // ==========================================================================
-// 15. EVENT LISTENERS & KEYBOARD SHORTCUTS
+// 14B. PROPHETIC HADITH ENGINE (HadeethEnc API Integration)
+// ==========================================================================
+
+const HADITH_CATEGORY_ICONS = {
+    '1': 'fa-book-quran',
+    '2': 'fa-scroll',
+    '3': 'fa-kaaba',
+    '4': 'fa-scale-balanced',
+    '5': 'fa-heart',
+    '6': 'fa-bullhorn',
+    '7': 'fa-landmark-dome',
+    'default': 'fa-book-open'
+};
+
+function getHadithCategoryIcon(catId, title = '') {
+    if (HADITH_CATEGORY_ICONS[catId]) return HADITH_CATEGORY_ICONS[catId];
+    const t = (title || '').toLowerCase();
+    if (t.includes('قرآن') || t.includes('quran')) return 'fa-book-quran';
+    if (t.includes('عقيدة') || t.includes('creed') || t.includes('faith') || t.includes('إيمان')) return 'fa-kaaba';
+    if (t.includes('فقه') || t.includes('jurisprudence') || t.includes('صلاة') || t.includes('طهارة')) return 'fa-scale-balanced';
+    if (t.includes('فضائل') || t.includes('آداب') || t.includes('virtue') || t.includes('manner') || t.includes('أخلاق')) return 'fa-heart';
+    if (t.includes('دعوة') || t.includes('dawah')) return 'fa-bullhorn';
+    if (t.includes('سيرة') || t.includes('تاريخ') || t.includes('seerah') || t.includes('history')) return 'fa-landmark-dome';
+    if (t.includes('ذكر') || t.includes('دعاء') || t.includes('dhikr') || t.includes('supplication')) return 'fa-hands-praying';
+    return HADITH_CATEGORY_ICONS.default;
+}
+
+function showHadithSpinner(show = true) {
+    const spinner = $('hadith-loading-spinner');
+    if (spinner) spinner.style.display = show ? 'block' : 'none';
+}
+
+function switchHadithSubview(viewName) {
+    const views = {
+        roots: $('hadith-roots-view'),
+        subcategories: $('hadith-subcategories-view'),
+        list: $('hadith-list-view'),
+        search: $('hadith-search-view'),
+        detail: $('hadith-detail-view')
+    };
+
+    Object.keys(views).forEach(key => {
+        if (views[key]) {
+            views[key].style.display = (key === viewName) ? 'block' : 'none';
+            views[key].classList.toggle('active', key === viewName);
+        }
+    });
+
+    updateHadithBreadcrumbs(viewName);
+}
+
+function updateHadithBreadcrumbs(viewName) {
+    const navRoots = $('hadith-nav-roots');
+    const navSubcat = $('hadith-nav-subcat');
+    const navCurrent = $('hadith-nav-current');
+    const sep1 = $('hadith-breadcrumb-sep1');
+    const sep2 = $('hadith-breadcrumb-sep2');
+
+    if (!navRoots) return;
+
+    navRoots.classList.toggle('active', viewName === 'roots');
+
+    if (viewName === 'roots') {
+        if (sep1) sep1.style.display = 'none';
+        if (navSubcat) navSubcat.style.display = 'none';
+        if (sep2) sep2.style.display = 'none';
+        if (navCurrent) navCurrent.style.display = 'none';
+    } else if (viewName === 'subcategories' && currentHadithRoot) {
+        if (sep1) sep1.style.display = 'inline';
+        if (navSubcat) {
+            navSubcat.style.display = 'inline';
+            navSubcat.textContent = currentHadithRoot.title;
+            navSubcat.classList.add('active');
+        }
+        if (sep2) sep2.style.display = 'none';
+        if (navCurrent) navCurrent.style.display = 'none';
+    } else if (viewName === 'list' && currentHadithCategory) {
+        if (sep1) sep1.style.display = 'inline';
+        if (navSubcat) {
+            navSubcat.style.display = 'inline';
+            navSubcat.textContent = currentHadithRoot ? currentHadithRoot.title : getTranslation('hadith_categories_title');
+            navSubcat.classList.remove('active');
+        }
+        if (sep2) sep2.style.display = 'inline';
+        if (navCurrent) {
+            navCurrent.style.display = 'inline';
+            navCurrent.textContent = currentHadithCategory.title;
+        }
+    } else if (viewName === 'detail' && activeHadithDetail) {
+        if (sep1) sep1.style.display = 'inline';
+        if (navSubcat) {
+            navSubcat.style.display = 'inline';
+            navSubcat.textContent = currentHadithCategory ? currentHadithCategory.title : getTranslation('hadith_categories_title');
+            navSubcat.classList.remove('active');
+        }
+        if (sep2) sep2.style.display = 'inline';
+        if (navCurrent) {
+            navCurrent.style.display = 'inline';
+            navCurrent.textContent = '#' + activeHadithDetail.id;
+        }
+    } else if (viewName === 'search') {
+        if (sep1) sep1.style.display = 'inline';
+        if (navSubcat) {
+            navSubcat.style.display = 'none';
+        }
+        if (sep2) sep2.style.display = 'none';
+        if (navCurrent) {
+            navCurrent.style.display = 'inline';
+            navCurrent.textContent = getTranslation('search_results') + ': "' + hadithSearchQuery + '"';
+        }
+    } 
+}
+
+// 1. Fetch Root Categories
+async function fetchHadithRoots() {
+    try {
+        showHadithSpinner(true);
+        const lang = currentLang;
+        const res = await fetch(HADEETH_API_BASE + '/categories/roots/?language=' + lang);
+        if (!res.ok) throw new Error('Failed to fetch roots');
+        const data = await res.json();
+        hadithRoots = Array.isArray(data) ? data : [];
+        renderHadithRoots(hadithRoots);
+    } catch (err) {
+        console.error('Hadith roots error:', err);
+    } finally {
+        showHadithSpinner(false);
+    }
+}
+
+// 2. Fetch All Categories for Subcategory resolution
+async function fetchHadithAllCategories() {
+    try {
+        const lang = currentLang;
+        const res = await fetch(HADEETH_API_BASE + '/categories/list/?language=' + lang);
+        if (!res.ok) throw new Error('Failed to fetch all categories');
+        const data = await res.json();
+        hadithAllCategories = Array.isArray(data) ? data : [];
+    } catch (err) {
+        console.error('Hadith all categories error:', err);
+    }
+}
+
+// 3. Render Root Categories
+function renderHadithRoots(roots) {
+    const grid = $('hadith-roots-grid');
+    const countBadge = $('hadith-roots-count');
+    if (!grid) return;
+
+    grid.innerHTML = '';
+    if (countBadge) {
+        countBadge.textContent = roots.length + ' ' + getTranslation('hadith_categories_title');
+    }
+
+    roots.forEach(cat => {
+        const card = document.createElement('div');
+        card.className = 'hadith-category-card glass-card';
+        card.setAttribute('role', 'button');
+        card.setAttribute('tabindex', '0');
+        const icon = getHadithCategoryIcon(cat.id, cat.title);
+
+        card.innerHTML = `
+            <div class="hadith-cat-icon-box">
+                <i class="fa-solid ${icon}"></i>
+            </div>
+            <div class="hadith-cat-info">
+                <h4>${escapeHtml(cat.title)}</h4>
+                <span class="hadith-cat-count">${cat.hadeeths_count || 0} ${getTranslation('hadith_count_label')}</span>
+            </div>
+            <div class="hadith-cat-arrow">
+                <i class="fa-solid ${document.documentElement.dir === 'rtl' ? 'fa-arrow-left' : 'fa-arrow-right'}"></i>
+            </div>
+        `;
+
+        const onSelect = () => openHadithRootCategory(cat);
+        card.addEventListener('click', onSelect);
+        card.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') onSelect(); });
+
+        grid.appendChild(card);
+    });
+}
+
+// 4. Open Root Category & check subcategories
+async function openHadithRootCategory(rootCat) {
+    currentHadithRoot = rootCat;
+    if (hadithAllCategories.length === 0) {
+        await fetchHadithAllCategories();
+    }
+
+    const subcats = hadithAllCategories.filter(c => String(c.parent_id) === String(rootCat.id));
+
+    if (subcats.length > 0) {
+        renderHadithSubcategories(rootCat, subcats);
+        switchHadithSubview('subcategories');
+    } else {
+        openHadithCategory(rootCat);
+    }
+}
+
+// 5. Render Subcategories Grid
+function renderHadithSubcategories(rootCat, subcats) {
+    const grid = $('hadith-subcategories-grid');
+    const titleEl = $('hadith-active-root-title');
+    const countBadge = $('hadith-subcat-count');
+
+    if (titleEl) titleEl.textContent = rootCat.title;
+    if (countBadge) countBadge.textContent = subcats.length + ' ' + getTranslation('hadith_subcategories_title');
+    if (!grid) return;
+
+    grid.innerHTML = '';
+
+    const allInRootCard = document.createElement('div');
+    allInRootCard.className = 'hadith-category-card glass-card';
+    allInRootCard.style.borderColor = 'rgba(245, 158, 11, 0.4)';
+    allInRootCard.innerHTML = `
+        <div class="hadith-cat-icon-box" style="background: rgba(245, 158, 11, 0.15); color: #fbbf24;">
+            <i class="fa-solid fa-layer-group"></i>
+        </div>
+        <div class="hadith-cat-info">
+            <h4 style="color: #fbbf24;">${getTranslation('hadith_filter_all')} (${escapeHtml(rootCat.title)})</h4>
+            <span class="hadith-cat-count">${rootCat.hadeeths_count || 0} ${getTranslation('hadith_count_label')}</span>
+        </div>
+        <div class="hadith-cat-arrow"><i class="fa-solid ${document.documentElement.dir === 'rtl' ? 'fa-arrow-left' : 'fa-arrow-right'}"></i></div>
+    `;
+    allInRootCard.addEventListener('click', () => openHadithCategory(rootCat));
+    grid.appendChild(allInRootCard);
+
+    subcats.forEach(sub => {
+        const card = document.createElement('div');
+        card.className = 'hadith-category-card glass-card';
+        const icon = getHadithCategoryIcon(sub.id, sub.title);
+
+        card.innerHTML = `
+            <div class="hadith-cat-icon-box">
+                <i class="fa-solid ${icon}"></i>
+            </div>
+            <div class="hadith-cat-info">
+                <h4>${escapeHtml(sub.title)}</h4>
+                <span class="hadith-cat-count">${sub.hadeeths_count || 0} ${getTranslation('hadith_count_label')}</span>
+            </div>
+            <div class="hadith-cat-arrow">
+                <i class="fa-solid ${document.documentElement.dir === 'rtl' ? 'fa-arrow-left' : 'fa-arrow-right'}"></i>
+            </div>
+        `;
+
+        card.addEventListener('click', () => openHadithCategory(sub));
+        grid.appendChild(card);
+    });
+}
+
+// 6. Open Specific Category and Fetch Hadiths List
+async function openHadithCategory(category, page = 1) {
+    currentHadithCategory = category;
+    currentHadithPage = page;
+    switchHadithSubview('list');
+
+    const titleEl = $('hadith-active-category-title');
+    if (titleEl) titleEl.textContent = category.title;
+
+    await fetchHadithsByCategory(category.id, page, currentHadithPerPage, currentLang);
+}
+
+// 7. Fetch Hadiths List by Category
+async function fetchHadithsByCategory(categoryId, page = 1, perPage = 20, lang = currentLang) {
+    try {
+        showHadithSpinner(true);
+        const listContainer = $('hadith-cards-list');
+        if (listContainer) listContainer.innerHTML = '';
+
+        const url = HADEETH_API_BASE + '/hadeeths/list/?language=' + lang + '&category_id=' + categoryId + '&page=' + page + '&per_page=' + perPage;
+        const res = await fetch(url);
+        if (!res.ok) throw new Error('Failed to fetch hadiths list');
+        const json = await res.json();
+
+        currentHadithsList = json.data || [];
+        const meta = json.meta || { current_page: page, last_page: 1, total_items: currentHadithsList.length, per_page: perPage };
+
+        renderHadithsList(currentHadithsList, meta);
+        renderHadithPagination(meta);
+    } catch (err) {
+        console.error('Fetch hadiths error:', err);
+        showToast(getTranslation('hadith_no_results'), 'error');
+    } finally {
+        showHadithSpinner(false);
+    }
+}
+
+// 8. Render Hadiths List
+function renderHadithsList(hadiths, meta) {
+    const listContainer = $('hadith-cards-list');
+    const totalCountEl = $('hadith-list-total-count');
+    if (!listContainer) return;
+
+    listContainer.innerHTML = '';
+    if (totalCountEl) {
+        totalCountEl.textContent = (meta.total_items || hadiths.length) + ' ' + getTranslation('hadith_count_label');
+    }
+
+    if (hadiths.length === 0) {
+        listContainer.innerHTML = `
+            <div class="empty-state-card">
+                <i class="fa-solid fa-book-open"></i>
+                <h4>${getTranslation('hadith_no_results')}</h4>
+            </div>
+        `;
+        return;
+    }
+
+    const frag = document.createDocumentFragment();
+
+    hadiths.forEach((h, index) => {
+        const itemNumber = ((meta.current_page - 1) * meta.per_page) + index + 1;
+        const card = document.createElement('div');
+        card.className = 'hadith-item-card glass-card';
+        card.setAttribute('role', 'button');
+        card.setAttribute('tabindex', '0');
+
+        const transPills = (h.translations || []).slice(0, 6).map(t => `<span class="trans-pill">${t}</span>`).join('');
+
+        card.innerHTML = `
+            <div class="hadith-item-header">
+                <span class="hadith-item-number">#${itemNumber}</span>
+                <span class="hadith-id-badge">ID: ${h.id}</span>
+            </div>
+            <h4 class="hadith-item-title">${escapeHtml(h.title)}</h4>
+            <div class="hadith-item-footer">
+                <div class="hadith-translations-pills">${transPills}</div>
+                <button class="btn-primary-xs" onclick="event.stopPropagation(); openHadithDetail('${h.id}', '${currentLang}')">
+                    <i class="fa-solid fa-book-open-reader"></i> ${getTranslation('hadith_view_details')}
+                </button>
+            </div>
+        `;
+
+        const onOpen = () => openHadithDetail(h.id, currentLang);
+        card.addEventListener('click', onOpen);
+        card.addEventListener('keydown', (e) => { if (e.key === 'Enter') onOpen(); });
+
+        frag.appendChild(card);
+    });
+
+    listContainer.appendChild(frag);
+}
+
+// 9. Render Pagination Bar
+function renderHadithPagination(meta) {
+    const bar = $('hadith-pagination-bar');
+    const currEl = $('hadith-page-current');
+    const lastEl = $('hadith-page-last');
+    const totalEl = $('hadith-page-total-items');
+    const prevBtn = $('hadith-prev-page-btn');
+    const nextBtn = $('hadith-next-page-btn');
+    const pillsContainer = $('hadith-pagination-pills');
+
+    if (!bar) return;
+
+    const curPage = Number(meta.current_page) || 1;
+    const lastPage = Number(meta.last_page) || 1;
+    currentHadithTotalPages = lastPage;
+    currentHadithTotalItems = Number(meta.total_items) || 0;
+
+    if (currEl) currEl.textContent = curPage;
+    if (lastEl) lastEl.textContent = lastPage;
+    if (totalEl) totalEl.textContent = currentHadithTotalItems;
+
+    if (prevBtn) {
+        prevBtn.disabled = curPage <= 1;
+        prevBtn.onclick = () => {
+            if (curPage > 1) {
+                openHadithCategory(currentHadithCategory, curPage - 1);
+                window.scrollTo({ top: $('tab-hadith').offsetTop - 60, behavior: 'smooth' });
+            }
+        };
+    }
+
+    if (nextBtn) {
+        nextBtn.disabled = curPage >= lastPage;
+        nextBtn.onclick = () => {
+            if (curPage < lastPage) {
+                openHadithCategory(currentHadithCategory, curPage + 1);
+                window.scrollTo({ top: $('tab-hadith').offsetTop - 60, behavior: 'smooth' });
+            }
+        };
+    }
+
+    if (pillsContainer) {
+        pillsContainer.innerHTML = '';
+        const pagesToShow = [];
+        const start = Math.max(1, curPage - 2);
+        const end = Math.min(lastPage, curPage + 2);
+
+        for (let p = start; p <= end; p++) {
+            pagesToShow.push(p);
+        }
+
+        pagesToShow.forEach(p => {
+            const btn = document.createElement('button');
+            btn.className = 'page-pill-btn ' + (p === curPage ? 'active' : '');
+            btn.textContent = p;
+            btn.onclick = () => {
+                if (p !== curPage) {
+                    openHadithCategory(currentHadithCategory, p);
+                    window.scrollTo({ top: $('tab-hadith').offsetTop - 60, behavior: 'smooth' });
+                }
+            };
+            pillsContainer.appendChild(btn);
+        });
+    }
+}
+
+// 10. Fetch Single Hadith Detail
+async function fetchHadithDetail(id, lang = currentLang) {
+    const cacheKey = id + '_' + lang;
+    if (hadithDetailCache.has(cacheKey)) {
+        return hadithDetailCache.get(cacheKey);
+    }
+
+    const res = await fetch(HADEETH_API_BASE + '/hadeeths/one/?language=' + lang + '&id=' + id);
+    if (!res.ok) throw new Error('Failed to fetch hadith details');
+    const data = await res.json();
+    hadithDetailCache.set(cacheKey, data);
+    return data;
+}
+
+// 11. Open and Render Full Hadith Detail View
+async function openHadithDetail(id, lang = currentLang) {
+    try {
+        showHadithSpinner(true);
+        activeHadithLang = lang;
+        const data = await fetchHadithDetail(id, lang);
+        activeHadithDetail = data;
+
+        renderHadithDetail(data);
+        switchHadithSubview('detail');
+        window.scrollTo({ top: $('tab-hadith').offsetTop - 60, behavior: 'smooth' });
+    } catch (err) {
+        console.error('Open hadith detail error:', err);
+        showToast(getTranslation('hadith_no_results'), 'error');
+    } finally {
+        showHadithSpinner(false);
+    }
+}
+
+// 12. Render Hadith Detail View
+function renderHadithDetail(data) {
+    const titleEl = $('hadith-detail-title');
+    const idEl = $('hadith-detail-id');
+    const gradeEl = $('hadith-detail-grade');
+    const attrEl = $('hadith-detail-attribution');
+    const introEl = $('hadith-detail-intro');
+    const matnEl = $('hadith-detail-matn');
+    const explEl = $('hadith-detail-explanation');
+    const hintsEl = $('hadith-detail-hints');
+    const wordsEl = $('hadith-detail-words');
+    const refEl = $('hadith-detail-reference');
+    const langSelectEl = $('hadith-lang-select');
+
+    if (titleEl) titleEl.textContent = data.title || '';
+    if (idEl) idEl.textContent = '#' + data.id;
+    
+    if (gradeEl) {
+        const gradeText = data.grade || getTranslation('hadith_grade');
+        gradeEl.textContent = gradeText;
+        gradeEl.className = 'hadith-grade-badge ' + ((gradeText.includes('صحيح') || gradeText.toLowerCase().includes('sahih')) ? 'sahih' : 'hasan');
+    }
+    if (attrEl) {
+        attrEl.textContent = data.attribution || '';
+        attrEl.style.display = data.attribution ? 'inline-flex' : 'none';
+    }
+
+    if (introEl) {
+        introEl.textContent = data.hadeeth_intro || '';
+        introEl.style.display = data.hadeeth_intro ? 'block' : 'none';
+    }
+    if (matnEl) {
+        matnEl.textContent = data.hadeeth || data.title || '';
+    }
+
+    if (explEl) {
+        explEl.textContent = data.explanation || getTranslation('hadith_hints_empty');
+    }
+
+    if (hintsEl) {
+        hintsEl.innerHTML = '';
+        const hints = Array.isArray(data.hints) ? data.hints : [];
+        if (hints.length === 0) {
+            hintsEl.innerHTML = `<p class="hadith-empty-notice">${getTranslation('hadith_hints_empty')}</p>`;
+        } else {
+            hints.forEach((h, idx) => {
+                const hintCard = document.createElement('div');
+                hintCard.className = 'hadith-hint-card glass-card';
+                hintCard.innerHTML = `
+                    <div class="hadith-hint-number">${idx + 1}</div>
+                    <div class="hadith-hint-text">${escapeHtml(h)}</div>
+                `;
+                hintsEl.appendChild(hintCard);
+            });
+        }
+    }
+
+    if (wordsEl) {
+        wordsEl.innerHTML = '';
+        const words = Array.isArray(data.words_meanings) ? data.words_meanings : [];
+        if (words.length === 0) {
+            wordsEl.innerHTML = `<p class="hadith-empty-notice">${getTranslation('hadith_meanings_empty')}</p>`;
+        } else {
+            words.forEach(w => {
+                const wordCard = document.createElement('div');
+                wordCard.className = 'hadith-word-card glass-card';
+                wordCard.innerHTML = `
+                    <div class="hadith-word-term">${escapeHtml(w.word)}</div>
+                    <div class="hadith-word-def">${escapeHtml(w.meaning)}</div>
+                `;
+                wordsEl.appendChild(wordCard);
+            });
+        }
+    }
+
+    if (refEl) {
+        refEl.textContent = data.reference || getTranslation('hadith_source_attribution');
+    }
+
+    if (langSelectEl) {
+        langSelectEl.innerHTML = '';
+        const availableCodes = (data.translations && data.translations.length > 0) ? [...data.translations] : ['ar'];
+        if (!availableCodes.includes('ar')) availableCodes.unshift('ar');
+
+        availableCodes.forEach(code => {
+            const opt = document.createElement('option');
+            opt.value = code;
+            const langObj = SUPPORTED_LANGUAGES.find(l => l.code === code);
+            opt.textContent = langObj ? langObj.name : code.toUpperCase();
+            if (code === activeHadithLang) opt.selected = true;
+            langSelectEl.appendChild(opt);
+        });
+
+        langSelectEl.onchange = (e) => {
+            openHadithDetail(data.id, e.target.value);
+        };
+    }
+
+    switchHadithDetailTab('hadith-pane-explanation');
+}
+
+// 13. Switch Hadith Detail Tabs
+function switchHadithDetailTab(paneId) {
+    const tabBtns = document.querySelectorAll('.hadith-tab-btn');
+    const panes = document.querySelectorAll('.hadith-pane');
+
+    tabBtns.forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-hadith-tab') === paneId);
+    });
+
+    panes.forEach(pane => {
+        pane.style.display = (pane.id === paneId) ? 'block' : 'none';
+        pane.classList.toggle('active', pane.id === paneId);
+    });
+}
+
+// 14. Search Hadiths via Keyword API
+async function performHadithSearch(query) {
+    if (!query || !query.trim()) return;
+    hadithSearchQuery = query.trim();
+
+    try {
+        showHadithSpinner(true);
+        switchHadithSubview('search');
+
+        const queryDisplay = $('hadith-search-query-display');
+        const resultsList = $('hadith-search-results-list');
+        const emptyState = $('hadith-search-empty-state');
+        const countBadge = $('hadith-search-results-count');
+
+        if (queryDisplay) queryDisplay.textContent = hadithSearchQuery;
+        if (resultsList) resultsList.innerHTML = '';
+
+        const url = HADEETH_API_BASE + '/hadeeths/search/?phrase=' + encodeURIComponent(hadithSearchQuery) + '&language=' + currentLang;
+        const res = await fetch(url);
+        if (!res.ok) throw new Error('Search failed');
+        const data = await res.json();
+
+        hadithSearchResults = Array.isArray(data) ? data : [];
+
+        if (countBadge) {
+            countBadge.textContent = hadithSearchResults.length + ' ' + getTranslation('search_results');
+        }
+
+        if (hadithSearchResults.length === 0) {
+            if (emptyState) emptyState.style.display = 'block';
+            return;
+        }
+
+        if (emptyState) emptyState.style.display = 'none';
+        const frag = document.createDocumentFragment();
+
+        hadithSearchResults.forEach((h, idx) => {
+            const card = document.createElement('div');
+            card.className = 'hadith-item-card glass-card';
+            card.innerHTML = `
+                <div class="hadith-item-header">
+                    <span class="hadith-item-number">#${idx + 1}</span>
+                    <span class="hadith-id-badge">ID: ${h.id}</span>
+                </div>
+                <h4 class="hadith-item-title">${escapeHtml(h.title)}</h4>
+                <div class="hadith-item-snippet">${h.hadith_text_highlights || escapeHtml(h.hadith_text || '')}</div>
+                <div class="hadith-item-footer">
+                    <button class="btn-primary-xs" onclick="openHadithDetail('${h.id}', '${currentLang}')">
+                        <i class="fa-solid fa-book-open-reader"></i> ${getTranslation('hadith_view_details')}
+                    </button>
+                </div>
+            `;
+
+            card.addEventListener('click', () => openHadithDetail(h.id, currentLang));
+            frag.appendChild(card);
+        });
+
+        resultsList.appendChild(frag);
+    } catch (err) {
+        console.error('Search hadiths error:', err);
+        showToast(getTranslation('hadith_no_results'), 'error');
+    } finally {
+        showHadithSpinner(false);
+    }
+}
+
+// 15. Fetch & Render Hadith of the Day
+async function fetchDailyHadith() {
+    try {
+        const featuredIds = ['4560', '2962', '2758', '2932', '2941', '2935'];
+        const dayIndex = new Date().getDate() % featuredIds.length;
+        const targetId = featuredIds[dayIndex];
+
+        const data = await fetchHadithDetail(targetId, currentLang);
+        dailyHadithData = data;
+
+        const gradeEl = $('daily-hadith-grade');
+        const attrEl = $('daily-hadith-attr');
+        const introEl = $('daily-hadith-intro');
+        const textEl = $('daily-hadith-text');
+        const explEl = $('daily-hadith-explanation');
+
+        if (gradeEl) gradeEl.textContent = data.grade || 'صحيح';
+        if (attrEl) attrEl.textContent = data.attribution || 'متفق عليه';
+        if (introEl) introEl.textContent = data.hadeeth_intro || '';
+        if (textEl) textEl.textContent = '«' + (data.title || data.hadeeth || '') + '»';
+        if (explEl) explEl.textContent = data.explanation || '';
+    } catch (err) {
+        console.error('Daily hadith error:', err);
+    }
+}
+
+// 16. Quick Hadith Modal Pop-up
+async function openHadithModal(id) {
+    const modal = $('hadith-modal');
+    const loading = $('hadith-modal-loading');
+    const body = $('hadith-modal-body');
+    if (!modal) return;
+
+    modal.style.display = 'flex';
+    if (loading) loading.style.display = 'block';
+    if (body) body.style.display = 'none';
+
+    try {
+        const data = await fetchHadithDetail(id, currentLang);
+        $('modal-hadith-grade').textContent = data.grade || 'صحيح';
+        $('modal-hadith-attribution').textContent = data.attribution || '';
+        $('modal-hadith-title').textContent = data.title || '';
+        $('modal-hadith-intro').textContent = data.hadeeth_intro || '';
+        $('modal-hadith-matn').textContent = data.hadeeth || data.title || '';
+        $('modal-hadith-explanation').textContent = data.explanation || '';
+
+        const hintsList = $('modal-hadith-hints');
+        const hintsSection = $('modal-hadith-hints-section');
+        if (hintsList && hintsSection) {
+            hintsList.innerHTML = '';
+            const hints = Array.isArray(data.hints) ? data.hints : [];
+            if (hints.length > 0) {
+                hintsSection.style.display = 'block';
+                hints.forEach(h => {
+                    const li = document.createElement('li');
+                    li.textContent = h;
+                    hintsList.appendChild(li);
+                });
+            } else {
+                hintsSection.style.display = 'none';
+            }
+        }
+
+        $('modal-hadith-full-btn').onclick = () => {
+            modal.style.display = 'none';
+            switchTab('tab-hadith');
+            openHadithDetail(data.id, currentLang);
+        };
+
+        $('modal-hadith-copy-btn').onclick = () => {
+            const textToCopy = (data.hadeeth_intro || '') + ' ' + (data.hadeeth || data.title) + '\n[' + (data.grade || '') + ' - ' + (data.attribution || '') + ']';
+            navigator.clipboard.writeText(textToCopy).then(() => {
+                showToast(getTranslation('hadith_copied_toast'), 'success');
+            });
+        };
+
+        if (loading) loading.style.display = 'none';
+        if (body) body.style.display = 'block';
+    } catch (e) {
+        console.error('Modal error:', e);
+        modal.style.display = 'none';
+    }
+}
+
+// ==========================================================================
+// 15. EVENT LISTENERS & ENHANCED MULTI-ATTRIBUTE SEARCH
 // ==========================================================================
 
 function setupEventListeners() {
+    // Hadith Navigation & Breadcrumbs
+    const navRootsBtn = $('hadith-nav-roots');
+    if (navRootsBtn) {
+        navRootsBtn.addEventListener('click', () => switchHadithSubview('roots'));
+    }
+    const navSubcatBtn = $('hadith-nav-subcat');
+    if (navSubcatBtn) {
+        navSubcatBtn.addEventListener('click', () => {
+            if (currentHadithRoot) openHadithRootCategory(currentHadithRoot);
+        });
+    }
+
+    // Back Buttons
+    const backToRootsBtn = $('hadith-back-to-roots-btn');
+    if (backToRootsBtn) backToRootsBtn.addEventListener('click', () => switchHadithSubview('roots'));
+
+    const backToSubcatBtn = $('hadith-back-to-subcat-btn');
+    if (backToSubcatBtn) {
+        backToSubcatBtn.addEventListener('click', () => {
+            if (currentHadithRoot) switchHadithSubview('subcategories');
+            else switchHadithSubview('roots');
+        });
+    }
+
+    const backToListBtn = $('hadith-back-to-list-btn');
+    if (backToListBtn) {
+        backToListBtn.addEventListener('click', () => {
+            if (currentHadithCategory) switchHadithSubview('list');
+            else switchHadithSubview('roots');
+        });
+    }
+
+    const backFromSearchBtn = $('hadith-back-from-search-btn');
+    if (backFromSearchBtn) backFromSearchBtn.addEventListener('click', () => switchHadithSubview('roots'));
+
+    // Hadith Search Box
+    const hadithSearchInp = $('hadith-search-input');
+    const hadithSearchSubmit = $('hadith-search-submit-btn');
+    const hadithSearchClear = $('hadith-search-clear');
+
+    if (hadithSearchSubmit && hadithSearchInp) {
+        hadithSearchSubmit.addEventListener('click', () => performHadithSearch(hadithSearchInp.value));
+        hadithSearchInp.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') performHadithSearch(hadithSearchInp.value);
+        });
+        hadithSearchInp.addEventListener('input', (e) => {
+            if (hadithSearchClear) hadithSearchClear.style.display = e.target.value ? 'flex' : 'none';
+        });
+    }
+
+    if (hadithSearchClear && hadithSearchInp) {
+        hadithSearchClear.addEventListener('click', () => {
+            hadithSearchInp.value = '';
+            hadithSearchClear.style.display = 'none';
+            switchHadithSubview('roots');
+        });
+    }
+
+    // Hadith Detail Tabs
+    document.querySelectorAll('.hadith-tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const targetPane = btn.getAttribute('data-hadith-tab');
+            switchHadithDetailTab(targetPane);
+        });
+    });
+
+    // Hadith Detail Copy & Bookmark
+    const detailCopyTextBtn = $('hadith-detail-copy-text-btn');
+    if (detailCopyTextBtn) {
+        detailCopyTextBtn.addEventListener('click', () => {
+            if (!activeHadithDetail) return;
+            const text = (activeHadithDetail.hadeeth_intro || '') + ' ' + (activeHadithDetail.hadeeth || activeHadithDetail.title) + '\n[' + (activeHadithDetail.grade || '') + ' - ' + (activeHadithDetail.attribution || '') + ']';
+            navigator.clipboard.writeText(text).then(() => showToast(getTranslation('hadith_copied_toast'), 'success'));
+        });
+    }
+
+    const detailCopyAllBtn = $('hadith-detail-copy-all-btn');
+    if (detailCopyAllBtn) {
+        detailCopyAllBtn.addEventListener('click', () => {
+            if (!activeHadithDetail) return;
+            const hintsText = (activeHadithDetail.hints || []).map((h, i) => (i + 1) + '. ' + h).join('\n');
+            const fullText = (activeHadithDetail.hadeeth_intro || '') + ' ' + (activeHadithDetail.hadeeth || activeHadithDetail.title) + '\n\n[' + getTranslation('hadith_explanation_tab') + ']:\n' + (activeHadithDetail.explanation || '') + '\n\n[' + getTranslation('hadith_hints_tab') + ']:\n' + hintsText + '\n\n[' + (activeHadithDetail.grade || '') + ' - ' + (activeHadithDetail.attribution || '') + ' - HadeethEnc.com]';
+            navigator.clipboard.writeText(fullText).then(() => showToast(getTranslation('hadith_copied_toast'), 'success'));
+        });
+    }
+
+    const detailBookmarkBtn = $('hadith-detail-bookmark-btn');
+    if (detailBookmarkBtn) {
+        detailBookmarkBtn.addEventListener('click', () => {
+            showToast(getTranslation('hadith_bookmarked_toast'), 'success');
+        });
+    }
+
+    // Daily Hadith Action Buttons
+    const dailyViewBtn = $('daily-hadith-view-btn');
+    if (dailyViewBtn) {
+        dailyViewBtn.addEventListener('click', () => {
+            if (dailyHadithData) {
+                openHadithDetail(dailyHadithData.id, currentLang);
+            }
+        });
+    }
+
+    const dailyCopyBtn = $('daily-hadith-copy-btn');
+    if (dailyCopyBtn) {
+        dailyCopyBtn.addEventListener('click', () => {
+            if (!dailyHadithData) return;
+            const text = (dailyHadithData.hadeeth_intro || '') + ' ' + (dailyHadithData.hadeeth || dailyHadithData.title) + '\n[' + (dailyHadithData.grade || '') + ' - ' + (dailyHadithData.attribution || '') + ']';
+            navigator.clipboard.writeText(text).then(() => showToast(getTranslation('hadith_copied_toast'), 'success'));
+        });
+    }
+
+    const dailyBookmarkBtn = $('daily-hadith-bookmark-btn');
+    if (dailyBookmarkBtn) {
+        dailyBookmarkBtn.addEventListener('click', () => {
+            showToast(getTranslation('hadith_bookmarked_toast'), 'success');
+        });
+    }
+
+    // Per Page Select
+    const perPageSelect = $('hadith-per-page-select');
+    if (perPageSelect) {
+        perPageSelect.addEventListener('change', (e) => {
+            currentHadithPerPage = Number(e.target.value) || 20;
+            if (currentHadithCategory) {
+                openHadithCategory(currentHadithCategory, 1);
+            }
+        });
+    }
+
+    // Hadith Modal Close
+    const closeHadithModalBtn = $('close-hadith-modal-btn');
+    const hadithModalEl = $('hadith-modal');
+    if (closeHadithModalBtn && hadithModalEl) {
+        closeHadithModalBtn.addEventListener('click', () => hadithModalEl.style.display = 'none');
+        window.addEventListener('click', (e) => {
+            if (e.target === hadithModalEl) hadithModalEl.style.display = 'none';
+        });
+    }
+
     // Theme Toggle
     themeToggle.addEventListener('click', toggleTheme);
 
     // Language Selector
     langSelect.addEventListener('change', async (e) => {
         currentLang = e.target.value;
+        if (mobileLangSelect) mobileLangSelect.value = currentLang; // sync mobile
         localStorage.setItem('qran_lang', currentLang);
         updateUIText();
         await Promise.allSettled([fetchSurahs(), fetchReciters(), fetchRadios()]);
@@ -1363,52 +2984,197 @@ function setupEventListeners() {
         });
     });
 
-    // Filter Chips
+    // Mobile Drawer Toggle (Toggle on click)
+    if (mobileMenuToggle) {
+        mobileMenuToggle.addEventListener('click', (e) => {
+            e.stopPropagation();
+            toggleMobileDrawer();
+        });
+    }
+    if (mobileDrawerClose) {
+        mobileDrawerClose.addEventListener('click', (e) => {
+            e.stopPropagation();
+            closeMobileDrawer();
+        });
+    }
+    if (mobileDrawerOverlay) {
+        mobileDrawerOverlay.addEventListener('click', (e) => {
+            e.stopPropagation();
+            closeMobileDrawer();
+        });
+    }
+
+    // Global Click: Close Drawer when clicking anywhere outside
+    document.addEventListener('click', (e) => {
+        if (mobileDrawer && mobileDrawer.classList.contains('open')) {
+            if (!mobileDrawer.contains(e.target) && (!mobileMenuToggle || !mobileMenuToggle.contains(e.target))) {
+                closeMobileDrawer();
+            }
+        }
+    });
+
+    // Mobile Drawer Navigation Items
+    mobileDrawerItems.forEach(item => {
+        item.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const tabId = item.getAttribute('data-tab');
+            switchTab(tabId);
+            searchInput.value = '';
+            searchClearBtn.style.display = 'none';
+            closeMobileDrawer();
+        });
+    });
+
+    // Mobile Theme Toggle (synced with desktop)
+    if (mobileThemeToggle) {
+        mobileThemeToggle.addEventListener('click', toggleTheme);
+    }
+
+    // Mobile Language Selector (synced with desktop)
+    if (mobileLangSelect) {
+        mobileLangSelect.value = currentLang;
+        mobileLangSelect.addEventListener('change', async (e) => {
+            currentLang = e.target.value;
+            langSelect.value = currentLang; // sync desktop
+            localStorage.setItem('qran_lang', currentLang);
+            updateUIText();
+            await Promise.allSettled([fetchSurahs(), fetchReciters(), fetchRadios()]);
+            if (currentSurahId && surahDetailView.classList.contains('active')) {
+                openSurah(currentSurahId);
+            }
+        });
+    }
+
+    // Surah Filter Chips
     filterChipBtns.forEach(chip => {
         chip.addEventListener('click', () => {
             filterChipBtns.forEach(c => c.classList.remove('active'));
             chip.classList.add('active');
-            currentFilter = chip.getAttribute('data-filter');
+            currentSurahFilter = chip.getAttribute('data-filter');
             applySurahFilter();
         });
     });
 
-    // Search Input
-    searchInput.addEventListener('input', (e) => {
+    // Reciter Riwayah Filter Chips
+    reciterFilterChipBtns.forEach(chip => {
+        chip.addEventListener('click', () => {
+            reciterFilterChipBtns.forEach(c => c.classList.remove('active'));
+            chip.classList.add('active');
+            currentReciterFilter = chip.getAttribute('data-rewaya-filter');
+            applyReciterFilter();
+        });
+    });
+
+    // TV Filter Chips
+    tvFilterChipBtns.forEach(chip => {
+        chip.addEventListener('click', () => {
+            tvFilterChipBtns.forEach(c => c.classList.remove('active'));
+            chip.classList.add('active');
+            currentTvFilter = chip.getAttribute('data-tv-filter');
+            applyTvFilter();
+        });
+    });
+
+    // Smart Multi-Attribute Search Input with Debounce
+    const handleSearchInput = debounce((e) => {
         const q = e.target.value.toLowerCase().trim();
         searchClearBtn.style.display = q ? 'flex' : 'none';
 
-        // Reader Tab
+        let count = 0;
+
+        // 1. Reader Tab
         if ($('tab-reader').classList.contains('active')) {
             if (surahDetailView.classList.contains('active')) switchReaderView('list');
-            if (!q) { applySurahFilter(); return; }
+            if (!q) { 
+                applySurahFilter(); 
+                if (searchResultsCounter) searchResultsCounter.style.display = 'none';
+                return; 
+            }
             const filtered = allSurahs.filter(s =>
                 `${s.name_simple} ${s.name_arabic} ${s.translated_name?.name || ''} ${s.id}`.toLowerCase().includes(q)
             );
+            count = filtered.length;
             renderSurahs(filtered);
         }
 
-        // Reciters Tab
+        // 2. Reciters Tab (Searches Sheikh name AND Riwayah)
         if ($('tab-reciters').classList.contains('active')) {
             if (reciterDetailView.classList.contains('active')) switchReciterView('list');
-            if (!q) { renderReciters(allReciters); return; }
-            renderReciters(allReciters.filter(r => r.name.toLowerCase().includes(q)));
+            if (!q) { 
+                applyReciterFilter(); 
+                if (searchResultsCounter) searchResultsCounter.style.display = 'none';
+                return; 
+            }
+            const filtered = allReciters.filter(r => {
+                const moshafNames = (r.moshaf || []).map(m => m.name).join(' ');
+                return `${r.name} ${moshafNames}`.toLowerCase().includes(q);
+            });
+            count = filtered.length;
+            renderReciters(filtered);
         }
 
-        // Radios Tab
+        // 3. Radios Tab
         if ($('tab-radios').classList.contains('active')) {
-            if (!q) { renderRadios(allRadios); return; }
-            renderRadios(allRadios.filter(r => r.name.toLowerCase().includes(q)));
+            if (!q) { 
+                renderRadios(allRadios); 
+                if (searchResultsCounter) searchResultsCounter.style.display = 'none';
+                return; 
+            }
+            const filtered = allRadios.filter(r => r.name.toLowerCase().includes(q));
+            count = filtered.length;
+            renderRadios(filtered);
         }
+
+        // 4. Hadith Tab
+        if ($('tab-hadith').classList.contains('active')) {
+            if (!q) { 
+                switchHadithSubview('roots'); 
+                if (searchResultsCounter) searchResultsCounter.style.display = 'none';
+                return; 
+            }
+            performHadithSearch(q);
+            return;
+        }
+
+        // 5. TV Channels Tab
+        if ($('tab-tv').classList.contains('active')) {
+            if (!q) { 
+                applyTvFilter(); 
+                if (searchResultsCounter) searchResultsCounter.style.display = 'none';
+                return; 
+            }
+            const filtered = TV_CHANNELS.filter(ch =>
+                `${ch.name} ${ch.name_en} ${ch.desc} ${ch.desc_en} ${ch.country} ${ch.category_label}`.toLowerCase().includes(q)
+            );
+            count = filtered.length;
+            renderTvChannels(filtered);
+        }
+
+        // Update Results Counter Pill
+        if (searchResultsCounter) {
+            if (q) {
+                searchResultsCounter.textContent = `${count}`;
+                searchResultsCounter.style.display = 'inline-flex';
+            } else {
+                searchResultsCounter.style.display = 'none';
+            }
+        }
+    }, 120);
+
+    searchInput.addEventListener('input', (e) => {
+        searchClearBtn.style.display = e.target.value.trim() ? 'flex' : 'none';
+        handleSearchInput(e);
     });
 
     searchClearBtn.addEventListener('click', () => {
         searchInput.value = '';
         searchClearBtn.style.display = 'none';
+        if (searchResultsCounter) searchResultsCounter.style.display = 'none';
         searchInput.focus();
         if ($('tab-reader').classList.contains('active')) applySurahFilter();
-        else if ($('tab-reciters').classList.contains('active')) renderReciters(allReciters);
+        else if ($('tab-reciters').classList.contains('active')) applyReciterFilter();
         else if ($('tab-radios').classList.contains('active')) renderRadios(allRadios);
+        else if ($('tab-tv').classList.contains('active')) applyTvFilter();
     });
 
     // Back Buttons
@@ -1461,6 +3227,7 @@ function setupEventListeners() {
 
         // Escape -> Close Modals & Blur Search
         if (e.key === 'Escape') {
+            closeMobileDrawer();
             tafsirModal.style.display = 'none';
             if (activeBulkDownload) {
                 activeBulkDownload = false;
@@ -1477,15 +3244,19 @@ function setupEventListeners() {
             return;
         }
 
-        // Space -> Toggle Audio (when not in input)
+        // Space -> Toggle Audio or TV (when not in input)
         if (e.code === 'Space' && !isInput) {
             e.preventDefault();
-            toggleAudioPlayback();
+            if ($('tab-tv').classList.contains('active')) {
+                toggleTvPlayback();
+            } else {
+                toggleAudioPlayback();
+            }
             return;
         }
 
         // Arrow Seek
-        if (!isInput && audioElement.src && !isRadioStream) {
+        if (!isInput && audioElement.src && !isRadioStream && !$('tab-tv').classList.contains('active')) {
             if (e.key === 'ArrowRight') {
                 audioElement.currentTime = Math.min(audioElement.duration, audioElement.currentTime + 5);
             } else if (e.key === 'ArrowLeft') {
@@ -1493,6 +3264,22 @@ function setupEventListeners() {
             }
         }
     });
+
+    // Floating Back to Top Button Listener
+    const floatingBackToTopBtn = $('floating-back-to-top');
+    if (floatingBackToTopBtn) {
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 350) {
+                floatingBackToTopBtn.classList.add('visible');
+            } else {
+                floatingBackToTopBtn.classList.remove('visible');
+            }
+        }, { passive: true });
+
+        floatingBackToTopBtn.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    }
 }
 
 // ==========================================================================
