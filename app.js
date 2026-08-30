@@ -1777,15 +1777,79 @@ function reloadTvStream() {
 
 function toggleTvFullscreen() {
     const container = $('video-container');
+    const video = tvVideoElement;
     if (!container) return;
-    if (!document.fullscreenElement) {
-        if (container.requestFullscreen) container.requestFullscreen();
-        else if (container.webkitRequestFullscreen) container.webkitRequestFullscreen();
-        else if (container.msRequestFullscreen) container.msRequestFullscreen();
+
+    const isFullscreen = !!(
+        document.fullscreenElement ||
+        document.webkitFullscreenElement ||
+        document.mozFullScreenElement ||
+        document.msFullscreenElement
+    );
+
+    if (!isFullscreen) {
+        // iOS Safari: use video element's webkitEnterFullscreen
+        if (video && video.webkitEnterFullscreen) {
+            video.webkitEnterFullscreen();
+        } else if (container.requestFullscreen) {
+            container.requestFullscreen().catch(() => {});
+        } else if (container.webkitRequestFullscreen) {
+            container.webkitRequestFullscreen();
+        } else if (container.mozRequestFullScreen) {
+            container.mozRequestFullScreen();
+        } else if (container.msRequestFullscreen) {
+            container.msRequestFullscreen();
+        }
+
+        // Lock to landscape on mobile (supported browsers)
+        if (screen.orientation && screen.orientation.lock) {
+            screen.orientation.lock('landscape').catch(() => {});
+        }
+
+        // Update icon
+        const btn = $('tv-fullscreen-btn');
+        if (btn) btn.querySelector('i').className = 'fa-solid fa-compress';
+
     } else {
         if (document.exitFullscreen) document.exitFullscreen();
+        else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+        else if (document.mozCancelFullScreen) document.mozCancelFullScreen();
+        else if (document.msExitFullscreen) document.msExitFullscreen();
+
+        // Unlock orientation
+        if (screen.orientation && screen.orientation.unlock) {
+            screen.orientation.unlock();
+        }
+
+        // Update icon
+        const btn = $('tv-fullscreen-btn');
+        if (btn) btn.querySelector('i').className = 'fa-solid fa-expand';
     }
 }
+
+// Listen for fullscreen change to sync icon state
+document.addEventListener('fullscreenchange', () => {
+    const btn = $('tv-fullscreen-btn');
+    if (!btn) return;
+    const icon = btn.querySelector('i');
+    if (document.fullscreenElement) {
+        icon.className = 'fa-solid fa-compress';
+    } else {
+        icon.className = 'fa-solid fa-expand';
+        if (screen.orientation && screen.orientation.unlock) screen.orientation.unlock();
+    }
+});
+document.addEventListener('webkitfullscreenchange', () => {
+    const btn = $('tv-fullscreen-btn');
+    if (!btn) return;
+    const icon = btn.querySelector('i');
+    if (document.webkitFullscreenElement) {
+        icon.className = 'fa-solid fa-compress';
+    } else {
+        icon.className = 'fa-solid fa-expand';
+    }
+});
+
 
 async function toggleTvPiP() {
     try {
