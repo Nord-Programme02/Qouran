@@ -454,7 +454,7 @@ body {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: var(--space-5);
+    gap: var(--space-4);
 }
 
 /* Nav Top Bar (Desktop: contents / Mobile: flex row 1) */
@@ -462,12 +462,27 @@ body {
     display: contents;
 }
 
-/* Nav Start Group (Hamburger + Brand) */
-.nav-start-group {
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-    flex-shrink: 0;
+.brand {
+    order: 1;
+}
+
+.header-search-wrapper {
+    order: 2;
+    flex: 1;
+    max-width: 560px;
+    margin: 0 var(--space-4);
+}
+
+.nav-spacer {
+    display: none;
+}
+
+.theme-toggle-btn {
+    order: 3;
+}
+
+.lang-selector {
+    order: 4;
 }
 
 /* Brand Emblem with Rub-el-Hizb Sacred Star Glow */
@@ -915,16 +930,21 @@ body {
     }
 }
 
-/* Imperial Hero Banner */
+/* Imperial Hero Banner (Compact & Content-First) */
 .hero-banner {
     position: relative;
     border-radius: var(--radius-xl);
-    padding: var(--space-8) var(--space-10);
-    margin-bottom: var(--space-8);
+    padding: var(--space-6) var(--space-8);
+    margin-bottom: var(--space-6);
     overflow: hidden;
     background: var(--grad-hero);
     border: 1px solid var(--color-border-subtle);
     box-shadow: var(--color-card-shadow);
+}
+
+.hero-banner.compact-hero {
+    padding: var(--space-5) var(--space-7);
+    margin-bottom: var(--space-5);
 }
 
 .hero-banner::before {
@@ -941,17 +961,31 @@ body {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: var(--space-8);
+    gap: var(--space-6);
     position: relative;
     z-index: 2;
 }
 
+.hero-badge-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--color-primary);
+    background: rgba(16, 185, 129, 0.12);
+    border: 1px solid rgba(52, 211, 153, 0.3);
+    padding: 0.2rem 0.65rem;
+    border-radius: var(--radius-full);
+    margin-bottom: 0.4rem;
+}
+
 .hero-text h2 {
-    font-size: 2.45rem;
+    font-size: 2rem;
     font-weight: 800;
     color: var(--color-text-primary);
     line-height: 1.2;
-    margin-bottom: 0.5rem;
+    margin-bottom: 0.35rem;
     letter-spacing: -0.02em;
 }
 
@@ -964,38 +998,10 @@ body {
 }
 
 .hero-text p {
-    font-size: 1.125rem;
+    font-size: 1rem;
     color: var(--color-text-muted);
-    max-width: 580px;
-    margin-bottom: var(--space-6);
-}
-
-/* Quick Stats Badges */
-.hero-stats {
-    display: flex;
-    gap: var(--space-6);
-    flex-wrap: wrap;
-}
-
-.stat-item {
-    display: flex;
-    flex-direction: column;
-}
-
-.stat-value {
-    font-size: 1.65rem;
-    font-weight: 800;
-    color: var(--color-text-primary);
-    font-variant-numeric: tabular-nums;
-    letter-spacing: -0.02em;
-}
-
-.stat-label {
-    font-size: 0.8rem;
-    color: var(--color-text-muted);
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    font-weight: 600;
+    max-width: 520px;
+    margin-bottom: 0;
 }
 
 /* Daily Ayah Cartouche */
@@ -2318,15 +2324,6 @@ body.player-open {
 }
 
 @media (max-width: 768px) {
-    .nav-container {
-        flex-direction: column;
-        gap: var(--space-4);
-        padding: 0 var(--space-4);
-    }
-    .nav-controls {
-        width: 100%;
-        justify-content: space-between;
-    }
     .search-box {
         flex: 1;
     }
@@ -2344,15 +2341,6 @@ body.player-open {
     .tab-btn {
         padding: 0.75rem 0.5rem;
         font-size: 0.9rem;
-    }
-    .main-container {
-        padding: var(--space-4) var(--space-4) var(--space-12);
-    }
-    .hero-banner {
-        padding: var(--space-6);
-    }
-    .hero-text h2 {
-        font-size: 1.95rem;
     }
     .surah-grid {
         grid-template-columns: 1fr;
@@ -2429,30 +2417,20 @@ body.player-open {
     margin-left: 0.35rem;
 }
 
-/* TV Hero Banner */
-.tv-hero-banner {
-    padding: var(--space-8);
-    margin-bottom: var(--space-6);
-    border-radius: var(--radius-2xl);
-    position: relative;
-    overflow: hidden;
-    background: linear-gradient(135deg, rgba(16, 185, 129, 0.12) 0%, rgba(6, 78, 59, 0.28) 100%), var(--color-surface-glass);
-    border: 1px solid rgba(52, 211, 153, 0.28);
-    box-shadow: var(--shadow-glass-elevated);
+/* TV Page Header & Compact Live Badge */
+.tv-page-header {
+    margin-bottom: var(--space-5);
 }
 
-.tv-hero-badge {
-    display: inline-flex;
+.header-badge-title {
+    display: flex;
     align-items: center;
-    gap: 0.5rem;
-    background: rgba(239, 68, 68, 0.18);
-    color: #f87171;
-    border: 1px solid rgba(239, 68, 68, 0.35);
-    padding: 0.3rem 0.95rem;
-    border-radius: var(--radius-full);
-    font-size: 0.85rem;
-    font-weight: 700;
-    margin-bottom: 0.75rem;
+    gap: 0.6rem;
+    margin-bottom: 0.25rem;
+}
+
+.header-badge-title h2 {
+    margin-bottom: 0;
 }
 
 .live-pulse-dot {
@@ -3197,9 +3175,70 @@ body.player-open {
    19. MOBILE HAMBURGER MENU & SLIDE-OUT DRAWER
    ========================================================================== */
 
-/* Hamburger Toggle Button — hidden on tablet/desktop, visible on mobile */
+/* Hamburger Toggle Button — Hidden on desktop, visible on mobile */
 .mobile-menu-toggle {
     display: none;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: var(--radius-md);
+    background: var(--color-input-bg);
+    border: 1px solid var(--color-border-subtle);
+    color: var(--color-text-primary);
+    cursor: pointer;
+    transition: all var(--duration-fast) var(--ease-spring);
+    padding: 0;
+    flex-shrink: 0;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.mobile-menu-toggle:hover {
+    background: rgba(16, 185, 129, 0.12);
+    border-color: var(--emerald-400);
+}
+
+.mobile-menu-toggle:active {
+    transform: scale(0.92);
+}
+
+/* 3-Bar Smooth Morphing Hamburger Animation */
+.hamburger-box {
+    width: 18px;
+    height: 14px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    pointer-events: none;
+}
+
+.hamburger-bar {
+    display: block;
+    width: 100%;
+    height: 2px;
+    background-color: var(--color-text-primary);
+    border-radius: 2px;
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+                opacity 0.2s ease,
+                background-color 0.2s ease;
+    transform-origin: center;
+}
+
+/* Morph to Cross ('X') when active/open */
+.mobile-menu-toggle.open .bar-1 {
+    transform: translateY(6px) rotate(45deg);
+    background-color: var(--emerald-400);
+}
+
+.mobile-menu-toggle.open .bar-2 {
+    opacity: 0;
+    transform: scaleX(0);
+}
+
+.mobile-menu-toggle.open .bar-3 {
+    transform: translateY(-6px) rotate(-45deg);
+    background-color: var(--emerald-400);
 }
 
 /* ---- Mobile Drawer Overlay (Dark scrim) ---- */
@@ -3207,9 +3246,9 @@ body.player-open {
     position: fixed;
     inset: 0;
     z-index: 998;
-    background: rgba(0, 0, 0, 0.65);
-    backdrop-filter: blur(6px);
-    -webkit-backdrop-filter: blur(6px);
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
@@ -3229,15 +3268,15 @@ body.player-open {
     top: 0;
     right: 0; /* RTL default — slides from right */
     z-index: 999;
-    width: 300px;
-    max-width: 84vw;
+    width: 320px;
+    max-width: 86vw;
     height: 100vh;
     height: 100dvh;
     display: flex;
     flex-direction: column;
     background: var(--color-surface-glass-elevated);
-    backdrop-filter: blur(32px);
-    -webkit-backdrop-filter: blur(32px);
+    backdrop-filter: blur(36px);
+    -webkit-backdrop-filter: blur(36px);
     border-left: 1px solid var(--color-border-subtle);
     box-shadow: -12px 0 40px -8px rgba(0, 0, 0, 0.6);
     transform: translateX(110%);
@@ -3247,6 +3286,8 @@ body.player-open {
                 visibility var(--duration-smooth) var(--ease-out);
     overflow-y: auto;
     overscroll-behavior: contain;
+    padding-top: max(env(safe-area-inset-top, 0px), 0px);
+    padding-bottom: max(env(safe-area-inset-bottom, 0px), 0px);
 }
 
 [dir="ltr"] .mobile-drawer {
@@ -3258,8 +3299,9 @@ body.player-open {
     transform: translateX(-110%);
 }
 
-.mobile-drawer.open {
-    transform: translateX(0);
+.mobile-drawer.open,
+[dir="ltr"] .mobile-drawer.open {
+    transform: translateX(0) !important;
     visibility: visible;
     pointer-events: auto;
 }
@@ -3269,7 +3311,7 @@ body.player-open {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: var(--space-5) var(--space-5);
+    padding: var(--space-4) var(--space-5);
     border-bottom: 1px solid var(--color-border-subtle);
     flex-shrink: 0;
 }
@@ -3277,7 +3319,7 @@ body.player-open {
 .mobile-drawer-brand {
     display: flex;
     align-items: center;
-    gap: 0.7rem;
+    gap: 0.75rem;
 }
 
 .mobile-drawer-brand .brand-icon-wrapper {
@@ -3298,8 +3340,8 @@ body.player-open {
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 36px;
-    height: 36px;
+    width: 38px;
+    height: 38px;
     border-radius: var(--radius-full);
     background: rgba(255, 255, 255, 0.06);
     border: 1px solid var(--color-border-subtle);
@@ -3307,6 +3349,11 @@ body.player-open {
     cursor: pointer;
     font-size: 1.05rem;
     transition: all var(--duration-fast);
+    -webkit-tap-highlight-color: transparent;
+}
+
+.mobile-drawer-close:active {
+    transform: scale(0.92);
 }
 
 .mobile-drawer-close:hover {
@@ -3321,7 +3368,7 @@ body.player-open {
     display: flex;
     flex-direction: column;
     padding: var(--space-4) var(--space-3);
-    gap: 0.3rem;
+    gap: 0.35rem;
 }
 
 .mobile-drawer-item {
@@ -3340,6 +3387,11 @@ body.player-open {
     transition: all var(--duration-normal) var(--ease-out);
     text-align: inherit;
     width: 100%;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.mobile-drawer-item:active {
+    transform: scale(0.98);
 }
 
 .mobile-drawer-item:hover {
@@ -3395,22 +3447,154 @@ body.player-open {
     color: var(--emerald-700);
 }
 
-/* --- Drawer Footer --- */
+/* --- Drawer Footer & Preferences Card --- */
 .mobile-drawer-footer {
-    padding: var(--space-4) var(--space-5);
+    padding: var(--space-4) var(--space-4);
     border-top: 1px solid var(--color-border-subtle);
     flex-shrink: 0;
+    background: rgba(0, 0, 0, 0.15);
 }
 
-.mobile-drawer-controls {
+[data-theme="light"] .mobile-drawer-footer {
+    background: rgba(240, 246, 255, 0.45);
+}
+
+.drawer-preferences-card {
     display: flex;
-    align-items: center;
+    flex-direction: column;
     gap: 0.75rem;
     margin-bottom: var(--space-3);
+    background: var(--color-input-bg);
+    border: 1px solid var(--color-border-subtle);
+    border-radius: var(--radius-xl);
+    padding: 0.85rem;
+}
+
+.drawer-pref-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+}
+
+.drawer-pref-label {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--color-text-secondary);
+}
+
+.drawer-pref-label i {
+    color: var(--color-primary);
+    font-size: 0.95rem;
+}
+
+/* --- Theme Segmented Control in Drawer --- */
+.drawer-theme-segmented {
+    display: flex;
+    align-items: center;
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid var(--color-border-subtle);
+    border-radius: var(--radius-full);
+    padding: 3px;
+    gap: 2px;
+}
+
+[data-theme="light"] .drawer-theme-segmented {
+    background: rgba(15, 23, 42, 0.06);
+}
+
+.theme-segment-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+    padding: 0.35rem 0.75rem;
+    border-radius: var(--radius-full);
+    border: none;
+    background: transparent;
+    color: var(--color-text-muted);
+    font-family: inherit;
+    font-size: 0.82rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all var(--duration-fast) var(--ease-out);
+    -webkit-tap-highlight-color: transparent;
+}
+
+.theme-segment-btn:active {
+    transform: scale(0.95);
+}
+
+.theme-segment-btn.active {
+    background: linear-gradient(135deg, var(--emerald-500), var(--emerald-600));
+    color: #ffffff;
+    box-shadow: 0 2px 8px rgba(16, 185, 129, 0.35);
+}
+
+[data-theme="light"] .theme-segment-btn.active {
+    background: linear-gradient(135deg, var(--emerald-600), var(--emerald-700));
+    color: #ffffff;
+}
+
+/* --- Language Trigger in Drawer --- */
+.drawer-lang-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.4rem 0.75rem;
+    border-radius: var(--radius-full);
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--color-border-subtle);
+    color: var(--color-text-primary);
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: 700;
+    transition: all var(--duration-fast) var(--ease-out);
+    -webkit-tap-highlight-color: transparent;
+}
+
+[data-theme="light"] .drawer-lang-btn {
+    background: rgba(15, 23, 42, 0.04);
+}
+
+.drawer-lang-btn:active {
+    transform: scale(0.96);
+    background: rgba(16, 185, 129, 0.15);
+    border-color: var(--emerald-400);
+}
+
+.drawer-lang-name {
+    font-weight: 700;
+}
+
+.drawer-lang-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    font-size: 0.75rem;
+    padding: 0.15rem 0.45rem;
+    border-radius: var(--radius-sm);
+    background: rgba(16, 185, 129, 0.18);
+    color: var(--emerald-300);
+    font-weight: 800;
+}
+
+[data-theme="light"] .drawer-lang-badge {
+    background: rgba(16, 185, 129, 0.15);
+    color: var(--emerald-700);
+}
+
+[dir="ltr"] .flip-rtl {
+    transform: rotate(180deg);
 }
 
 .mobile-drawer-sadaqah {
-    font-size: 0.78rem;
+    font-size: 0.76rem;
     color: var(--color-text-muted);
     text-align: center;
     line-height: 1.6;
@@ -3418,16 +3602,288 @@ body.player-open {
 }
 
 /* ==========================================================================
-   20. RESPONSIVE BREAKPOINT: MOBILE (<768px) — TOP HEADER CONTROLS MODE
+   20. MOBILE LANGUAGE SELECTION BOTTOM SHEET MODAL
    ========================================================================== */
+
+.mobile-lang-modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity var(--duration-normal) var(--ease-out),
+                visibility var(--duration-normal) var(--ease-out);
+}
+
+.mobile-lang-modal-overlay.open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+.mobile-lang-sheet-modal {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 1001;
+    max-width: 520px;
+    margin: 0 auto;
+    background: var(--color-surface-glass-elevated);
+    backdrop-filter: blur(40px);
+    -webkit-backdrop-filter: blur(40px);
+    border-top: 1px solid var(--color-border-subtle);
+    border-top-left-radius: var(--radius-2xl);
+    border-top-right-radius: var(--radius-2xl);
+    box-shadow: 0 -15px 40px -10px rgba(0, 0, 0, 0.65);
+    transform: translateY(110%);
+    visibility: hidden;
+    pointer-events: none;
+    transition: transform var(--duration-smooth) var(--ease-spring),
+                visibility var(--duration-smooth) var(--ease-out);
+    max-height: 85vh;
+    max-height: 85dvh;
+    display: flex;
+    flex-direction: column;
+    padding-bottom: max(env(safe-area-inset-bottom, 0px), 1rem);
+    overscroll-behavior: contain;
+}
+
+.mobile-lang-sheet-modal.open {
+    transform: translateY(0);
+    visibility: visible;
+    pointer-events: auto;
+}
+
+.sheet-drag-handle-bar {
+    display: flex;
+    justify-content: center;
+    padding: 0.65rem 0 0.25rem;
+    cursor: grab;
+}
+
+.sheet-drag-handle {
+    width: 44px;
+    height: 4px;
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.25);
+}
+
+[data-theme="light"] .sheet-drag-handle {
+    background: rgba(15, 23, 42, 0.2);
+}
+
+.sheet-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.5rem 1.25rem 0.85rem;
+    border-bottom: 1px solid var(--color-border-subtle);
+}
+
+.sheet-title-group {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+}
+
+.sheet-title-icon-box {
+    width: 36px;
+    height: 36px;
+    border-radius: var(--radius-md);
+    background: rgba(16, 185, 129, 0.15);
+    color: var(--emerald-400);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+}
+
+.sheet-header h3 {
+    margin: 0;
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: var(--color-text-primary);
+}
+
+.sheet-close-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: var(--radius-full);
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid var(--color-border-subtle);
+    color: var(--color-text-muted);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 0.95rem;
+    transition: all var(--duration-fast);
+    -webkit-tap-highlight-color: transparent;
+}
+
+.sheet-close-btn:active {
+    transform: scale(0.92);
+}
+
+.sheet-close-btn:hover {
+    background: rgba(239, 68, 68, 0.15);
+    color: #ef4444;
+}
+
+.sheet-body {
+    padding: 0.85rem 1rem;
+    overflow-y: auto;
+}
+
+.mobile-lang-options-list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+}
+
+.lang-sheet-option {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.85rem 1rem;
+    border-radius: var(--radius-xl);
+    background: var(--color-input-bg);
+    border: 1px solid var(--color-border-subtle);
+    color: var(--color-text-primary);
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 700;
+    transition: all var(--duration-fast) var(--ease-spring);
+    text-align: inherit;
+    width: 100%;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.lang-sheet-option:hover {
+    border-color: rgba(16, 185, 129, 0.35);
+    background: rgba(16, 185, 129, 0.08);
+}
+
+.lang-sheet-option:active {
+    transform: scale(0.98);
+}
+
+.lang-sheet-option.active {
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.22), rgba(5, 150, 105, 0.12));
+    border-color: rgba(52, 211, 153, 0.45);
+    color: var(--emerald-300);
+    box-shadow: 0 4px 16px rgba(16, 185, 129, 0.18);
+}
+
+[data-theme="light"] .lang-sheet-option.active {
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.14), rgba(5, 150, 105, 0.08));
+    border-color: rgba(5, 150, 105, 0.35);
+    color: var(--emerald-800);
+}
+
+.lang-sheet-option-start {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+}
+
+.lang-sheet-code-badge {
+    width: 36px;
+    height: 36px;
+    border-radius: var(--radius-md);
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid var(--color-border-subtle);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.82rem;
+    font-weight: 800;
+    color: var(--color-text-secondary);
+    letter-spacing: 0.5px;
+}
+
+.lang-sheet-option.active .lang-sheet-code-badge {
+    background: rgba(16, 185, 129, 0.25);
+    border-color: var(--emerald-400);
+    color: #ffffff;
+}
+
+.lang-sheet-name {
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+.lang-sheet-check {
+    opacity: 0;
+    color: var(--emerald-400);
+    font-size: 1.1rem;
+    transition: opacity var(--duration-fast);
+}
+
+.lang-sheet-option.active .lang-sheet-check {
+    opacity: 1;
+}
+
+/* ==========================================================================
+   21. RESPONSIVE BREAKPOINT: MOBILE (<768px) — LUXURY MOBILE CONTROLS
+   ========================================================================== */
+
+/* Mobile Language Pill in Header (Hidden on Desktop) */
+.mobile-lang-pill-btn {
+    display: none;
+    align-items: center;
+    gap: 0.35rem;
+    height: 40px;
+    padding: 0 0.65rem;
+    border-radius: var(--radius-full);
+    background: var(--color-input-bg);
+    border: 1px solid var(--color-border-subtle);
+    color: var(--color-text-primary);
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 0.82rem;
+    font-weight: 800;
+    transition: all var(--duration-fast) var(--ease-spring);
+    -webkit-tap-highlight-color: transparent;
+}
+
+.mobile-lang-pill-btn:hover {
+    border-color: var(--emerald-400);
+    background: rgba(16, 185, 129, 0.12);
+}
+
+.mobile-lang-pill-btn:active {
+    transform: scale(0.92);
+}
+
+.mobile-lang-pill-btn i.fa-globe {
+    color: var(--emerald-400);
+    font-size: 0.9rem;
+}
+
+.mobile-lang-code {
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+.mobile-lang-chevron {
+    font-size: 0.65rem;
+    opacity: 0.6;
+    transition: transform var(--duration-fast) ease;
+}
 
 @media (max-width: 768px) {
     /* Header Container & Top Row */
     .glass-nav {
-        padding: 0.5rem 0 0.55rem;
+        padding: 0.45rem 0 0.5rem;
         width: 100%;
         max-width: 100vw;
-        overflow: hidden;
     }
 
     .nav-container {
@@ -3438,213 +3894,388 @@ body.player-open {
         width: 100%;
         max-width: 100%;
         box-sizing: border-box;
-        overflow: hidden;
     }
 
-    /* Fixed Row 1 on Mobile: [1. Hamburger -> 2. Brand] on Right, [3. Lang -> 4. Theme] on Left */
+    /* Fixed Row 1 on Mobile: 1. Hamburger -> 2. Brand -> 3. Theme Toggle -> 4. Language Dropdown */
     .nav-top-bar {
-        display: flex;
-        width: 100%;
-        justify-content: space-between;
-        align-items: center;
-        gap: 0.4rem;
-        flex-wrap: nowrap;
+        display: flex !important;
+        width: 100% !important;
+        align-items: center !important;
+        gap: 0.4rem !important;
+        flex-wrap: nowrap !important;
+        box-sizing: border-box !important;
+        order: 1 !important;
     }
 
-    /* Group 1 (Right in RTL / Left in LTR): 1. Hamburger -> 2. Brand */
-    .nav-start-group {
-        display: flex;
-        align-items: center;
-        gap: 0.45rem;
-        flex-shrink: 0;
-    }
-
+    /* 1. Mobile Hamburger Toggle */
     .mobile-menu-toggle {
         display: inline-flex !important;
-        width: 38px;
-        height: 38px;
-        font-size: 1.05rem;
-        flex-shrink: 0;
-        margin: 0;
-        border-radius: var(--radius-md);
-        background: var(--color-input-bg);
-        border: 1px solid var(--color-border-subtle);
-        color: var(--color-text-primary);
-        align-items: center;
-        justify-content: center;
+        width: 40px !important;
+        height: 40px !important;
+        font-size: 1.05rem !important;
+        flex-shrink: 0 !important;
+        margin: 0 !important;
+        border-radius: var(--radius-md) !important;
+        background: var(--color-input-bg) !important;
+        border: 1px solid var(--color-border-subtle) !important;
+        color: var(--color-text-primary) !important;
+        align-items: center !important;
+        justify-content: center !important;
+        cursor: pointer !important;
+        order: 1 !important;
     }
 
     .main-tabs-container {
         display: none !important;
     }
 
+    /* 2. Brand Logo (Directly next to Hamburger) */
     .brand {
-        display: flex;
-        align-items: center;
-        gap: 0.45rem;
-        cursor: pointer;
-        flex-shrink: 0;
+        display: flex !important;
+        align-items: center !important;
+        gap: 0.45rem !important;
+        cursor: pointer !important;
+        min-width: 0 !important;
+        flex-shrink: 1 !important;
+        margin-inline-end: auto !important; /* Pushes Theme and Lang to the opposite end cleanly */
+        order: 2 !important;
     }
 
     .brand-icon-wrapper {
-        width: 34px;
-        height: 34px;
-        flex-shrink: 0;
-        border-radius: var(--radius-md);
+        width: 36px !important;
+        height: 36px !important;
+        flex-shrink: 0 !important;
+        border-radius: var(--radius-md) !important;
     }
 
     .brand-icon-wrapper svg {
-        width: 26px;
-        height: 26px;
+        width: 28px !important;
+        height: 28px !important;
     }
 
     .brand-text {
-        display: flex;
-        flex-direction: column;
+        display: flex !important;
+        flex-direction: column !important;
+        min-width: 0 !important;
     }
 
     .brand h1 {
-        font-size: 1.05rem;
-        font-weight: 800;
-        line-height: 1.2;
-        margin: 0;
-        white-space: nowrap;
-        display: flex;
-        align-items: center;
-        gap: 0.3rem;
+        font-size: 1.05rem !important;
+        font-weight: 800 !important;
+        line-height: 1.2 !important;
+        margin: 0 !important;
+        white-space: nowrap !important;
+        overflow: hidden !important;
+        text-overflow: ellipsis !important;
+        display: flex !important;
+        align-items: center !important;
+        gap: 0.3rem !important;
     }
 
     .brand-badge {
-        font-size: 0.58rem;
-        padding: 0.1rem 0.35rem;
+        font-size: 0.6rem !important;
+        padding: 0.1rem 0.4rem !important;
+        flex-shrink: 0 !important;
     }
 
     .brand-tagline {
-        display: none;
+        display: none !important;
     }
 
-    /* Group 2 (Left in RTL / Right in LTR): 3. Language Selector -> 4. Theme Mode Toggle */
-    .nav-controls {
-        display: flex;
-        align-items: center;
-        gap: 0.35rem;
-        flex-shrink: 0;
+    .nav-spacer {
+        display: none !important;
     }
 
-    .nav-controls .custom-lang-selector {
-        display: flex !important;
-        align-items: center;
-        height: 38px;
-        padding: 0 0.55rem;
-        gap: 0.3rem;
-        border-radius: var(--radius-full);
-        background: var(--color-input-bg);
-        border: 1px solid var(--color-border-subtle);
-        flex-shrink: 0;
-    }
-
-    .nav-controls .custom-lang-selector i {
-        font-size: 0.82rem;
-        color: var(--color-primary);
-        flex-shrink: 0;
-    }
-
-    .nav-controls .custom-lang-selector select {
-        font-size: 0.8rem;
-        font-weight: 700;
-        max-width: 66px;
-        background: transparent;
-        border: none;
-        outline: none;
-        color: var(--color-text-primary);
-        cursor: pointer;
-        padding: 0;
-    }
-
-    .nav-controls .theme-toggle-btn {
+    /* 3. Theme Toggle Button next to Brand */
+    .theme-toggle-btn {
         display: inline-flex !important;
-        width: 38px;
-        height: 38px;
-        font-size: 0.95rem;
-        flex-shrink: 0;
-        border-radius: var(--radius-full);
-        background: var(--color-input-bg);
-        border: 1px solid var(--color-border-subtle);
-        color: var(--color-text-primary);
-        align-items: center;
-        justify-content: center;
+        width: 40px !important;
+        height: 40px !important;
+        min-width: 40px !important;
+        font-size: 1rem !important;
+        flex-shrink: 0 !important;
+        border-radius: var(--radius-full) !important;
+        background: var(--color-input-bg) !important;
+        border: 1px solid var(--color-border-subtle) !important;
+        color: var(--color-text-primary) !important;
+        align-items: center !important;
+        justify-content: center !important;
+        cursor: pointer !important;
+        transition: all var(--duration-fast) var(--ease-spring) !important;
+        -webkit-tap-highlight-color: transparent !important;
+        order: 3 !important;
+    }
+
+    .theme-toggle-btn:hover {
+        border-color: var(--emerald-400) !important;
+        background: rgba(16, 185, 129, 0.12) !important;
+    }
+
+    .theme-toggle-btn:active {
+        transform: scale(0.92) rotate(15deg) !important;
+    }
+
+    /* 4. Modern Language Dropdown next to Theme Toggle */
+    .lang-selector {
+        display: inline-flex !important;
+        align-items: center !important;
+        flex-shrink: 0 !important;
+        background: transparent !important;
+        border: none !important;
+        padding: 0 !important;
+        height: auto !important;
+        order: 4 !important;
+    }
+
+    /* Hide desktop native select and desktop globe on mobile */
+    .desktop-lang-select,
+    .desktop-lang-globe {
+        display: none !important;
+    }
+
+    /* Show mobile quick pill trigger */
+    .mobile-lang-pill-btn {
+        display: inline-flex !important;
+        align-items: center !important;
+        gap: 0.35rem !important;
+        height: 40px !important;
+        padding: 0 0.65rem !important;
+        border-radius: var(--radius-full) !important;
+        background: var(--color-input-bg) !important;
+        border: 1px solid var(--color-border-subtle) !important;
+        color: var(--color-text-primary) !important;
+        cursor: pointer !important;
+        font-family: inherit !important;
+        font-size: 0.82rem !important;
+        font-weight: 800 !important;
+        transition: all var(--duration-fast) var(--ease-spring) !important;
+        -webkit-tap-highlight-color: transparent !important;
+        flex-shrink: 0 !important;
+    }
+
+    .mobile-lang-pill-btn:hover {
+        border-color: var(--emerald-400) !important;
+        background: rgba(16, 185, 129, 0.12) !important;
+    }
+
+    .mobile-lang-pill-btn:active {
+        transform: scale(0.92) !important;
     }
 
     /* Row 2: Search Capsule */
     .header-search-wrapper {
-        width: 100%;
-        max-width: 100%;
-        margin: 0;
-        order: unset;
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+        order: 2 !important;
     }
 
     .luxury-search-box {
-        padding: 0.25rem 0.6rem;
-        height: 40px;
+        padding: 0.25rem 0.65rem !important;
+        height: 40px !important;
     }
 
-    .search-scope-indicator {
-        display: none;
-    }
-
+    .search-scope-indicator,
     .search-shortcut {
+        display: none !important;
+    }
+
+    /* Main Container Mobile Spacing — Compact, Clean & Balanced */
+    .main-container {
+        padding: 0.5rem 0.65rem 4.5rem !important;
+    }
+
+    /* Natural, Proportional & Space-Efficient Mobile Hero Banner */
+    .hero-banner,
+    .hero-banner.compact-hero {
+        padding: 0.75rem 0.9rem !important;
+        margin-bottom: 0.65rem !important;
+        border-radius: var(--radius-lg) !important;
+        background: linear-gradient(135deg, rgba(16, 185, 129, 0.08), rgba(6, 78, 59, 0.2)) !important;
+        border: 1px solid rgba(16, 185, 129, 0.2) !important;
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2) !important;
+    }
+
+    [data-theme="light"] .hero-banner,
+    [data-theme="light"] .hero-banner.compact-hero {
+        background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(240, 253, 244, 0.9)) !important;
+        border-color: rgba(16, 185, 129, 0.25) !important;
+        box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05) !important;
+    }
+
+    .hero-banner::before {
+        opacity: 0.2 !important;
+    }
+
+    .hero-content {
+        flex-direction: column !important;
+        align-items: stretch !important;
+        gap: 0 !important;
+        width: 100% !important;
+    }
+
+    /* Remove redundant repeated title on mobile screens */
+    .hero-text {
+        display: none !important;
+    }
+
+    /* Daily Ayah Card as a Sleek Reflection Pill/Card */
+    .daily-ayah-card {
+        background: transparent !important;
+        border: none !important;
+        padding: 0 !important;
+        max-width: 100% !important;
+        width: 100% !important;
+        box-shadow: none !important;
+        backdrop-filter: none !important;
+    }
+
+    .daily-ayah-card::before {
+        display: none !important; /* Hide intrusive ۞ collision */
+    }
+
+    .daily-ayah-badge {
+        font-size: 0.72rem !important;
+        font-weight: 800 !important;
+        margin-bottom: 0.35rem !important;
+        color: var(--color-gold) !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        gap: 0.35rem !important;
+    }
+
+    .daily-ayah-text {
+        font-size: 1.18rem !important;
+        line-height: 1.55 !important;
+        margin-bottom: 0.3rem !important;
+        color: var(--color-text-primary) !important;
+        text-align: right !important;
+        font-weight: 600;
+    }
+
+    [dir="ltr"] .daily-ayah-text {
+        text-align: left !important;
+    }
+
+    .daily-ayah-translation {
+        font-size: 0.78rem !important;
+        line-height: 1.4 !important;
+        margin-bottom: 0.45rem !important;
+        color: var(--color-text-secondary) !important;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+
+    .daily-ayah-ref {
+        font-size: 0.72rem !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        color: var(--color-text-muted) !important;
+        padding-top: 0.35rem !important;
+        border-top: 1px dashed rgba(255, 255, 255, 0.08) !important;
+    }
+
+    [data-theme="light"] .daily-ayah-ref {
+        border-top-color: rgba(0, 0, 0, 0.08) !important;
+    }
+
+    .daily-ayah-ref .action-btn-circle {
+        width: 30px !important;
+        height: 30px !important;
+        font-size: 0.75rem !important;
+        background: var(--grad-primary) !important;
+        color: #ffffff !important;
+    }
+
+    /* Filter Chips Bar — compact and natural */
+    .filter-chips-bar {
+        margin-bottom: 0.75rem !important;
+        gap: 0.35rem !important;
+        padding: 0 0 0.25rem !important;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+    }
+
+    .filter-chips-bar::-webkit-scrollbar {
         display: none;
+    }
+
+    .chip-btn {
+        padding: 0.45rem 0.85rem !important;
+        font-size: 0.8rem !important;
+        white-space: nowrap;
+        flex-shrink: 0;
     }
 }
 
+/* Extra small mobile screens (<= 420px) */
+@media (max-width: 420px) {
+    .brand-badge {
+        display: none !important;
+    }
+
+    .brand h1 {
+        font-size: 0.96rem;
+    }
+
+    .mobile-lang-pill-btn {
+        padding: 0 0.55rem !important;
+        gap: 0.25rem !important;
+    }
+
+    .mobile-lang-code {
+        font-size: 0.78rem !important;
+    }
+}
+
+/* Super compact mobile screens (<= 375px) */
 @media (max-width: 375px) {
     .nav-container {
-        padding: 0 var(--space-2);
+        padding: 0 0.45rem !important;
     }
+
     .nav-top-bar {
-        gap: 0.25rem;
+        gap: 0.25rem !important;
     }
-    .nav-start-group {
-        gap: 0.35rem;
-    }
+
     .mobile-menu-toggle {
-        width: 35px;
-        height: 35px;
-        font-size: 0.95rem;
+        width: 38px !important;
+        height: 38px !important;
     }
+
     .brand-icon-wrapper {
-        width: 30px;
-        height: 30px;
+        width: 32px !important;
+        height: 32px !important;
     }
+
     .brand-icon-wrapper svg {
-        width: 22px;
-        height: 22px;
+        width: 24px !important;
+        height: 24px !important;
     }
+
     .brand h1 {
-        font-size: 0.95rem;
+        font-size: 0.88rem !important;
     }
-    .brand-badge {
-        display: none;
+
+    .theme-toggle-btn {
+        width: 38px !important;
+        height: 38px !important;
+        min-width: 38px !important;
+        font-size: 0.9rem !important;
     }
-    .nav-controls {
-        gap: 0.25rem;
+
+    .mobile-lang-pill-btn {
+        height: 38px !important;
+        padding: 0 0.45rem !important;
     }
-    .nav-controls .custom-lang-selector {
-        height: 35px;
-        padding: 0 0.4rem;
-        gap: 0.2rem;
-    }
-    .nav-controls .custom-lang-selector select {
-        font-size: 0.74rem;
-        max-width: 52px;
-    }
-    .nav-controls .theme-toggle-btn {
-        width: 35px;
-        height: 35px;
-        font-size: 0.88rem;
-    }
+
     .luxury-search-box {
-        height: 38px;
+        height: 38px !important;
     }
 }
 
@@ -3830,43 +4461,51 @@ body.player-open {
    21. PROPHETIC HADITH SECTION LUXURY STYLING (HadeethEnc API Integration)
    ========================================================================== */
 
-/* Hadith Hero Banner */
+/* Hadith Hero Banner (Compact & Content-First) */
 .hadith-hero-banner {
-    padding: var(--space-8);
-    margin-bottom: var(--space-6);
+    padding: var(--space-6) var(--space-8);
+    margin-bottom: var(--space-5);
     border-radius: var(--radius-2xl);
     background: linear-gradient(135deg, rgba(16, 185, 129, 0.1) 0%, rgba(245, 158, 11, 0.08) 50%, rgba(6, 78, 59, 0.22) 100%), var(--color-surface-glass);
     border: 1px solid rgba(52, 211, 153, 0.28);
     box-shadow: var(--shadow-glass-elevated);
     display: flex;
-    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
     gap: var(--space-6);
     position: relative;
     overflow: hidden;
+    flex-wrap: wrap;
+}
+
+.hadith-hero-banner.compact-hadith-hero {
+    padding: var(--space-5) var(--space-7);
+    margin-bottom: var(--space-5);
 }
 
 .hadith-hero-content {
-    max-width: 900px;
+    flex: 1;
+    min-width: 260px;
 }
 
 .hadith-hero-badge {
     display: inline-flex;
     align-items: center;
-    gap: 0.5rem;
+    gap: 0.4rem;
     background: rgba(245, 158, 11, 0.15);
     color: #fbbf24;
     border: 1px solid rgba(245, 158, 11, 0.35);
-    padding: 0.35rem 1rem;
+    padding: 0.25rem 0.85rem;
     border-radius: var(--radius-full);
-    font-size: 0.85rem;
+    font-size: 0.8rem;
     font-weight: 700;
-    margin-bottom: 0.75rem;
+    margin-bottom: 0.4rem;
 }
 
 .hadith-hero-content h2 {
-    font-size: 2.2rem;
+    font-size: 1.95rem;
     font-weight: 800;
-    margin-bottom: 0.5rem;
+    margin-bottom: 0.25rem;
     color: var(--color-text-main);
     background: linear-gradient(135deg, #ffffff 30%, #fbbf24 80%, var(--emerald-400) 100%);
     -webkit-background-clip: text;
@@ -3883,8 +4522,15 @@ body.player-open {
 
 .hadith-hero-content p {
     color: var(--color-text-muted);
-    font-size: 1.05rem;
-    line-height: 1.7;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    margin-bottom: 0;
+}
+
+.compact-hadith-hero .daily-hadith-card {
+    max-width: 480px;
+    flex: 1;
+    min-width: 280px;
 }
 
 /* Daily Hadith Card */
@@ -4857,14 +5503,23 @@ mark.hadith-highlight {
 }
 
 @media (max-width: 768px) {
-    .hadith-hero-banner {
-        padding: var(--space-5);
+    .hadith-hero-banner,
+    .hadith-hero-banner.compact-hadith-hero {
+        padding: 0.75rem 0.9rem !important;
+        margin-bottom: 0.65rem !important;
+        border-radius: var(--radius-lg) !important;
     }
     .hadith-hero-content h2 {
-        font-size: 1.6rem;
+        font-size: 1.25rem !important;
+        margin-bottom: 0.25rem !important;
+    }
+    .hadith-hero-content p {
+        font-size: 0.8rem !important;
+        margin-bottom: 0.5rem !important;
     }
     .daily-hadith-text {
-        font-size: 1.25rem;
+        font-size: 1.15rem !important;
+        line-height: 1.6 !important;
     }
     .hadith-control-bar {
         padding: var(--space-4);

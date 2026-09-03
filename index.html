@@ -4,14 +4,66 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- ============================================================ -->
+    <!-- PRIMARY META TAGS                                            -->
+    <!-- ============================================================ -->
+    <title id="page-title">القرآن الكريم | Al-Quran Pro — اقرأ، تدبر، واستمع</title>
+    <meta name="title" content="القرآن الكريم | Al-Quran Pro — اقرأ، تدبر، واستمع">
     <meta name="description"
-        content="القرآن الكريم — منصة عصرية راقية لقراءة القرآن الكريم والاستماع لأشهر القراء ومتابعة الإذاعات والقنوات التلفزيونية المباشرة على مدار الساعة.">
+        content="منصة القرآن الكريم العصرية — اقرأ المصحف الشريف، واستمع لأشهر القراء والتلاوات، وتابع الإذاعات والقنوات الإسلامية المباشرة على مدار الساعة. تجربة قرآنية راقية بتصميم حديث.">
     <meta name="keywords"
-        content="Quran, القرآن الكريم, تلاوات, إذاعات القرآن, قنوات القرآن, بث مباشر, استماع قرآن, قراءة القرآن, مصحف, مكة مباشر, المدينة مباشر">
+        content="القرآن الكريم, قرآن, Quran, Al-Quran, مصحف, تلاوات قرآنية, استماع قرآن, قراءة القرآن, إذاعات القرآن, قنوات إسلامية, بث مباشر, قرآن أونلاين, مكة المكرمة, المدينة المنورة, حديث نبوي">
+    <meta name="author" content="Al-Quran Pro">
+    <meta name="robots" content="index, follow">
+    <meta name="language" content="Arabic">
+    <link rel="canonical" href="https://qouran.ayachineabdelkarim.workers.dev/">
+
+    <!-- ============================================================ -->
+    <!-- OPEN GRAPH / FACEBOOK / WHATSAPP / TELEGRAM                  -->
+    <!-- ============================================================ -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://qouran.ayachineabdelkarim.workers.dev/">
+    <meta property="og:site_name" content="القرآن الكريم | Al-Quran Pro">
+    <meta property="og:title" content="القرآن الكريم | Al-Quran Pro — اقرأ، تدبر، واستمع">
+    <meta property="og:description"
+        content="منصة القرآن الكريم العصرية — اقرأ المصحف الشريف، واستمع لأشهر القراء والتلاوات، وتابع الإذاعات والقنوات الإسلامية المباشرة على مدار الساعة.">
+    <meta property="og:image" content="https://qouran.ayachineabdelkarim.workers.dev/og-preview.jpg">
+    <meta property="og:image:secure_url" content="https://qouran.ayachineabdelkarim.workers.dev/og-preview.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="القرآن الكريم — اقرأ، تدبر، واستمع">
+    <meta property="og:locale" content="ar_AR">
+    <meta property="og:locale:alternate" content="en_US">
+
+    <!-- ============================================================ -->
+    <!-- TWITTER / X CARD                                             -->
+    <!-- ============================================================ -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@AlQuranPro">
+    <meta name="twitter:creator" content="@AlQuranPro">
+    <meta name="twitter:url" content="https://qouran.ayachineabdelkarim.workers.dev/">
+    <meta name="twitter:title" content="القرآن الكريم | Al-Quran Pro">
+    <meta name="twitter:description"
+        content="منصة القرآن الكريم العصرية — اقرأ المصحف الشريف، واستمع لأشهر القراء، وتابع الإذاعات والقنوات الإسلامية المباشرة.">
+    <meta name="twitter:image" content="https://qouran.ayachineabdelkarim.workers.dev/og-preview.jpg">
+    <meta name="twitter:image:alt" content="القرآن الكريم — اقرأ، تدبر، واستمع">
+
+    <!-- ============================================================ -->
+    <!-- THEME & PWA                                                   -->
+    <!-- ============================================================ -->
     <meta name="theme-color" content="#0b1120">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="القرآن الكريم">
+
+    <!-- ============================================================ -->
+    <!-- SECURITY META TAGS                                            -->
+    <!-- ============================================================ -->
     <meta http-equiv="X-Content-Type-Options" content="nosniff">
     <meta name="referrer" content="no-referrer">
-    <title id="page-title">القرآن الكريم | Al-Quran</title>
 
     <!-- Google Fonts (Amiri, Cairo, Plus Jakarta Sans, Scheherazade New) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -25,10 +77,12 @@
         rel="stylesheet">
 
     <!-- FontAwesome 6 Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+        integrity="sha384-t1nt8BQoYMLFN5p42tRAtuAAFQaCQODekUVeKKZrEnEyp4H2R0RHFz0KWpmj7i8g" crossorigin="anonymous">
 
     <!-- Hls.js for High Performance Live Video Streaming (IPTV / M3U8) -->
-    <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.7/dist/hls.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.7/dist/hls.min.js"
+        integrity="sha384-1B+J55elPxu+trIhW7QThjZg3evX8C5P6zjB82Xnn46RKPAXpL+vkanRSjCidsJv" crossorigin="anonymous"></script>
 
     <!-- Design System Stylesheet -->
     <link rel="stylesheet" href="styles.css">
@@ -48,79 +102,86 @@
     <header class="glass-nav" role="banner">
         <div class="nav-container">
 
-            <!-- Mobile Top Row Bar: 1. Hamburger -> 2. Brand -> 3. Lang -> 4. Theme (Row 1 on Mobile, Inline on Desktop) -->
+            <!-- Mobile Top Row Bar: 1. Hamburger -> 2. Brand Logo -> 3. Theme Toggle -> 4. Language Dropdown -->
             <div class="nav-top-bar">
 
-                <!-- Brand & Mobile Hamburger Start Group (Right side in RTL / Left in LTR) -->
-                <div class="nav-start-group">
-                    <!-- 1. Mobile Hamburger Toggle (Rightmost in RTL) -->
-                    <button class="icon-btn mobile-menu-toggle" id="mobile-menu-toggle" aria-label="القائمة الرئيسية"
-                        data-i18n-aria="menu_toggle" title="القائمة الرئيسية" aria-expanded="false" aria-controls="mobile-drawer">
-                        <i class="fa-solid fa-bars" aria-hidden="true"></i>
-                    </button>
+                <!-- 1. Mobile Hamburger Toggle -->
+                <button class="icon-btn mobile-menu-toggle" id="mobile-menu-toggle" aria-label="القائمة الرئيسية"
+                    data-i18n-aria="menu_toggle" title="القائمة الرئيسية" aria-expanded="false" aria-controls="mobile-drawer">
+                    <span class="hamburger-box" aria-hidden="true">
+                        <span class="hamburger-bar bar-1"></span>
+                        <span class="hamburger-bar bar-2"></span>
+                        <span class="hamburger-bar bar-3"></span>
+                    </span>
+                </button>
 
-                    <!-- 2. Brand Logo with Sacred Crest -->
-                    <div class="brand" id="brand-logo" tabindex="0" role="button" data-i18n-aria="app_title"
-                        aria-label="القرآن الكريم">
-                        <div class="brand-icon-wrapper" aria-hidden="true">
-                            <svg viewBox="0 0 40 40" width="32" height="32" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <rect x="7" y="7" width="26" height="26" rx="3" transform="rotate(45 20 20)"
-                                    fill="url(#brandGrad1)" stroke="#34d399" stroke-width="1.5" stroke-opacity="0.8" />
-                                <rect x="7" y="7" width="26" height="26" rx="3" fill="url(#brandGrad2)" stroke="#fbbf24"
-                                    stroke-width="1.5" stroke-opacity="0.8" />
-                                <path
-                                    d="M14 24.5C17 23 19 23.5 20 25C21 23.5 23 23 26 24.5V14.5C23 13 21 13.5 20 15C19 13.5 17 13 14 14.5V24.5Z"
-                                    fill="#ffffff" fill-opacity="0.95" />
-                                <path d="M20 15V25" stroke="#059669" stroke-width="1.2" stroke-linecap="round" />
-                                <defs>
-                                    <linearGradient id="brandGrad1" x1="7" y1="7" x2="33" y2="33"
-                                        gradientUnits="userSpaceOnUse">
-                                        <stop stop-color="#10b981" stop-opacity="0.6" />
-                                        <stop offset="1" stop-color="#047857" stop-opacity="0.8" />
-                                    </linearGradient>
-                                    <linearGradient id="brandGrad2" x1="7" y1="7" x2="33" y2="33"
-                                        gradientUnits="userSpaceOnUse">
-                                        <stop stop-color="#f59e0b" stop-opacity="0.45" />
-                                        <stop offset="1" stop-color="#10b981" stop-opacity="0.65" />
-                                    </linearGradient>
-                                </defs>
-                            </svg>
-                        </div>
-                        <div class="brand-text">
-                            <h1>
-                                <span data-i18n="app_title">القرآن الكريم</span>
-                                <span class="brand-badge">PRO</span>
-                            </h1>
-                            <span class="brand-tagline" data-i18n="app_tagline">نور وهداية وتلاوة</span>
-                        </div>
+                <!-- 2. Brand Logo with Sacred Crest -->
+                <div class="brand" id="brand-logo" tabindex="0" role="button" data-i18n-aria="app_title"
+                    aria-label="القرآن الكريم">
+                    <div class="brand-icon-wrapper" aria-hidden="true">
+                        <svg viewBox="0 0 40 40" width="32" height="32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="7" y="7" width="26" height="26" rx="3" transform="rotate(45 20 20)"
+                                fill="url(#brandGrad1)" stroke="#34d399" stroke-width="1.5" stroke-opacity="0.8" />
+                            <rect x="7" y="7" width="26" height="26" rx="3" fill="url(#brandGrad2)" stroke="#fbbf24"
+                                stroke-width="1.5" stroke-opacity="0.8" />
+                            <path
+                                d="M14 24.5C17 23 19 23.5 20 25C21 23.5 23 23 26 24.5V14.5C23 13 21 13.5 20 15C19 13.5 17 13 14 14.5V24.5Z"
+                                fill="#ffffff" fill-opacity="0.95" />
+                            <path d="M20 15V25" stroke="#059669" stroke-width="1.2" stroke-linecap="round" />
+                            <defs>
+                                <linearGradient id="brandGrad1" x1="7" y1="7" x2="33" y2="33"
+                                    gradientUnits="userSpaceOnUse">
+                                    <stop stop-color="#10b981" stop-opacity="0.6" />
+                                    <stop offset="1" stop-color="#047857" stop-opacity="0.8" />
+                                </linearGradient>
+                                <linearGradient id="brandGrad2" x1="7" y1="7" x2="33" y2="33"
+                                    gradientUnits="userSpaceOnUse">
+                                    <stop stop-color="#f59e0b" stop-opacity="0.45" />
+                                    <stop offset="1" stop-color="#10b981" stop-opacity="0.65" />
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                    </div>
+                    <div class="brand-text">
+                        <h1>
+                            <span data-i18n="app_title">القرآن الكريم</span>
+                            <span class="brand-badge">PRO</span>
+                        </h1>
+                        <span class="brand-tagline" data-i18n="app_tagline">نور وهداية وتلاوة</span>
                     </div>
                 </div>
 
-                <!-- Quick Controls & Preferences (3. Language Selector -> 4. Theme Mode Toggle on Left in RTL) -->
-                <div class="nav-controls">
+                <!-- Spacer on Desktop / Flex Fill -->
+                <div class="nav-spacer" aria-hidden="true"></div>
 
-                    <!-- 3. Language Selector -->
-                    <div class="lang-selector custom-lang-selector">
+                <!-- 3. Theme Mode Toggle Button -->
+                <button class="icon-btn theme-toggle-btn" id="theme-toggle" data-i18n-title="theme_toggle_title"
+                    data-i18n-aria="theme_toggle_title" aria-label="تبديل المظهر الليلي والفاتح" title="تبديل المظهر">
+                    <i class="fa-solid fa-moon" aria-hidden="true"></i>
+                </button>
+
+                <!-- 4. Modern Language Dropdown Selector -->
+                <div class="lang-selector custom-lang-selector" id="lang-selector-wrapper">
+                    <!-- Modern Dropdown Trigger Button -->
+                    <button type="button" class="mobile-lang-pill-btn" id="mobile-lang-trigger" aria-haspopup="dialog"
+                        data-i18n-aria="lang_select_title" aria-label="اختر لغة المنصة" title="تغيير اللغة">
                         <i class="fa-solid fa-globe" aria-hidden="true"></i>
-                        <select id="lang-select" data-i18n-aria="lang_select_title" aria-label="اختر لغة المنصة">
-                            <option value="ar">العربية</option>
-                            <option value="en">English</option>
-                            <option value="fr">Français</option>
-                            <option value="ur">اردو</option>
-                            <option value="id">Bahasa Indonesia</option>
-                            <option value="tr">Türkçe</option>
-                            <option value="ru">Русский</option>
-                            <option value="bn">বাংলা</option>
-                        </select>
-                    </div>
-
-                    <!-- 4. Theme Mode Toggle (Leftmost in RTL) -->
-                    <button class="icon-btn theme-toggle-btn" id="theme-toggle" data-i18n-title="theme_toggle_title"
-                        data-i18n-aria="theme_toggle_title" aria-label="تبديل المظهر الليلي والفاتح" title="تبديل المظهر">
-                        <i class="fa-solid fa-moon" aria-hidden="true"></i>
+                        <span class="mobile-lang-code" id="mobile-lang-code">AR</span>
+                        <i class="fa-solid fa-chevron-down mobile-lang-chevron" aria-hidden="true"></i>
                     </button>
-
+                    <!-- Native Select for fallback/desktop -->
+                    <select id="lang-select" class="desktop-lang-select" data-i18n-aria="lang_select_title" aria-label="اختر لغة المنصة">
+                        <option value="ar">العربية</option>
+                        <option value="en">English</option>
+                        <option value="fr">Français</option>
+                        <option value="ur">اردو</option>
+                        <option value="id">Bahasa Indonesia</option>
+                        <option value="tr">Türkçe</option>
+                        <option value="ru">Русский</option>
+                        <option value="bn">বাংলা</option>
+                    </select>
                 </div>
+
             </div>
 
             <!-- Luxury Sacred Search Capsule (Row 2 on Mobile, Center on Desktop) -->
@@ -267,11 +328,74 @@
             </button>
         </nav>
 
-        <!-- Drawer Footer -->
+        <!-- Drawer Footer Preferences & Settings -->
         <div class="mobile-drawer-footer">
+            <div class="drawer-preferences-card">
+                <!-- 1. Theme / Mode Segmented Switcher -->
+                <div class="drawer-pref-row">
+                    <div class="drawer-pref-label">
+                        <i class="fa-solid fa-circle-half-stroke" aria-hidden="true"></i>
+                        <span data-i18n="appearance">المظهر</span>
+                    </div>
+                    <div class="drawer-theme-segmented" role="radiogroup" aria-label="اختيار المظهر">
+                        <button type="button" class="theme-segment-btn active" id="drawer-theme-dark" data-theme-val="dark"
+                            role="radio" aria-checked="true" title="الوضع الليلي">
+                            <i class="fa-solid fa-moon" aria-hidden="true"></i>
+                            <span data-i18n="theme_dark">داكن</span>
+                        </button>
+                        <button type="button" class="theme-segment-btn" id="drawer-theme-light" data-theme-val="light"
+                            role="radio" aria-checked="false" title="الوضع الفاتح">
+                            <i class="fa-solid fa-sun" aria-hidden="true"></i>
+                            <span data-i18n="theme_light">فاتح</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 2. Language Selector Row -->
+                <div class="drawer-pref-row">
+                    <div class="drawer-pref-label">
+                        <i class="fa-solid fa-globe" aria-hidden="true"></i>
+                        <span data-i18n="language">اللغة</span>
+                    </div>
+                    <button type="button" class="drawer-lang-btn" id="drawer-lang-btn" aria-haspopup="dialog"
+                        data-i18n-aria="select_language" aria-label="اختر لغة المنصة">
+                        <span class="drawer-lang-name" id="drawer-current-lang-name">العربية</span>
+                        <span class="drawer-lang-badge" id="drawer-current-lang-badge">AR <i class="fa-solid fa-chevron-left flip-rtl" aria-hidden="true"></i></span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Hidden native elements for backward compatibility -->
+            <select id="mobile-lang-select" style="display:none;" aria-hidden="true"></select>
+            <button id="mobile-theme-toggle" style="display:none;" aria-hidden="true"></button>
+
             <p class="mobile-drawer-sadaqah" data-i18n="footer_sadaqah">صدقة جارية عني وعن كل عائلتي — نسألكم خالص الدعاء</p>
         </div>
     </aside>
+
+    <!-- Mobile Language Selection Bottom Sheet Modal -->
+    <div class="mobile-lang-modal-overlay" id="mobile-lang-modal-overlay" aria-hidden="true"></div>
+    <div class="mobile-lang-sheet-modal" id="mobile-lang-modal" role="dialog" aria-modal="true" aria-labelledby="mobile-lang-modal-title" aria-hidden="true">
+        <div class="sheet-drag-handle-bar">
+            <span class="sheet-drag-handle" aria-hidden="true"></span>
+        </div>
+        <div class="sheet-header">
+            <div class="sheet-title-group">
+                <div class="sheet-title-icon-box">
+                    <i class="fa-solid fa-globe" aria-hidden="true"></i>
+                </div>
+                <h3 id="mobile-lang-modal-title" data-i18n="select_language">اختر لغة المنصة</h3>
+            </div>
+            <button type="button" class="sheet-close-btn" id="mobile-lang-modal-close" aria-label="إغلاق" data-i18n-aria="close" title="إغلاق">
+                <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+            </button>
+        </div>
+        <div class="sheet-body">
+            <div class="mobile-lang-options-list" id="mobile-lang-options-list" role="radiogroup">
+                <!-- Dynamically generated languages with native names, badges, and checkmarks -->
+            </div>
+        </div>
+    </div>
 
     <!-- Main Content Container -->
     <main class="main-container" role="main">
@@ -284,37 +408,16 @@
             <!-- Surah List View -->
             <section id="surah-list-view" class="view-section active">
 
-                <!-- Hero Banner with Daily Inspiration -->
-                <div class="hero-banner glass-card">
+                <!-- Sleek Hero & Daily Ayah Reflection Bar -->
+                <div class="hero-banner glass-card compact-hero">
                     <div class="hero-content">
                         <div class="hero-text">
-                            <h2><span data-i18n="hero_title">القرآن الكريم</span></h2>
-                            <p data-i18n="hero_subtitle">اقرأ، تدبر، واستمع إلى آيات الذكر الحكيم بأجمل التلاوات
-                                القرآنية.</p>
-
-                            <!-- Quick Stats -->
-                            <div class="hero-stats">
-                                <div class="stat-item">
-                                    <span class="stat-value">114</span>
-                                    <span class="stat-label" data-i18n="stat_surahs">سورة كريمة</span>
-                                </div>
-                                <div class="stat-item">
-                                    <span class="stat-value">6,236</span>
-                                    <span class="stat-label" data-i18n="stat_verses">آية مباركة</span>
-                                </div>
-                                <div class="stat-item">
-                                    <span class="stat-value">250+</span>
-                                    <span class="stat-label" data-i18n="stat_reciters">قارئ وشيخ</span>
-                                </div>
-                                <div class="stat-item">
-                                    <span class="stat-value">120+</span>
-                                    <span class="stat-label" data-i18n="stat_radios">إذاعة حية</span>
-                                </div>
-                                <div class="stat-item">
-                                    <span class="stat-value">20+</span>
-                                    <span class="stat-label" data-i18n="stat_tv">قناة فضائية</span>
-                                </div>
+                            <div class="hero-badge-pill">
+                                <i class="fa-solid fa-book-quran"></i>
+                                <span data-i18n="app_title">القرآن الكريم</span>
                             </div>
+                            <h2><span data-i18n="hero_title">القرآن الكريم</span></h2>
+                            <p data-i18n="hero_subtitle">اقرأ، تدبر، واستمع إلى آيات الذكر الحكيم بأجمل التلاوات القرآنية.</p>
                         </div>
 
                         <!-- Daily Ayah Card -->
@@ -559,17 +662,13 @@
         <!-- ================================================================ -->
         <div id="tab-tv" class="tab-pane" role="tabpanel">
 
-            <!-- TV Page Header & Live Banner -->
-            <div class="tv-hero-banner glass-card">
-                <div class="tv-hero-content">
-                    <div class="tv-hero-badge">
-                        <span class="live-pulse-dot"></span>
-                        <span data-i18n="tv_hero_badge">بث تلفزيوني حي ومباشر على مدار الساعة (24/7)</span>
-                    </div>
+            <!-- TV Page Header -->
+            <div class="page-header tv-page-header">
+                <div class="header-badge-title">
+                    <span class="live-pulse-dot"></span>
                     <h2 data-i18n="tv_title">القنوات التلفزيونية القرآنية والإسلامية</h2>
-                    <p data-i18n="tv_subtitle">شاهد البث المباشر عالي النقاء من الحرمين الشريفين وأفضل القنوات الفضائية
-                        القرآنية والعلمية بدقة HD.</p>
                 </div>
+                <p data-i18n="tv_subtitle">بث مباشر عالي النقاء من الحرمين الشريفين وأفضل القنوات الفضائية الإسلامية بدقة HD.</p>
             </div>
 
             <!-- TV Category Filter Chips -->
@@ -703,15 +802,14 @@
         <div id="tab-hadith" class="tab-pane" role="tabpanel">
 
             <!-- Hadith Hero Banner & Daily Hadith Card -->
-            <section class="hadith-hero-banner glass-card">
+            <section class="hadith-hero-banner glass-card compact-hadith-hero">
                 <div class="hadith-hero-content">
                     <div class="hadith-hero-badge">
                         <i class="fa-solid fa-scroll"></i>
-                        <span data-i18n="hadith_hero_badge">موسوعة الأحاديث النبوية الشريفة المشروحة</span>
+                        <span data-i18n="hadith_hero_badge">موسوعة الأحاديث النبوية الشريفة</span>
                     </div>
                     <h2 data-i18n="hadith_hero_title">الحديث النبوي الشريف</h2>
-                    <p data-i18n="hadith_hero_desc">موسوعة علمية موثوقة تضم آلاف الأحاديث النبوية الشريفة مع الشرح
-                        المبسط، الفوائد والدروس المستنبطة، معاني الكلمات، والتخريج بالاعتماد على موسوعة HadeethEnc.</p>
+                    <p data-i18n="hadith_hero_desc">أحاديث نبوية صحيحة مشروحة مع الفوائد والتخريج ومعاني المفردات.</p>
                 </div>
 
                 <!-- Daily Hadith Feature Card -->

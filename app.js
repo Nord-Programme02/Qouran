@@ -494,7 +494,7 @@ const langSelect = $('lang-select');
 const tabBtns = document.querySelectorAll('.tab-btn');
 const tabPanes = document.querySelectorAll('.tab-pane');
 
-// Mobile Drawer Elements
+// Mobile Navigation, Drawer & Modals
 const mobileMenuToggle = $('mobile-menu-toggle');
 const mobileDrawer = $('mobile-drawer');
 const mobileDrawerOverlay = $('mobile-drawer-overlay');
@@ -502,6 +502,17 @@ const mobileDrawerClose = $('mobile-drawer-close');
 const mobileDrawerItems = document.querySelectorAll('.mobile-drawer-item');
 const mobileThemeToggle = $('mobile-theme-toggle');
 const mobileLangSelect = $('mobile-lang-select');
+const mobileLangTrigger = $('mobile-lang-trigger');
+const mobileLangCode = $('mobile-lang-code');
+const drawerThemeDark = $('drawer-theme-dark');
+const drawerThemeLight = $('drawer-theme-light');
+const drawerLangBtn = $('drawer-lang-btn');
+const drawerCurrentLangName = $('drawer-current-lang-name');
+const drawerCurrentLangBadge = $('drawer-current-lang-badge');
+const mobileLangModal = $('mobile-lang-modal');
+const mobileLangModalOverlay = $('mobile-lang-modal-overlay');
+const mobileLangModalClose = $('mobile-lang-modal-close');
+const mobileLangOptionsList = $('mobile-lang-options-list');
 
 // Filter Chips
 const filterChipBtns = document.querySelectorAll('.chip-btn[data-filter]');
@@ -698,14 +709,68 @@ function loadPreferences() {
 }
 
 function setupLanguagesDropdown() {
-    langSelect.innerHTML = '';
-    SUPPORTED_LANGUAGES.forEach(l => {
-        const opt = document.createElement('option');
-        opt.value = l.code;
-        opt.textContent = l.name;
-        if (l.code === currentLang) opt.selected = true;
-        langSelect.appendChild(opt);
-    });
+    // 1. Populate Desktop Select
+    if (langSelect) {
+        langSelect.innerHTML = '';
+        SUPPORTED_LANGUAGES.forEach(l => {
+            const opt = document.createElement('option');
+            opt.value = l.code;
+            opt.textContent = l.name;
+            if (l.code === currentLang) opt.selected = true;
+            langSelect.appendChild(opt);
+        });
+        langSelect.value = currentLang;
+    }
+
+    // 2. Populate Mobile Fallback Select
+    if (mobileLangSelect) {
+        mobileLangSelect.innerHTML = '';
+        SUPPORTED_LANGUAGES.forEach(l => {
+            const opt = document.createElement('option');
+            opt.value = l.code;
+            opt.textContent = l.name;
+            if (l.code === currentLang) opt.selected = true;
+            mobileLangSelect.appendChild(opt);
+        });
+        mobileLangSelect.value = currentLang;
+    }
+
+    // 3. Update Mobile Header Pill Code Badge
+    if (mobileLangCode) {
+        mobileLangCode.textContent = currentLang.toUpperCase();
+    }
+
+    // 4. Update Mobile Drawer Language Info
+    const curObj = SUPPORTED_LANGUAGES.find(l => l.code === currentLang) || SUPPORTED_LANGUAGES[0];
+    if (drawerCurrentLangName) {
+        drawerCurrentLangName.textContent = curObj.name;
+    }
+    if (drawerCurrentLangBadge) {
+        drawerCurrentLangBadge.innerHTML = `${currentLang.toUpperCase()} <i class="fa-solid fa-chevron-left flip-rtl" aria-hidden="true"></i>`;
+    }
+
+    // 5. Populate Mobile Language Bottom Sheet Modal
+    if (mobileLangOptionsList) {
+        mobileLangOptionsList.innerHTML = '';
+        SUPPORTED_LANGUAGES.forEach(l => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = `lang-sheet-option ${l.code === currentLang ? 'active' : ''}`;
+            btn.setAttribute('role', 'radio');
+            btn.setAttribute('aria-checked', l.code === currentLang ? 'true' : 'false');
+            btn.innerHTML = `
+                <div class="lang-sheet-option-start">
+                    <span class="lang-sheet-code-badge">${escapeHtml(l.code.toUpperCase())}</span>
+                    <span class="lang-sheet-name">${escapeHtml(l.name)}</span>
+                </div>
+                <i class="fa-solid fa-circle-check lang-sheet-check" aria-hidden="true"></i>
+            `;
+            btn.addEventListener('click', () => {
+                applyLanguageChange(l.code);
+            });
+            mobileLangOptionsList.appendChild(btn);
+        });
+    }
 }
 
 function updateUIText() {
@@ -757,18 +822,55 @@ function updateUIText() {
 }
 
 function updateThemeIcon(theme) {
-    const iconClass = theme === 'dark' ? 'fa-solid fa-sun' : 'fa-solid fa-moon';
-    themeToggle.querySelector('i').className = iconClass;
-    if (mobileThemeToggle) {
+    const isDark = theme === 'dark';
+    const iconClass = isDark ? 'fa-solid fa-sun' : 'fa-solid fa-moon';
+    if (themeToggle && themeToggle.querySelector('i')) {
+        themeToggle.querySelector('i').className = iconClass;
+    }
+    if (mobileThemeToggle && mobileThemeToggle.querySelector('i')) {
         mobileThemeToggle.querySelector('i').className = iconClass;
+    }
+
+    // Sync drawer segmented control
+    if (drawerThemeDark && drawerThemeLight) {
+        drawerThemeDark.classList.toggle('active', isDark);
+        drawerThemeDark.setAttribute('aria-checked', isDark ? 'true' : 'false');
+        drawerThemeLight.classList.toggle('active', !isDark);
+        drawerThemeLight.setAttribute('aria-checked', !isDark ? 'true' : 'false');
+    }
+
+    // Sync mobile browser status bar theme color
+    const metaThemeColor = document.querySelector('meta[name="theme-color"]');
+    if (metaThemeColor) {
+        metaThemeColor.setAttribute('content', isDark ? '#070d1e' : '#f4f6fa');
     }
 }
 
-function toggleTheme() {
-    currentTheme = currentTheme === 'dark' ? 'light' : 'dark';
+function setTheme(theme) {
+    currentTheme = theme;
     document.documentElement.setAttribute('data-theme', currentTheme);
     localStorage.setItem('qran_theme', currentTheme);
     updateThemeIcon(currentTheme);
+}
+
+function toggleTheme() {
+    setTheme(currentTheme === 'dark' ? 'light' : 'dark');
+}
+
+async function applyLanguageChange(newLang) {
+    if (currentLang === newLang) {
+        closeMobileLangModal();
+        return;
+    }
+    currentLang = newLang;
+    localStorage.setItem('qran_lang', currentLang);
+    setupLanguagesDropdown();
+    updateUIText();
+    closeMobileLangModal();
+    await Promise.allSettled([fetchSurahs(), fetchReciters(), fetchRadios()]);
+    if (currentSurahId && surahDetailView.classList.contains('active')) {
+        openSurah(currentSurahId);
+    }
 }
 
 let activeDailyAyahIndex = 0;
@@ -941,7 +1043,10 @@ function openMobileDrawer() {
         mobileDrawer.classList.add('open');
         mobileDrawerOverlay.classList.add('open');
         mobileDrawerOverlay.setAttribute('aria-hidden', 'false');
-        if (mobileMenuToggle) mobileMenuToggle.setAttribute('aria-expanded', 'true');
+        if (mobileMenuToggle) {
+            mobileMenuToggle.classList.add('open');
+            mobileMenuToggle.setAttribute('aria-expanded', 'true');
+        }
         document.body.style.overflow = 'hidden';
     }
 }
@@ -951,8 +1056,13 @@ function closeMobileDrawer() {
         mobileDrawer.classList.remove('open');
         mobileDrawerOverlay.classList.remove('open');
         mobileDrawerOverlay.setAttribute('aria-hidden', 'true');
-        if (mobileMenuToggle) mobileMenuToggle.setAttribute('aria-expanded', 'false');
-        document.body.style.overflow = '';
+        if (mobileMenuToggle) {
+            mobileMenuToggle.classList.remove('open');
+            mobileMenuToggle.setAttribute('aria-expanded', 'false');
+        }
+        if (!mobileLangModal || !mobileLangModal.classList.contains('open')) {
+            document.body.style.overflow = '';
+        }
     }
 }
 
@@ -961,6 +1071,32 @@ function toggleMobileDrawer() {
         closeMobileDrawer();
     } else {
         openMobileDrawer();
+    }
+}
+
+// ==========================================================================
+// 7C. MOBILE LANGUAGE BOTTOM SHEET MODAL MANAGEMENT
+// ==========================================================================
+
+function openMobileLangModal() {
+    if (mobileLangModal && mobileLangModalOverlay) {
+        mobileLangModal.classList.add('open');
+        mobileLangModalOverlay.classList.add('open');
+        mobileLangModal.setAttribute('aria-hidden', 'false');
+        mobileLangModalOverlay.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+    }
+}
+
+function closeMobileLangModal() {
+    if (mobileLangModal && mobileLangModalOverlay) {
+        mobileLangModal.classList.remove('open');
+        mobileLangModalOverlay.classList.remove('open');
+        mobileLangModal.setAttribute('aria-hidden', 'true');
+        mobileLangModalOverlay.setAttribute('aria-hidden', 'true');
+        if (!mobileDrawer || !mobileDrawer.classList.contains('open')) {
+            document.body.style.overflow = '';
+        }
     }
 }
 
@@ -3019,20 +3155,57 @@ function setupEventListeners() {
         });
     }
 
-    // Theme Toggle
-    themeToggle.addEventListener('click', toggleTheme);
+    // Theme Toggle (Desktop & Mobile Header)
+    if (themeToggle) {
+        themeToggle.addEventListener('click', toggleTheme);
+    }
+    if (mobileThemeToggle) {
+        mobileThemeToggle.addEventListener('click', toggleTheme);
+    }
 
-    // Language Selector
-    langSelect.addEventListener('change', async (e) => {
-        currentLang = e.target.value;
-        if (mobileLangSelect) mobileLangSelect.value = currentLang; // sync mobile
-        localStorage.setItem('qran_lang', currentLang);
-        updateUIText();
-        await Promise.allSettled([fetchSurahs(), fetchReciters(), fetchRadios()]);
-        if (currentSurahId && surahDetailView.classList.contains('active')) {
-            openSurah(currentSurahId);
-        }
-    });
+    // Drawer Segmented Theme Controls
+    if (drawerThemeDark) {
+        drawerThemeDark.addEventListener('click', () => setTheme('dark'));
+    }
+    if (drawerThemeLight) {
+        drawerThemeLight.addEventListener('click', () => setTheme('light'));
+    }
+
+    // Desktop Language Selector
+    if (langSelect) {
+        langSelect.addEventListener('change', (e) => applyLanguageChange(e.target.value));
+    }
+    if (mobileLangSelect) {
+        mobileLangSelect.addEventListener('change', (e) => applyLanguageChange(e.target.value));
+    }
+
+    // Mobile Language Trigger (Header Pill & Drawer Button)
+    if (mobileLangTrigger) {
+        mobileLangTrigger.addEventListener('click', (e) => {
+            e.stopPropagation();
+            openMobileLangModal();
+        });
+    }
+    if (drawerLangBtn) {
+        drawerLangBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            openMobileLangModal();
+        });
+    }
+
+    // Mobile Language Modal Controls
+    if (mobileLangModalClose) {
+        mobileLangModalClose.addEventListener('click', (e) => {
+            e.stopPropagation();
+            closeMobileLangModal();
+        });
+    }
+    if (mobileLangModalOverlay) {
+        mobileLangModalOverlay.addEventListener('click', (e) => {
+            e.stopPropagation();
+            closeMobileLangModal();
+        });
+    }
 
     // Font Scaler
     fontDecreaseBtn.addEventListener('click', () => adjustFontSize(-0.2));
@@ -3089,25 +3262,59 @@ function setupEventListeners() {
         });
     });
 
-    // Mobile Theme Toggle (synced with desktop)
-    if (mobileThemeToggle) {
-        mobileThemeToggle.addEventListener('click', toggleTheme);
+    // Touch Gestures: Swipe-to-close Mobile Drawer
+    if (mobileDrawer) {
+        let drawerTouchStartX = 0;
+        let drawerTouchStartY = 0;
+        mobileDrawer.addEventListener('touchstart', (e) => {
+            drawerTouchStartX = e.touches[0].clientX;
+            drawerTouchStartY = e.touches[0].clientY;
+        }, { passive: true });
+
+        mobileDrawer.addEventListener('touchend', (e) => {
+            const touchEndX = e.changedTouches[0].clientX;
+            const touchEndY = e.changedTouches[0].clientY;
+            const deltaX = touchEndX - drawerTouchStartX;
+            const deltaY = touchEndY - drawerTouchStartY;
+
+            // Only trigger if horizontal swipe is dominant
+            if (Math.abs(deltaX) > Math.abs(deltaY) * 1.5) {
+                const isRtl = document.documentElement.dir === 'rtl';
+                // In RTL, drawer is on the right -> swipe right (deltaX > 60) closes it
+                // In LTR, drawer is on the left -> swipe left (deltaX < -60) closes it
+                if ((isRtl && deltaX > 60) || (!isRtl && deltaX < -60)) {
+                    closeMobileDrawer();
+                }
+            }
+        }, { passive: true });
     }
 
-    // Mobile Language Selector (synced with desktop)
-    if (mobileLangSelect) {
-        mobileLangSelect.value = currentLang;
-        mobileLangSelect.addEventListener('change', async (e) => {
-            currentLang = e.target.value;
-            langSelect.value = currentLang; // sync desktop
-            localStorage.setItem('qran_lang', currentLang);
-            updateUIText();
-            await Promise.allSettled([fetchSurahs(), fetchReciters(), fetchRadios()]);
-            if (currentSurahId && surahDetailView.classList.contains('active')) {
-                openSurah(currentSurahId);
+    // Touch Gestures: Swipe-down to close Language Sheet Modal
+    if (mobileLangModal) {
+        let sheetTouchStartY = 0;
+        mobileLangModal.addEventListener('touchstart', (e) => {
+            sheetTouchStartY = e.touches[0].clientY;
+        }, { passive: true });
+
+        mobileLangModal.addEventListener('touchend', (e) => {
+            const sheetTouchEndY = e.changedTouches[0].clientY;
+            const deltaY = sheetTouchEndY - sheetTouchStartY;
+            if (deltaY > 70) {
+                closeMobileLangModal();
             }
-        });
+        }, { passive: true });
     }
+
+    // Keyboard Accessibility: Escape key closes active drawer or modal
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+            if (mobileLangModal && mobileLangModal.classList.contains('open')) {
+                closeMobileLangModal();
+            } else if (mobileDrawer && mobileDrawer.classList.contains('open')) {
+                closeMobileDrawer();
+            }
+        }
+    });
 
     // Surah Filter Chips
     filterChipBtns.forEach(chip => {
