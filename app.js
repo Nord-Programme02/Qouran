@@ -2004,7 +2004,7 @@ async function toggleTvPiP() {
 // ==========================================================================
 
 function buildAudioUrl(baseUrl, surahId) {
-    let url = baseUrl;
+    let url = baseUrl.replace(/^http:\/\//i, 'https://');
     if (!url.endsWith('/')) url += '/';
     return `${url}${surahId.toString().padStart(3, '0')}.mp3`;
 }
@@ -2214,7 +2214,7 @@ async function downloadAudio(url, filename, btnEl) {
         document.body.appendChild(a);
         a.click();
         document.body.removeChild(a);
-        URL.revokeObjectURL(blobUrl);
+        setTimeout(() => URL.revokeObjectURL(blobUrl), 10000);
 
         showToast(getTranslation('download_complete'), 'success');
     } catch (e) {
@@ -2235,15 +2235,23 @@ async function bulkDownloadSurahs() {
         return;
     }
 
+    let successCount = 0;
+    let failCount = 0;
+    let wasAborted = false;
+
     try {
         const dirHandle = await window.showDirectoryPicker({ mode: 'readwrite' });
         activeBulkDownload = true;
         downloadModal.style.display = 'flex';
+        downloadProgressFill.style.width = '0%';
 
         const total = currentReciterSurahsToDownload.length;
 
         for (let i = 0; i < total; i++) {
-            if (!activeBulkDownload) break;
+            if (!activeBulkDownload) {
+                wasAborted = true;
+                break;
+            }
 
             const item = currentReciterSurahsToDownload[i];
             downloadModalStatus.textContent = `${i + 1} / ${total}`;
@@ -2258,11 +2266,14 @@ async function bulkDownloadSurahs() {
                 const writable = await fileHandle.createWritable();
                 await writable.write(blob);
                 await writable.close();
+                successCount++;
             } catch (err) {
+                failCount++;
                 console.error('File write error:', item.filename, err);
             }
         }
     } catch (e) {
+        wasAborted = true;
         if (e.name !== 'AbortError') {
             console.error('Directory error:', e);
             showToast(getTranslation('folder_error'), 'error');
@@ -2270,7 +2281,13 @@ async function bulkDownloadSurahs() {
     } finally {
         activeBulkDownload = false;
         downloadModal.style.display = 'none';
-        showToast(getTranslation('download_complete'), 'success');
+        if (!wasAborted && successCount > 0 && failCount === 0) {
+            showToast(getTranslation('download_complete'), 'success');
+        } else if (failCount > 0 && successCount === 0) {
+            showToast(getTranslation('download_error'), 'error');
+        } else if (failCount > 0 && successCount > 0) {
+            showToast(`${getTranslation('download_complete')} (${successCount}/${successCount + failCount})`, 'info');
+        }
     }
 }
 
